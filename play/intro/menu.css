@@ -1028,25 +1028,48 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 .plate small img { height: calc(7*var(--px)); width: auto }
 .plate.full { cursor: pointer }
 .plate.full:hover:enabled i:not(.fish) { filter: brightness(1.08) }
-.tastes { grid-template-columns: repeat(5, minmax(0,1fr)); align-items: start; gap: calc(4*var(--px)) }
-.tastes section { display: grid; gap: calc(3*var(--px)); align-content: start }
-.tastes h2 { font-size: 1em; line-height: 1.15; min-height: 2.3em; margin: 0; display: flex; align-items: center; gap: calc(2*var(--px)) }
+.tastes { grid-template-columns: repeat(5, minmax(0,1fr)); align-items: stretch; gap: calc(6*var(--px)) }
+/* Each column is a tray of its own, with its name on the rim. */
+.tastes section {
+  display: grid;
+  align-content: start;
+  gap: calc(2*var(--px));
+  padding: 0 calc(3*var(--px)) calc(3*var(--px));
+  background: #e9c58c;
+  box-shadow: inset 0 0 0 calc(1.5*var(--px)) #8a5a3a;
+}
+.tastes h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2*var(--px));
+  min-height: calc(13*var(--px));
+  margin: 0 calc(-3*var(--px)) calc(1*var(--px));
+  background: #6b4330;
+  color: #fff6dd;
+  font-size: 1em;
+  line-height: 1;
+}
 .tastes h2 img { width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain; flex: none }
+.tastes p { margin: calc(6*var(--px)) 0; text-align: center; color: #8a6446 }
+.tastes .done h2 { background: var(--sea) }
 .dish {
   font: inherit;
   color: inherit;
   border: 0;
   padding: calc(2*var(--px));
-  background: #f3d9a6;
-  box-shadow: inset 0 0 0 calc(1.5*var(--px)) #c39a66;
+  background: #fbeccb;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto auto;
+  justify-content: space-around;
   justify-items: center;
   align-items: center;
   cursor: pointer;
 }
 .dish .fish { grid-column: 1/3 }
-.dish b { color: var(--sea) }
+.dish b, .dish .gain { color: var(--sea) }
 .dish:hover:enabled { outline: calc(1.5*var(--px)) solid var(--ink) }
-.dish:disabled { opacity: .45; cursor: default }
-.tastes .done h2 { color: var(--sea) }
+.dish:disabled { opacity: .5; cursor: default }
