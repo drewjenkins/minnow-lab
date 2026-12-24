@@ -1,4 +1,5 @@
 [
+{"id":"home","state":"decided","when":"2026-12-24T16:29:06.533Z","title":"Your home in the lighthouse","line":"You love it, and the upstairs floors keep their breathing room. In the game since 24 December."},
 {"id":"home-screen","state":"decided","when":"2026-12-24T16:28:24.038Z","title":"Home screen","line":"You love how it sails straight into your game. In the game since 24 December."},
 {"id":"deep","state":"building","when":"2026-12-24T16:23:32.588Z","title":"The deep lake","line":"You love it. It is built into the game with the same mood and goes out with the next release, opening in season 6. The clip is from the game.","page":"play/deep.html","video":"clips/deep.mp4","cover":"clips/deep.jpg"},
 {"id":"giants","state":"decided","when":"2026-12-24T16:18:31.842Z","title":"Five lake giants","line":"In the game since 24 December.","page":"play/giants.html","cover":"play/giants/Giants.jpg","video":"clips/giants.mp4"},
@@ -9,7 +10,6 @@
 {"id":"achievements","state":"building","when":"2026-12-24T15:16:49.102Z","title":"Steam achievements","line":"Forty Steam achievements with their own icons, a pop-up and a page. What you already did in your save counts."},
 {"id":"intro","state":"look","when":"2026-12-24T14:52:02Z","title":"The new-game intro","line":"Can you follow the story with the sound off? With it on, is the thunder too loud?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"crew-night","state":"look","when":"2026-12-24T14:54:55Z","title":"Calmer crew, sleepy at night","line":"Do their resting faces look right now? And do you like how each one nods off at night?","cover":"clips/crew-night.jpg","video":"clips/crew-night.mp4"},
-{"id":"home","state":"building","when":"2026-12-24T14:52:20Z","title":"Your home in the lighthouse","line":"One bare room that ends up packed with your finds. Everything on show gives a small bonus."},
 {"id":"town","state":"building","when":"2026-12-24T14:45:00Z","title":"A livelier town","line":"People chatting and sitting, umbrellas and puddles in the rain, and a big aquarium window."},
 {"id":"menus","state":"building","when":"2026-12-24T14:44:10Z","title":"Menus, cursor and highlights","line":"A gloved-hand cursor, things that light up when you point at them, and menus with more life."},
 {"id":"trip","state":"building","when":"2026-12-24T14:44:00Z","title":"A more satisfying fishing trip","line":"Going through one whole trip and fixing its weakest moments first, in picture and sound."},
