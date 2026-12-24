@@ -1,4 +1,5 @@
 [
+{"id":"menus","state":"building","when":"2026-12-24T16:31:38.732Z","title":"Menus, cursor and highlights","line":"You picked the white glove, which is in the game. Things that light up will also get a little hop."},
 {"id":"trip","state":"building","when":"2026-12-24T16:30:56.186Z","title":"A more satisfying fishing trip","line":"Strong fish stay, but rare and only when a big fish bites. That goes out with the next release."},
 {"id":"achievements","state":"building","when":"2026-12-24T16:30:25.294Z","title":"Steam achievements","line":"38 of the 40 are done. The last two come with the deep lake."},
 {"id":"balance","state":"building","when":"2026-12-24T16:29:45.674Z","title":"Balance pass","line":"The first pass is in the game. Next is keeping gold worth something late in the game."},
@@ -13,7 +14,6 @@
 {"id":"intro","state":"look","when":"2026-12-24T14:52:02Z","title":"The new-game intro","line":"Can you follow the story with the sound off? With it on, is the thunder too loud?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"crew-night","state":"look","when":"2026-12-24T14:54:55Z","title":"Calmer crew, sleepy at night","line":"Do their resting faces look right now? And do you like how each one nods off at night?","cover":"clips/crew-night.jpg","video":"clips/crew-night.mp4"},
 {"id":"town","state":"building","when":"2026-12-24T14:45:00Z","title":"A livelier town","line":"People chatting and sitting, umbrellas and puddles in the rain, and a big aquarium window."},
-{"id":"menus","state":"building","when":"2026-12-24T14:44:10Z","title":"Menus, cursor and highlights","line":"A gloved-hand cursor, things that light up when you point at them, and menus with more life."},
 {"id":"dock-layouts","state":"decided","when":"2026-12-24T14:46:30Z","title":"The new dock and lighthouse","line":"In the game since 24 December, with open water behind the crew and the town across the bay.","page":"play/dock.html#bay-5","cover":"play/dock/Layouts.jpg"},
 {"id":"alive","state":"decided","when":"2026-12-24T14:46:00Z","title":"New Pip, Bea and Finn","line":"In the game since 24 December. Each has a body, a face and habits of their own.","page":"play/alive.html","cover":"play/alive/Alive.jpg"},
 {"id":"plates","state":"decided","when":"2026-12-24T14:51:00Z","title":"Three plates before a trip","line":"In the game since 24 December. Eat up to three fish, each with a different effect, and every column is a tray of its own."},
