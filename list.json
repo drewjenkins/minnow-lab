@@ -1,11 +1,11 @@
 [
+{"id":"bands","state":"look","when":"2026-12-24T15:28:02.476Z","title":"Fish by depth","line":"Small fish now stay near the top and late fish near the bottom. Do the bands read clearly?","video":"clips/bands.mp4"},
 {"id":"deep","state":"look","when":"2026-12-24T15:27:05.776Z","title":"The deep lake","line":"Is this dark enough without being scary, and does the 300 m trip feel right? All numbers are placeholders.","page":"play/deep.html","video":"clips/deep.mp4"},
 {"id":"sushi","state":"look","when":"2026-12-24T15:17:54.078Z","title":"Sushi restaurant","line":"Is an evening like this fun to play, and is a minute and a half the right length?","page":"play/sushi.html","video":"clips/sushi.mp4"},
 {"id":"achievements","state":"building","when":"2026-12-24T15:16:49.102Z","title":"Steam achievements","line":"Forty Steam achievements with their own icons, a pop-up and a page. What you already did in your save counts."},
 {"id":"intro","state":"look","when":"2026-12-24T14:52:02Z","title":"The new-game intro","line":"Can you follow the story with the sound off? With it on, is the thunder too loud?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"crew-night","state":"look","when":"2026-12-24T14:54:55Z","title":"Calmer crew, sleepy at night","line":"Do their resting faces look right now? And do you like how each one nods off at night?","cover":"clips/crew-night.jpg","video":"clips/crew-night.mp4"},
 {"id":"home","state":"building","when":"2026-12-24T14:52:20Z","title":"Your home in the lighthouse","line":"One bare room that ends up packed with your finds. Everything on show gives a small bonus."},
-{"id":"bands","state":"building","when":"2026-12-24T14:46:00Z","title":"Fish by depth","line":"Small fish near the top and bigger ones further down, so endgame fish stay out of season 1."},
 {"id":"town","state":"building","when":"2026-12-24T14:45:00Z","title":"A livelier town","line":"People chatting and sitting, umbrellas and puddles in the rain, and a big aquarium window."},
 {"id":"home-screen","state":"building","when":"2026-12-24T14:52:10Z","title":"Home screen","line":"Play, Settings and Exit over a quiet dock that keeps moving."},
 {"id":"music","state":"building","when":"2026-12-24T14:44:30Z","title":"More music","line":"Eight new tracks for seasons, weather, the deep and the home screen. Music gets muffled deep down."},
