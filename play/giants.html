@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five giants</title>
+<link rel="icon" href="giants/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(giants/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 210px)*1.882)));margin:auto;padding:10px 0}
+header,nav{display:flex;flex-wrap:wrap;gap:6px}
+nav{justify-content:space-between;margin-bottom:8px}
+nav div{display:flex;gap:4px}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+header button{flex:1 1 180px;display:grid;justify-items:center;padding-bottom:8px}
+header i{width:192px;height:78px;background:url(giants/assets/giants.png) 0 calc(-136px*var(--row) - 28px);image-rendering:pixelated}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Where to start"><button data-away="0">Straight to the fight</button><button data-away="4">4 Perfects away</button></div>
+<div><button id="again">Again</button><button id="book">Fieldbook</button></div></nav>
+<header id="giants" role="group" aria-label="Giant"></header>
+<div id="view"><iframe title="The lake" src="giants/game.html"></iframe></div>
+<p id="about"></p>
+<p>Hold to raise the light, let go to sink it. When its tail quickens it is about to do its trick. Have it in the light when the trick ends for a Perfect.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const fights=['Two easy glides, then a dash to the other side.','Sulks in the mud, then heaves itself up at the surface.','Hangs still as a stick, then darts three times.','Never stops. Long slow sweeps, then one quick loop.','Jumps clean out of the water. Then it shies one way and bolts the other.']
+const names=['sturgeon','catfish','gar','paddlefish','muskie'],[a,b,c]=location.hash.slice(1).split('-')
+let who=Math.max(0,names.indexOf(a)),away=b==='4'?4:0,watch=c==='watch'
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function meet(){
+  const g=study().giants[who]
+  press('#giants button',e=>+e.dataset.who===who);press('[data-away]',e=>+e.dataset.away===away);press('[data-watch]',e=>+e.dataset.watch===+watch)
+  $('about').innerHTML=`<b style="color:#ffcf65">${g.name}.</b> ${g.where}. ${fights[who]} ${g.gives}.`
+  history.replaceState(null,'','#'+[names[who],away,watch?'watch':'play'].join('-'))
+  study().watch(watch);study().meet(who,away);frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  $('giants').innerHTML=study().giants.map((g,i)=>`<button data-who="${i}"><i style="--row:${i}"></i>${g.name}</button>`).join('')
+  addEventListener('click',e=>{
+    const d=e.target.closest('button')?.dataset;if(!d)return
+    if(d.who)who=+d.who;else if(d.away)away=+d.away;else if(d.watch)watch=d.watch==='1';else return
+    meet()
+  })
+  $('again').onclick=meet;$('book').onclick=()=>{study().book();frame.contentWindow.focus()}
+  meet()
+},50)
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:">
+<link rel="icon" href="assets/dock-crest.png"><title>In the Hold</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="menu.css"></head>
+<body><main id="game">
+<canvas id="lake" aria-label="The lake. Hold Space or press and hold to reel."></canvas>
+<div id="spots"></div>
+<div id="top"><div id="wallet" class="tag"><img src="assets/icons-coin.png" alt="Gold"><b id="gold"></b><span id="aboard"></span></div>
+<div id="hold" class="tag"><img src="assets/dock-basket.png" alt="Hold"><b id="count"></b><i><u id="full"></u></i></div><div id="buffs"></div></div>
+<button id="gear" data-open="settings" aria-label="Settings" data-tip="<b>Settings</b>"><img src="assets/ui/cog.svg" alt=""></button>
+<div id="side"><button id="badge" data-open="perks"><img src="assets/icons-hat.png" alt=""><span><b id="level"></b><i><u id="xp"></u></i></span></button>
+<button id="pick" data-open="perks">Choose a perk!</button><button id="goal" data-open="season"></button></div>
+<button id="home" aria-label="Sail home"><img src="assets/ui/arrow.svg" alt=""></button><div id="route" aria-hidden="true" hidden></div>
+<div id="log" aria-live="off"></div><div id="metres"></div><div id="load"></div><div id="tackle" hidden></div><div id="run" data-tip="<b>Perfects in a row</b>Each one makes the next bonus bigger. A miss starts over." hidden></div><div id="hint"></div><div id="abilities"></div><button id="collect" class="btn" hidden></button>
+<div id="haul" hidden></div><div id="legend" hidden></div>
+<div id="tip" role="tooltip"></div>
+<section id="menu" hidden></section>
+<small id="version"></small><output id="status" hidden></output>
+</main><p id="warning" role="alert" hidden></p><script type="module" src="main.js"></script></body></html>
