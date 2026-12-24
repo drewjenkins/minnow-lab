@@ -1,8 +1,8 @@
 [
+{"id":"sushi","state":"look","when":"2026-12-24T15:17:54.078Z","title":"Sushi restaurant","line":"Is an evening like this fun to play, and is a minute and a half the right length?","page":"play/sushi.html","video":"clips/sushi.mp4"},
 {"id":"achievements","state":"building","when":"2026-12-24T15:16:49.102Z","title":"Steam achievements","line":"Forty Steam achievements with their own icons, a pop-up and a page. What you already did in your save counts."},
 {"id":"intro","state":"look","when":"2026-12-24T14:52:02Z","title":"The new-game intro","line":"Can you follow the story with the sound off? With it on, is the thunder too loud?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"crew-night","state":"look","when":"2026-12-24T14:54:55Z","title":"Calmer crew, sleepy at night","line":"Do their resting faces look right now? And do you like how each one nods off at night?","cover":"clips/crew-night.jpg","video":"clips/crew-night.mp4"},
-{"id":"sushi","state":"building","when":"2026-12-24T14:55:00Z","title":"Sushi restaurant","line":"Run a busy evening behind the counter with the fish you caught."},
 {"id":"home","state":"building","when":"2026-12-24T14:52:20Z","title":"Your home in the lighthouse","line":"One bare room that ends up packed with your finds. Everything on show gives a small bonus."},
 {"id":"deep","state":"building","when":"2026-12-24T14:46:10Z","title":"The deep lake","line":"A line that reaches 300 m, with glowing jellyfish, an anglerfish, sunken ships and the giant’s lamp."},
 {"id":"bands","state":"building","when":"2026-12-24T14:46:00Z","title":"Fish by depth","line":"Small fish near the top and bigger ones further down, so endgame fish stay out of season 1."},
