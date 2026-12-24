@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><base href="/minnow-lab/sound/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Hold · Sound Room</title>
+<meta name="theme-color" content="#227ca1">
+<link rel="icon" href="art/special.png">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<div class="lake" aria-hidden="true">
+ <div class="sky"></div><div class="shores"></div><div class="water"></div>
+ <img class="leaves" src="art/maple.png" alt="">
+ <div class="skiff">
+  <img class="sailor" src="art/angler-guide.png" alt="">
+  <img class="craft" src="art/hull.png" alt="">
+  <img class="lip" src="art/rail.png" alt="">
+  <svg viewBox="0 0 195 74" shape-rendering="crispEdges" fill="none"><path d="M54 42L99 15" stroke="#33263b" stroke-width="2.2"/><path d="M56 41L94 18" stroke="#f1a546"/><path d="M99 15Q109 38 108 64" stroke="#fff1cd" stroke-width="1.1"/><path d="M105 65h7" stroke="#fff1cd" stroke-width="4"/><path d="M106 62h5" stroke="#ed5444" stroke-width="4"/><path stroke="#d9ffef" d="M100 66h8m4 0h7M4 68h14m9 1h31m2-1h11m5 0h12"/></svg>
+ </div>
+</div>
+<main>
+ <header>
+  <div class="brand"><img src="art/fish.png" alt=""> In the Hold</div>
+  <h1>Sound Room</h1>
+ </header>
+ <div class="above">
+  <nav aria-label="Sound library">
+   <button data-tab="effects" aria-current="true"><span data-icon="levels"></span><span>Sound effects</span></button>
+   <button data-tab="music"><span data-icon="music"></span>Music</button>
+   <button data-tab="picks"><img src="art/star.png" alt="">Picks <span id="nPicks">0</span></button>
+  </nav>
+  <div class="volume"><button id="mute" aria-label="Mute"><img src="art/sound.png" alt=""></button><input type="range" id="volume" aria-label="Volume" min="0" max="100" value="78"></div>
+ </div>
+ <div class="cabinet">
+  <div class="paper">
+   <aside aria-label="Game actions"><div class="label">Actions</div><div id="list"></div></aside>
+   <section id="detail" aria-labelledby="action">
+    <div class="tools"><h2 id="action">Lure splash</h2><div id="actions"></div></div>
+    <div id="clips"></div>
+    <div class="foot"><div class="tip" id="tip"></div><div id="modes"></div></div>
+   </section>
+  </div>
+ </div>
+ <footer><div id="now" role="status" aria-live="polite"></div><button id="sources">Sound credits</button></footer>
+</main>
+<dialog id="about"><div class="tools"><h2>Sound credits</h2><button id="close" aria-label="Close credits" autofocus>×</button></div>
+ <p><b>Walzer</b> plays the three original tracks and the sound designs built from instruments, envelopes and percussion. The recorded takes use the existing hook and reel samples.</p>
+ <p><a href="https://github.com/DominikScholz/walzer" target="_blank" rel="noopener">Walzer</a> · <a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">Earshot</a> · <a href="https://github.com/maximilianfeix/plinkfx" target="_blank" rel="noopener">PlinkFX</a></p>
+ <p>Earshot uses sound designs derived from recordings. PlinkFX generates effects from presets. The music plays as a continuous loop. Choose <b>Test loop</b> to start four seconds before it repeats.</p>
+ <h3>Original recording credits</h3>
+ <p>Freesound excerpts trimmed, filtered, mixed and adjusted for timing and volume. The credits below cover the original reel and plunk sessions.</p>
+ <div id="creditText"></div>
+ <details><summary>Font and software licenses</summary><pre id="license"></pre></details></dialog>
+<script src="library.js"></script>
+<script src="credits.js"></script>
+<script src="room.js"></script>
+<script src="bridge.js"></script></body>
+</html>

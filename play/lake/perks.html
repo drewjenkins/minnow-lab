@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perks that combine</title>
+<link rel="icon" href="assets/dock-crest.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="group" id="modes" role="group" aria-label="How perks combine"></div>
+  <div class="group"><button data-play="watch">Watch</button><button data-play="try">Try it</button></div>
+</header>
+<div class="frame"><div id="game"></div></div>
+<div class="strip"><span id="help">Loading the lake…</span><output id="result"></output></div>
+<div class="group" id="perks" role="group" aria-label="Perks in this build"></div>
+<section class="row">
+  <div class="group" role="group" aria-label="Lake"><button data-lake="early">First trips</button><button data-lake="packed">Packed lake</button></div>
+  <div class="group"><button id="fresh">Pick from scratch</button><button id="pause">Pause</button><button id="replay">Replay</button><button id="slow" aria-pressed="false">Half speed</button><button id="sound" aria-pressed="true">Sound</button></div>
+</section>
+<p class="note" id="note"></p>
+</main>
+<script type="module" src="perks.js"></script>
+</body>
+</html>

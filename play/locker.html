@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Crew &amp; gear · Minnow Lake</title>
+ <link rel="stylesheet" href="season/locker.css">
+</head>
+<body>
+<main>
+ <header><h1>Crew &amp; gear</h1>
+ <nav aria-label="Crew layout"><button data-mode="pair">Two crew slots</button><button data-mode="full">Five each</button></nav></header>
+ <div class="book">
+  <div id="roster" role="group" aria-label="Pick an angler"></div>
+  <div class="tools">
+   <section id="person" aria-label="Worn gear"></section>
+   <section id="bag" aria-label="Shared bag"></section>
+  </div>
+  <div id="comparison"></div>
+ </div>
+ <footer><span id="tip"></span><button id="reset">Reset outfits</button></footer>
+ <div class="reader" id="result" role="status"></div>
+</main>
+<script type="module" src="season/locker.js"></script>
+</body></html>

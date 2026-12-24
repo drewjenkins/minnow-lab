@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How full is the lake?</title>
+<link rel="stylesheet" href="season/levels.css">
+<style>
+main{max-width:1260px}
+h1{font-size:clamp(23px,3vw,39px)}
+#sizes,.settings,.line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button[aria-pressed=true],#run{background:#70e0bb;color:#122f40;box-shadow:inset 0 -3px #298073;border-color:#90f0cf}
+#run{background:#ffd574;border-color:#ffe7a3;box-shadow:inset 0 -3px #c48134}
+.tank{margin-top:12px;border:4px solid #679eac;box-shadow:0 4px #09212d;position:relative;background:linear-gradient(#43b6b5,#165c80 55%,#152f50)}
+canvas{width:100%;height:auto;aspect-ratio:1280/496}
+.line{justify-content:space-between;padding:10px 0 4px;gap:10px}
+.line b{color:var(--gold)}.line span{color:var(--mint)}
+#result{margin:6px 0 0;font-size:16px}#result p{margin:6px 0;color:var(--soft)}
+#result strong{color:var(--gold)}
+.settings{gap:8px}.settings button{font-size:15px}
+#progress{height:4px;background:var(--gold);width:0}
+#result table{width:100%;border-collapse:collapse;text-align:right}
+#result th,#result td{border-bottom:1px solid #305466;padding:6px 3px}
+#result th:first-child,#result td:first-child{text-align:left}
+#result th{color:var(--soft);font-size:14px}
+#result td{color:var(--mint)}
+@media(max-width:840px){header{gap:4px;flex-wrap:wrap}.settings{gap:5px}button,.settings button{padding-inline:9px;font-size:14px}#result{font-size:14px}#result th{font-size:12px}.line{font-size:15px}}
+</style>
+</head><body>
+<main>
+<header><div><small>WebGL 2 · Drawing test</small><h1>How full is the lake?</h1></div><nav aria-label="Fish count" id="sizes"></nav></header>
+<div class="line"><b id="cover"></b><span id="mode"></span><span id="time"></span></div>
+<div class="tank"><canvas width="1280" height="496" aria-label="Animated freshwater fish at the selected density"></canvas></div>
+<div id="progress"></div>
+<div class="line"><div class="settings"><button id="batch">One batch</button><button id="single">Separate draws</button><button id="freeze">Pause</button></div><button id="run">Compare both · 10s</button></div>
+<div role="status" id="result"></div>
+<p>Same sprites as In the Hold. This isolates drawing in your browser. Spark, collision checks, gear, glints and saves are outside this test.</p>
+<details><summary>What do the numbers mean?</summary><p>Both paths use the same seeded fish, 8-frame animation, swim motion and texture. Each fills a 1280 × 496 surface. The coverage estimate counts nontransparent pixels in the first frame, including overlaps only once. Each size uses the same first fish. Species are spread across six depth bands for a repeatable graphics workload.</p>
+<p>Compare runs two rounds of each method in reverse order. Each round uses 0.5 seconds of warm-up and 2 seconds of measurement. CPU time covers movement, packing and submitting the draws. The 95th percentile frame interval includes browser scheduling. The browser may cap both runs at your display refresh rate. A background tab cancels the test.</p></details>
+</main><script type="module" src="season/fish-load.js"></script></body></html>

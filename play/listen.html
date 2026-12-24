@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sound and music</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/listen.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Sound and music</h1>
+  <p>Press Today or New to listen. Press the other one while it plays and it switches on the spot, in step. ★ marks my recommendation. Both play at the level they have in the game.</p>
+  <p class="soft">Nothing plays until you press a button. On an iPhone, turn silent mode off. Headphones or speakers will tell you more than a phone.</p>
+</header>
+<section id="purr"><h2>The cat’s purr</h2><p class="soft">Three real cats, all at the same loudness. In the first player the cat is petted three times, left alone, then petted until the lucky tenth. One pet starts the purr and more pets keep it going. Andrew picked Eager, and it is the one in the game.</p>
+<div class="row purr"><h3>1. Close up</h3><p>Recorded up close, with every rattle and breath.</p>
+  <div><label>Petting the cat at the dock <audio controls preload="none" src="listen/audio/purr-close-dock.ogg"></audio></label>
+  <label>The purr alone, on a loop <audio controls loop preload="none" src="listen/audio/purr-close.ogg"></audio></label></div></div>
+<div class="row purr"><h3>2. Soft and low</h3><p>A calm Norwegian Forest Cat in a quiet room. The cleanest recording, but deep, so small speakers lose some of it.</p>
+  <div><label>Petting the cat at the dock <audio controls preload="none" src="listen/audio/purr-soft-dock.ogg"></audio></label>
+  <label>The purr alone, on a loop <audio controls loop preload="none" src="listen/audio/purr-soft.ogg"></audio></label></div></div>
+<div class="row purr"><h3>3. Eager (picked)</h3><p>In and out breaths you can tell apart, faster and brighter on the in breath. Now with its loud breaths brought down, and softer at the dock.</p>
+  <div><label>Petting the cat at the dock <audio controls preload="none" src="listen/audio/purr-lively-dock.ogg"></audio></label>
+  <label>The purr alone, on a loop <audio controls loop preload="none" src="listen/audio/purr-lively.ogg"></audio></label></div></div>
+</section>
+<section><h2>The whole mix</h2><p class="soft">Four trips recorded from the game’s own rules with a simulated player. Start here.</p><div id="scenes" class="rows"></div></section>
+<section><h2>Each moment</h2><div id="moments" class="rows"></div></section>
+<section><h2>Water, night and music</h2><div id="places" class="rows"></div></section>
+<section><h2>Only your ears can settle these</h2>
+<ul>
+<li><b>Tiredness.</b> Play Ten nets, fast three times. Would you still be happy after an hour?</li>
+<li><b>The Perfect tune.</b> Is it a treat, or too much with the music under it?</li>
+<li><b>Birds, frogs and the loon.</b> I made them from scratch. They may sound more like a toy than a lake.</li>
+<li><b>The melody’s rests.</b> Does the song breathe, or does it sound like something is missing?</li>
+<li><b>Overall balance</b> on your own speakers and headphones.</li>
+</ul>
+<div class="picks"><button id="copy">Copy my picks</button><output id="said"></output></div></section>
+<details><summary>Where the sounds come from</summary>
+<p>Everything here allows commercial use. The full list for the game’s credits is in <a href="listen/Credits.txt">Credits.txt</a>.</p></details>
+</main>
+<aside id="bar" hidden>
+  <div class="now"><b id="title"></b><span id="doing"></span></div>
+  <div id="track" aria-hidden="true"><i id="head"></i></div>
+  <div class="group"><button data-version="0">Today</button><button data-version="1">New ★</button><button id="stop">Stop</button>
+  <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label></div>
+</aside>
+<script type="module" src="listen/listen.js"></script>
+</body>
+</html>

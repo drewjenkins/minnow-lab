@@ -1,0 +1,93 @@
+@import "./style.css";
+:root{color-scheme:light;--dark:#173a4b;--mist:#b1ece5}
+body{padding:clamp(7px,2vh,20px);background:linear-gradient(#14375266,#1724469c),url(/minnow-lab/art/dock-water.png) center/cover fixed;display:grid;align-content:center}
+main{width:min(100%,966px);filter:drop-shadow(0 5px #132a4366)}
+header,footer,#comparison{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{border:12px solid transparent;border-image:url(skin/dark.png) 7 fill /12px;color:var(--paper);padding:1px 7px 3px;gap:6px}
+header h1{font-size:clamp(1.4rem,3vw,2rem)}
+nav,.act{display:flex;gap:6px}
+button,section,.book,#comparison{background:transparent;border:10px solid transparent;box-shadow:none;border-image:url(skin/cream.png) 7 fill /10px;color:var(--ink);padding:1px 6px 3px}
+button{text-align:left;line-height:1.1}
+button:hover{filter:brightness(1.05)}
+button:focus-visible{outline:3px solid #cc4333;outline-offset:0}
+button[aria-pressed=true],button[aria-current=true],#wear{background:none;box-shadow:none;border-image-source:url(skin/gold.png);color:var(--ink)}
+nav button,#reset,#undo{border-image-source:url(skin/sea.png);font-size:1rem;text-align:center}
+.book{border-width:15px;border-image-width:15px;margin:3px 0;padding:1px 4px 6px}
+#roster,.tools{display:grid;gap:7px;margin-bottom:8px}
+#roster{grid-template-columns:repeat(4,1fr)}
+#roster button{display:flex;gap:7px;align-items:center;justify-content:center;font-size:1.24rem;border-image-source:url(skin/sea.png)}
+#roster button[aria-pressed=true]{border-image-source:url(skin/gold.png)}
+#roster canvas{width:52px}
+small{display:block;font-size:.96rem;font-weight:500;line-height:1.2}
+.tools{grid-template-columns:1.05fr 1fr}
+section{margin:0;min-width:0}
+#person,#bag{border-image:url(skin/inset.png) 5 fill /10px;background:#ffebbb;background-clip:padding-box;padding:4px 7px}
+#person{display:flex;flex-direction:column;gap:6px}
+h2{color:#592f31;display:flex;align-items:baseline;gap:.36em}
+h2 small{color:#71453c}
+.figure{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:8px;flex:1}
+#angler{width:100%;border:3px solid #593b40;box-shadow:0 3px #a46c44}
+.sockets,#pocket{display:grid;gap:5px}
+.sockets button,#pocket button{display:flex;gap:8px;align-items:center;min-height:50px;padding:0 2px 2px;line-height:1.12}
+.sockets button{border-image-source:url(skin/sea.png);font-size:1.05rem}
+.sockets [aria-pressed=true]{border-image-source:url(skin/gold.png)}
+.vacant,[data-piece]{width:36px;height:34px;display:grid;place-items:center;flex:none}
+.vacant{font-size:1.45rem;color:#216762}
+.actual{display:flex;align-items:center;justify-content:center;gap:7px;color:#07585a;text-align:center;font-weight:700;min-height:28px}
+.actual img{width:24px}
+#bag p{color:#70483e;font-size:1rem;margin:2px 0 6px}
+#pocket{max-height:300px;overflow:auto;scrollbar-width:thin;scrollbar-color:#976435 #ffdf9f}
+#pocket button{width:100%;border-image-source:url(skin/dark.png);color:#fff2cb}
+#pocket button[aria-pressed=true]{color:var(--ink);border-image-source:url(skin/gold.png)}
+#pocket button[aria-pressed=false] span{color:var(--rarity)}
+#pocket button[aria-pressed=false] small{color:#fff2cb}
+em{font-size:.91rem;font-style:normal;margin-left:auto;text-align:right;font-weight:500}
+#pocket [data-piece]{border-bottom:2px solid var(--rarity)}
+#comparison{border-image-source:url(skin/dark.png);color:var(--paper);padding:3px 10px 5px;line-height:1.28}
+#comparison>div:first-child{flex:1 1 270px}
+#comparison b{color:#ffe28b;font-size:1.12rem}
+.next{color:#adf2d2;font-weight:700}
+#wear{font-size:1.13rem;min-width:120px;text-align:center}
+#tip{flex:1 1 210px;font-size:.96rem}
+.reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+@media (max-width:795px){
+ .figure{grid-template-columns:39% 1fr}
+ .tools{grid-template-columns:1fr 1fr}
+ .sockets button,#pocket button{gap:4px}
+ #pocket{max-height:316px}
+ #roster canvas{width:39px}
+ #person,#bag{padding:2px}
+}
+@media(max-width:690px){
+ body{align-content:start;padding:5px}
+ .book{border-width:10px;border-image-width:10px;padding:0}
+ header{justify-content:center;padding:0}
+ header h1{font-size:1.32rem}
+ header nav{gap:3px}
+ header nav button,#reset{font-size:.95rem;padding:1px 4px 3px;border-width:8px}
+ .tools{grid-template-columns:1fr;gap:4px;margin-bottom:5px}
+ #roster{gap:3px;margin-bottom:5px}
+ #roster button{display:grid;justify-items:center;gap:1px;padding:0;font-size:1rem;border-width:7px;border-image-width:7px;text-align:center}
+ #roster small{display:none}
+ #roster canvas{width:36px}
+ h2{font-size:1.18rem}
+ #person,#bag{gap:4px;border-width:8px;border-image-width:8px}
+ .figure{grid-template-columns:35% 1fr;gap:6px}
+ .sockets{gap:4px}
+ .sockets button,#pocket button{min-height:44px;font-size:1rem;padding:0 3px 1px;border-width:7px;border-image-width:7px}
+ .sockets button,.sockets small{font-size:.95rem}
+ .sockets:has(button:nth-child(5)){grid-template-columns:1fr 1fr}
+ .sockets:has(button:nth-child(5)) button{display:grid;justify-items:center;align-content:center;gap:0;min-height:53px}
+ .sockets:has(button:nth-child(5)) small{display:none}
+ .sockets:has(button:nth-child(5)) canvas,.sockets .vacant{width:23px;height:21px}
+ #pocket{max-height:156px}
+ #pocket em{font-size:.9rem}
+ #bag p{font-size:.95rem;margin:0 0 3px}
+ .actual{font-size:.96rem}
+ #comparison{padding:0 2px 2px;gap:4px;line-height:1.2}
+ #comparison b{font-size:1rem}
+ .act{width:100%}
+ .act button{flex:auto}
+ footer{padding:0 2px}
+ #tip{font-size:.93rem;flex:1}
+}

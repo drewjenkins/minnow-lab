@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 80" shape-rendering="crispEdges">
+ <title>In the Hold</title>
+ <defs>
+  <path id="cap" d="M44 5h12v3h-4v10h4v3H44v-3h4V8h-4z M60 5h4v3h2v3h2v3h2V5h4v16h-4v-3h-2v-3h-2v-3h-2v9h-4z M83 5h12v4h-4v12h-4V9h-4z M98 5h4v6h5V5h4v16h-4v-6h-5v6h-4z M115 5h11v3h-7v3h6v4h-6v3h7v3h-11z"/>
+  <path id="hold" fill-rule="evenodd" d="M7 31h10v14h13V31h10v38H30V54H17v15H7z M91 31h10v29h17v9H91z M124 31h23v3h6v5h4v22h-4v5h-6v3h-23z M134 40v20h10v-3h3V43h-3v-3z"/>
+  <path id="ring" fill-rule="evenodd" d="M57 30h17v3h6v5h4v5h2v15h-3v5h-4v4h-6v3H57v-3h-6v-4h-4v-5h-2V43h2v-5h4v-5h6z M61 40v3h-4v3h-2v9h3v3h3v2h9v-2h3v-3h3v-9h-2v-3h-4v-3z"/>
+  <g id="all"><use href="#cap"/><use href="#hold"/><use href="#ring"/></g>
+  <g id="side"><path fill="#26344b" d="M8 10h16V7h4V3h4v4h4v3h4v6h-4v3h-4v4h-4v-4h-4v-3H8z"/><path fill="#ffce55" d="M10 12h16V9h3V6h2v3h3v3h4v2h-4v3h-3v3h-2v-3h-3v-3H10z"/><path fill="#fff7c0" d="M28 11h4v4h-4z"/></g>
+ </defs>
+ <use href="#side"/><use href="#side" transform="translate(168) scale(-1 1)"/>
+ <g fill="#24334b" stroke="#24334b" stroke-width="5"><use href="#all" y="4"/><use href="#all"/></g>
+ <use href="#hold" fill="#a04b37" y="3"/><use href="#hold" fill="#ffbf48"/><use href="#cap" fill="#c97439" y="2"/><use href="#cap" fill="#fff6cd"/>
+ <path fill="#ffe694" d="M7 31h10v14h13V31h10v17H7z M91 31h10v17H91z M124 31h23v3h6v5h4v9h-10v-5h-3v-3h-10v8h-10z"/>
+ <path fill="#fffce1" d="M7 31h10v3h-8v9H7z M30 31h10v3h-8v9h-2z M9 45h21v2H9z M91 31h10v3h-8v10h-2z M124 31h23v3h-21v10h-2z M103 60h15v2h-15z"/>
+ <path fill="#e6863e" d="M7 66h10v3H7z M30 66h10v3H30z M91 66h27v3H91z M124 66h23v3h-23z"/>
+ <use href="#ring" y="3" fill="#973c42"/><use href="#ring" fill="#f06041"/>
+ <path fill="#ff8a47" d="M57 30h17v4H57z M45 43h5v12h-5z"/>
+ <path fill="#fff1c4" d="M51 33h7v3h3v6h-4v4h-6v-3h-4v-5h4z M73 33h7v5h4v5h-4v3h-6v-3h-4v-7h3z M47 58h4v-3h7v3h3v6h-3v3h-7v-4h-4z M73 55h7v3h3v5h-4v4h-6v-3h-3v-6h3z"/>
+ <path fill="#fffef0" d="M54 34h8v2h-8z M63 31h7v2h-7z M117 43h3v4h3v3h-3v4h-3v-4h-3v-3h3z M159 22h2v4h3v2h-3v4h-2v-4h-3v-2h3z"/>
+</svg>

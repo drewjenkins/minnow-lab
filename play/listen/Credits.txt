@@ -1,0 +1,47 @@
+In the Hold · sources for the sound and music study
+Every source allows commercial use.
+
+Made for In the Hold, nothing to credit
+Water, rain, crickets, frogs, birds, the loon, the first cat, bubbles and low thumps.
+Made from sines and noise by lab/listen/make.py and lake.py.
+
+Music and reward notes
+First Cast
+Otis, Keep the Change
+Fireflies on Cypress Reach
+Original arrangements. The same scores as today, rendered as two layers with Walzer 0.2.0 by Dominik Scholz. MIT License.
+https://github.com/DominikScholz/walzer
+Instruments: grand piano, harp, vibraphone, marimba and kalimba from the Versilian Community Sample Library, CC0 1.0.
+https://github.com/sgossner/VCSL
+Soft kick by tripjazz, CC0 1.0.
+https://freesound.org/people/tripjazz/sounds/511139
+Shaker and rim click come with Walzer, MIT License.
+
+Catches
+Knocking on wood.wav by Elandre01, CC0 1.0. Edited and layered with a thump and splashes.
+https://freesound.org/people/Elandre01/sounds/594389/
+
+Splashes, boards, bumps and purses
+Earshot by Leon Lin, MIT License, learned from public domain recordings. Edited and layered.
+https://github.com/Leonxlnx/earshot
+Dry planks, in the upgrade click: PlinkFX 0.3.0, CC0 1.0.
+https://github.com/maximilianfeix/plinkfx
+
+Cat, three options from real recordings. The one Andrew picks goes in the game.
+1. Cat purring .wav by pickleparade, CC0 1.0
+https://freesound.org/people/pickleparade/sounds/262955/
+2. Norwegian Forest Cat - Purring & Grooming in Quiet Living Room by TSP-Talk, CC0 1.0
+https://freesound.org/people/TSP-Talk/sounds/846064/
+3. Cat Purr & Meow by Kerzoven, CC0 1.0
+https://opengameart.org/content/cat-purr-meow
+Edited: excerpted, looped, filtered and levelled.
+
+Reel
+FieldRecording_FishingReelMechanism_3 by Omiranda14, CC BY 4.0. This credit must stay visible.
+https://freesound.org/people/Omiranda14/sounds/789553/
+https://creativecommons.org/licenses/by/4.0/
+Edited: excerpted, slowed to half speed, filtered, faded and mixed with nylon line.
+Other recordings behind the reel, all CC0 1.0
+Angel Fly Fish Reel Fast Pull_1.wav by paulprit
+Spinning reel.wav by tosha73
+nylon rope string fishing line handling by kyles

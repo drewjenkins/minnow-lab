@@ -1,0 +1,51 @@
+{
+  "id": "/minnow-lab/",
+  "name": "Minnow Lab",
+  "short_name": "Minnow Lab",
+  "lang": "en",
+  "description": "The workshop for In the Hold. Try prototypes, listen to sounds and review art.",
+  "start_url": "/minnow-lab/",
+  "scope": "/minnow-lab/",
+  "display": "standalone",
+  "background_color": "#106e91",
+  "theme_color": "#106e91",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/minnow-lab/minnow-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/minnow-lab/minnow-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/minnow-lab/minnow-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sound Room",
+      "url": "/minnow-lab/#sound"
+    },
+    {
+      "name": "Art library",
+      "url": "/minnow-lab/#art"
+    },
+    {
+      "name": "Feedback",
+      "url": "/minnow-lab/#feedback"
+    },
+    {
+      "name": "Tasks",
+      "url": "/minnow-lab/#tasks"
+    }
+  ]
+}

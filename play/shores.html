@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lake scenery</title>
+<link rel="stylesheet" href="season/landing.css">
+<style>
+main{width:min(1120px,96vw,max(690px,calc((100svh - 140px)*1.778)));padding:12px 0}
+.viewport{max-width:none;margin:11px 0 15px}
+#lake{cursor:default;touch-action:auto}
+footer,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+nav{gap:4px}
+select{
+ appearance:none;cursor:pointer;border:2px solid #47708c;border-radius:4px;font:inherit;color:var(--paper);
+ padding:6px 27px 6px 7px;min-height:39px;background-color:#16364a;
+ background-image:linear-gradient(45deg,transparent 50%,#ffefc3 50%),linear-gradient(135deg,#ffefc3 50%,transparent 50%);
+ background-size:6px 6px;background-repeat:no-repeat;background-position:right 15px top 50%,right 10px top 50%
+}
+#landmark{min-width:12em}
+nav[hidden]{display:none}
+ select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+ #fleet{gap:5px}
+ #fleet select{color:#adf2d9}
+ #reflections{font-weight:500;min-width:8.2em}
+ @media(max-width:950px){header,footer{justify-content:center}button,select{font-size:.94rem}button{padding-inline:8px}#landmark{min-width:10em}}
+#light{min-width:8.1em}
+#pause{min-width:5.3em}
+output{color:var(--mint);font-size:1rem}
+@media(max-width:700px){header,footer{justify-content:center}button,select{font-size:.875rem}button{padding-inline:6px}#landmark{min-width:11em}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <nav aria-label="Location"><button data-lake="minnow">Minnow Lake</button><button data-lake="reach">Cypress Reach</button></nav>
+  <nav aria-label="Artwork"><button data-art="old">Original</button><button data-art="new">Islands</button><button data-art="fleet">Fleet</button></nav>
+  <button id="pause">Pause</button>
+ </header>
+ <div class="viewport"><canvas id="lake" width="480" height="270" aria-label="Fishing boat and lake scenery"></canvas></div>
+ <footer>
+  <nav aria-label="Island">
+   <button id="prev" aria-label="Previous island">Prev</button><select id="landmark" aria-label="Choose island"></select><button id="next" aria-label="Next island">Next</button>
+  </nav>
+  <nav id="fleet" aria-label="Fleet" hidden>
+   <select id="hull" aria-label="Boat"><option value="cedar">Cedar</option><option value="pine">Pine</option><option value="cabin">Blue Cabin</option></select>
+   <select id="size" aria-label="Hull size"><option value="1">Size 1</option><option value="2">Size 2</option><option value="3">Size 3</option><option value="4">Size 4</option><option value="5">Size 5</option></select>
+   <button id="reflections" aria-pressed="true">Reflections</button>
+  </nav>
+  <nav aria-label="Scene">
+   <select id="light" aria-label="Time of day"><option value="morning">Morning</option><option value="sunset">Sunset</option><option value="moonrise">Moonrise</option></select>
+
+  </nav>
+ </footer>
+ <output id="status" role="status">Loading scenery…</output>
+</main>
+<script type="module" src="season/shores.js"></script>
+</body>
+</html>

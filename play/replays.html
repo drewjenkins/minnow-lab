@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132e3d">
+<title>In the Hold · Desktop playtests</title>
+<style>
+@font-face{font-family:Minnow;src:url(/minnow-lab/sound/art/MinnowSans-Bold.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#102c38;color:#fff4d7;font:16px/1.4 system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,24vw,278px);gap:clamp(12px,2vw,22px);align-items:start;max-width:1580px;margin:auto;padding:clamp(10px,1.9vw,26px)}
+header,div,button{display:flex;align-items:center;gap:10px}
+header,div{justify-content:space-between}
+header{margin-bottom:10px}
+h1,h2,button,output{font-family:Minnow,monospace;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(21px,2.4vw,34px);color:#ffdd91}
+h2{font-size:18px;color:#8be2c4;margin:3px 0 12px}
+small{font-size:12px;letter-spacing:.04em;color:#b3cec9}
+video{aspect-ratio:16/9;display:block;width:100%;max-height:calc(100svh - 168px);min-height:min(185px,50vw);background:#0a1c26;box-shadow:0 0 0 2px #385966}
+p{font-size:15px;line-height:1.4;margin:0;color:#fcf2d4}
+div{margin:14px 0 10px;align-items:flex-start}
+output{color:#87e2c3;white-space:nowrap;font-size:16px;padding:2px 0}
+nav{display:grid;gap:8px}
+button{cursor:pointer;width:100%;background:transparent;text-align:left;color:#fdf1ce;border:2px solid #376070;font-size:18px;padding:6px;box-shadow:0 3px #091d28}
+button img{width:36%;height:auto;aspect-ratio:16/9;object-fit:cover;flex-shrink:0}
+button b{font-size:14px;font-weight:400;color:#86d8c5;display:block;margin-bottom:3px}
+button:hover,button:focus-visible{outline:2px solid #fff7d3;outline-offset:1px}
+button[aria-current=true]{border-color:#ffda7f;background:#20515b;color:#ffe6a3}
+button[aria-current=true] b{color:#ffe6a3}
+@media(max-width:720px),(max-height:445px){
+ main{grid-template-columns:1fr;gap:10px}h2,header small{display:none}nav{grid-template-columns:repeat(auto-fit,minmax(min(144px,46%),1fr))}
+ button{font-size:15px;gap:6px;padding:4px}button b{font-size:12px}p{font-size:14px}video{max-height:calc(100svh - 84px)}
+}
+</style>
+</head>
+<body>
+<main>
+<section>
+<header><h1 id="title">Desktop playtests</h1><small id="build">Minnow Lab</small></header>
+<video controls playsinline preload="auto" aria-labelledby="title" aria-describedby="note"></video>
+<div><p id="note"></p><output aria-label="Moment for feedback">0:00</output></div>
+<small>Review captions and music added. Capture speed varies.</small>
+</section>
+<aside><h2>In the Hold</h2><nav aria-label="Choose a clip"></nav></aside>
+</main>
+<script type="module" src="replays/player.mjs"></script>
+</body></html>

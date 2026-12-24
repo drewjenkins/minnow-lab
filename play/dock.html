@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the dock stands</title>
+<link rel="icon" href="dock/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(dock/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 130px)*1.882)));margin:auto;padding:10px 0}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+[hidden]{display:none!important}
+header div{display:flex;flex-wrap:wrap;gap:3px}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+iframe{display:block;width:100%;aspect-ratio:480/255;border:0;margin:10px 0;background:#07182e}
+section{display:flex;flex-wrap:wrap;gap:14px;align-items:start}section>div{flex:1 1 320px}#map{image-rendering:pixelated;border:2px solid #47708c;border-radius:4px}summary{cursor:pointer;margin:12px 0 6px}#olds{display:flex;flex-wrap:wrap;gap:3px}
+p{margin:0;color:#b7d7e0;max-width:100ch}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div role="group" aria-label="Layout" id="layouts"></div>
+<div role="group" aria-label="Season" id="stages"></div>
+<div role="group" aria-label="Time of day" id="hours"></div>
+<div role="group" aria-label="Weather" id="skies"></div>
+</header>
+<iframe title="The game in this layout"></iframe>
+<section><img id="map" width="360" height="228"><div><p id="note"></p>
+<details id="older"><summary>Older studies</summary><div role="group" aria-label="Older studies" id="olds"></div></details></div></section>
+</main>
+<script type="module">
+const places={bay:['Open water','A stone pier runs out from the town to the lighthouse, with open water behind the crew. The shore curves around the bay, so the town across the water is on the same land. Click the To town sign, or press the left arrow key, to walk to its street and the aquarium.'],
+  bank:['Land behind the crew','The same bay, with grass, a hedge and a tree close behind the crew.']}
+const older={point:['On a point','The land runs out to the lighthouse, and a road leads back to town. Click the To town sign, or press the left arrow key, to walk to the aquarium.'],
+  cove:['Across a cove','The town curves around the far side of the water, so you see it grow from the dock. Click the aquarium over there to go in.'],
+  mole:['Harbor causeway','The lighthouse stands at the end of a stone causeway, with open water on both sides. Click the To town sign, or press the left arrow key, to walk to the aquarium.'],
+  cedar:['Cedar shingles','A timber tower in warm shingles, with the red tiles of today’s roof.'],
+  field:['Mossy fieldstone','Old round stones, ivy on the shaded side and a mossy stall.'],
+  tower:['First sketch: lighthouse','Every season builds one more floor. At night the finished lamp sweeps the lake.'],
+  ferry:['Sketch: old ferry','Otis trades from a patched barge that is refitted a little more every season.'],
+  pier:['Sketch: open pier','No building. The crew, the sky and the lake, with a stall that grows.'],
+  today:['Today','The dock as it is now, with the aquarium hanging under the lake sign.'],
+  shore:['Moved: across the lake','Today’s building, with the aquarium on the far shore.'],
+  walk:['Moved: boardwalk','Today’s building. Click the Boardwalk sign or press the left arrow key.'],
+  lane:['Moved: Orchard Lane','Today’s building. Click the Orchard Lane sign or press the left arrow key.']}
+const stages={1:'Season 1',2:'2',3:'3',4:'4',5:'Season 5'},old={early:1,full:3,later:5}
+const layouts={...places,...older},weathers={sun:'Sunny',rain:'Rain',wind:'Windy'}
+let weather='sun',[layout,stage]=location.hash.slice(1).split('-');stage=old[stage]||stage;if(!layouts[layout])layout='bay';if(!stages[stage])stage='5'
+let hour='day'
+const frame=document.querySelector('iframe')
+function show(){
+  history.replaceState(null,'','#'+layout+'-'+stage)
+  frame.contentWindow.location.replace(new URL(`dock/game.html?layout=${layout}&stage=${stage}&hour=${hour}&weather=${weather}`,location.href))
+  frame.onload=()=>frame.contentWindow.focus()
+  document.getElementById('stages').hidden=['cedar','field'].includes(layout) // painted for season 5 only
+  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===layout||b.value===String(stage)||b.value===hour||b.value===weather)
+  const map=document.getElementById('map');const drawn=['bay','bank','point','cove','mole'].includes(layout);map.hidden=!drawn;if(drawn){map.src=`dock/maps/${layout}.png`;map.alt='Map: '+layouts[layout][1]}
+  if(older[layout])document.getElementById('older').open=true
+  document.getElementById('note').textContent=layouts[layout][1]+' This is the real game on a practice voyage. Nothing is saved.'
+}
+const add=(id,value,text,pick)=>{const b=Object.assign(document.createElement('button'),{value,textContent:text,onclick(){pick(value);show()}});document.getElementById(id).append(b)}
+for(const id in places)add('layouts',id,places[id][0],v=>layout=v)
+for(const id in older)add('olds',id,older[id][0],v=>layout=v)
+for(const id in weathers)add('skies',id,weathers[id],v=>weather=v)
+for(const id in stages)add('stages',id,stages[id],v=>stage=v)
+for(const [id,name] of [['day','Day'],['dusk','Dusk'],['night','Night']])add('hours',id,name,v=>hour=v)
+show()
+</script>
+</body>
+</html>

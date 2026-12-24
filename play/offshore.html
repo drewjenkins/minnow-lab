@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offshore upgrades</title><link rel="stylesheet" href="season/offshore.css"></head>
+<body><main>
+<header><div><small>Minnow Lab &nbsp; / &nbsp; After Cypress Reach</small><h1>Offshore upgrades</h1></div>
+<div class="controls"><select aria-label="Starting balance" id="budget">
+<option>Steady · 4.6M</option><option>Focused · 74.5M</option><option>Test all · 150M</option>
+</select><button id="undo">Undo</button><button id="reset">Reset</button></div></header>
+<section class="bench">
+<div class="left">
+ <div class="ledger"><b><img src="/minnow-lab/art/icons-coin.png" alt=""> <span id="wallet"></span></b><span id="spent"></span></div>
+ <div class="tree" id="tree">
+ <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 15V25H25V50M50 25H75V50M25 50V75H50V85M75 50V75H50"/></svg>
+ </div>
+ <div role="status" id="change">Buy Hold Crates to open both fishing upgrades.</div>
+</div>
+<div class="right">
+ <canvas width="320" height="120" aria-label="Fishing on the lake"></canvas>
+ <div id="stats"></div>
+ <div class="compare">
+ <small>After five prestiges &nbsp; / &nbsp; Concept</small>
+ <h2>Send a dinghy?</h2>
+ <div class="modes"><button id="home">Return home</button><button id="pickup">Auto dinghy</button></div>
+ <div id="times"></div>
+ <div id="bar"><div></div></div>
+ <p id="timing"></p>
+ </div>
+</div>
+</section>
+<details><summary>What's included in this test?</summary>
+<p>Spend a sample balance on seasonal upgrades. Select a new balance to start over. Prices climb fivefold each rank. Each branch shows its next total bonus and base price. Slots, rod and net start at their old maximums without meals, cards or other bonuses.</p>
+<p>The two smaller budgets approximate leftover gold in the season five simulations. The regular game has discounts. The practice wallet pays full price and leaves your save alone.</p>
+<p>The model holds catches steady at 24 fish a second to isolate time lost to travel. At 192 slots that matches an extreme eight-second fill in Spark. The six seconds home exclude selling and sailing back out. Two seconds to transfer is a proposal. This is a timing comparison, not a forecast of your earnings.</p>
+<p>Proposed access requires five completed prestiges, Auto Net and Hold Crates III. Preview either route at any time here. The dinghy would sell once through Otis when full, without choosing a meal or starting a new season. You could always return for upgrades.</p>
+</details></main><script type="module" src="season/offshore.js"></script></body></html>

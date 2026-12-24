@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Dock upgrades · Minnow Lab</title>
+ <link rel="stylesheet" href="season/branches.css">
+</head>
+<body>
+<header>
+ <div class="banner">
+  <div class="name"><img alt="" src="/minnow-lab/art/dock-basket.png"><h1>Dock upgrades</h1></div>
+  <div class="cash"><img alt="" src="/minnow-lab/art/icons-coin.png"><strong id="cash">0g</strong></div>
+  <button id="haul" class="sea">Add haul</button>
+ </div>
+ <div class="tools">
+  <div class="step" role="group" aria-label="Preview after this many prestiges">
+   <span>Prestige</span>
+   <button data-p="0">0</button><button data-p="1">1</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4">4</button><button data-p="5">5</button>
+  </div>
+  <div class="edits"><button id="undo">Undo</button><button id="reset">Reset</button></div>
+ </div>
+ <div id="unlock"></div>
+ <div class="rules" id="rules" hidden>
+  <label>Provisioned <select id="ranks" aria-label="Provisioned rank"></select></label>
+  <div class="compare" role="group" aria-label="Starting gold per rank">
+   <button data-rate="100">100g test</button><button data-rate="200">200g</button>
+  </div>
+  <span id="seed"></span>
+ </div>
+</header>
+<main>
+ <div id="map" tabindex="0" aria-label="Shared gold upgrade tree">
+  <div id="tree"></div>
+  <p id="legend">White paths need a rank in the skill before them. Gold paths are open.</p>
+ </div>
+ <aside aria-label="Selected upgrade">
+  <div id="details"></div>
+  <div id="checkout">
+   <a id="practice" hidden href="/minnow-lab/#play/landing" target="_blank" rel="noopener">Try these ranks</a>
+   <div id="requirement"></div>
+   <button id="buy" class="sea">Buy rank</button>
+  </div>
+ </aside>
+</main>
+<div id="message" role="status"></div>
+<script type="module" src="./season/branches.js"></script>
+</body></html>

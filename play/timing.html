@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five prestiges at Minnow Lake</title><link rel="stylesheet" href="season/harbor.css">
+<style>
+@font-face{font-family:Minnow;src:url(/minnow-lab/sound/art/MinnowSans-Medium.ttf);font-weight:500}
+@font-face{font-family:Minnow;src:url(/minnow-lab/sound/art/MinnowSans-Bold.ttf);font-weight:700}
+html{font-family:Minnow,Lake,monospace}
+main{max-width:842px}nav button{flex:1 0 130px}section p{line-height:1.4}
+#carry{display:block;width:100%;max-width:100%;margin-top:6px;background:#154c60;color:#fff4cb;border:3px solid #30243c;white-space:normal}
+#diff,#first-funds{border-left:4px solid #bf7631;padding:1px 12px;color:#444035}
+#chart{display:block;width:100%;background:#144659;border:3px solid #30243c}
+#times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:4px}
+#times>b{background:#f6c575;border:2px solid #724337;padding:6px 2px}
+#times small{display:block;font-weight:500}
+#range b{color:#005552}#spread{font-size:.92rem}#duration{color:#ffdf8e;font-size:1.35rem}.row label{flex:1;min-width:min(100%,200px);margin:0}
+#line{border-left:4px solid #925839;padding-left:15px;margin:10px}
+#line p{position:relative;margin:0 0 .8rem}
+#line p:before{content:"";position:absolute;left:-23px;top:.25em;width:8px;height:8px;background:#fdc95a;border:2px solid #38283a}
+#line b{color:#005552;padding-right:10px}
+small{line-height:1.35}details summary{cursor:pointer;font-weight:bold;font-size:1.08rem}
+details p{margin-top:10px}#goalValue{min-width:62px}
+@media(max-width:490px){#times small{font-size:.85rem}nav button{flex:1 0 85px;padding:0}#times b{font-size:.96rem}}
+</style>
+<main><header><h1>Five prestiges</h1><strong id="duration"></strong></header>
+<nav aria-label="Play style" id="profiles"><button>Relaxed</button><button aria-pressed="true">Steady</button><button>Focused</button></nav>
+<section class="stack">
+<h2 id="plan"></h2><p id="describe"></p>
+<div id="times"></div><p id="first-funds"></p><div class="trail" id="trail"></div>
+<canvas id="chart" width="660" height="190" aria-label="Total fish sold over five seasons. Shaded band marks the 3–4 hour goal."></canvas>
+<p id="range"></p><p id="spread"></p>
+<label class="carry"><strong>What if you kept more?</strong>
+<select id="carry" aria-label="Carried over at prestige">
+<option value="base">Regular reset · 200g per rank</option>
+<option value="hull">Keep first hull upgrade</option>
+<option value="hook">Keep 24 m line + second hook</option>
+<option value="auto">Keep auto-fishing</option>
+<option value="kit">Keep line, hook + auto-fishing</option>
+<option value="net">Keep the net</option>
+<option value="tool">Keep unlocked rods and net</option>
+<option value="repeat">Half price for repeat upgrades</option>
+</select></label>
+<p id="diff" aria-live="polite"></p><label class="control">Catch rate<output id="rateValue"></output><input id="rate" type="range" min="60" max="140" step="5" value="100"></label>
+<div class="row">
+<label class="control">Season targets<output id="goalValue"></output><input id="goal" type="range" min="60" max="140" step="5"></label>
+<label class="control">Dock stop<output id="dockValue"></output><input id="dock" type="range" min="5" max="100" step="5"></label></div>
+<div class="row"><button id="reset" class="plain">Use first pass</button><span id="versus"></span></div>
+</section>
+<div class="grid"><section class="stack"><h2>One sample campaign</h2><p id="sample"></p><div id="line"></div><small>Times include previous seasons. Each target counts only the fish sold in that season.</small></section>
+<section class="stack"><h2>Sample totals</h2><div id="catch"></div><h2>What to watch</h2><div id="measure"></div><h2>From your playtest</h2><p>192 fish in 3–5 minutes with Deep Jig and a shiny Burbot meal. 177 shiny Lake Sturgeon alone earned 5,661,432g.</p><p>That’s 99.6% of the sale. Counting fish sold gives a mixed haul the same progress as an all-shiny haul of the same size.</p></section></div>
+<section class="stack" style="margin-top:14px"><details><summary>What changed in the first pass?</summary><div id="comparison"></div><div id="costs"></div></details><details><summary>What goes into the estimate?</summary><div id="assume"></div></details></section>
+</main><script type="module" src="season/timing.js"></script></html>

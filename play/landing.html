@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Perfect Landing</title>
+ <link rel="stylesheet" href="season/landing.css">
+</head>
+<body>
+<main>
+ <header>
+  <div><small>Minnow Lake &nbsp; / &nbsp; Practice</small><h1>Perfect Landing</h1></div>
+  <div class="settings">
+   <div class="group" role="group" aria-label="Gear">
+    <button data-gear="rod"><img src="/minnow-lab/art/icons-rod.png" alt="">Rod</button>
+    <button data-gear="net"><img src="/minnow-lab/art/icons-net.png" alt="">Net</button>
+   </div>
+   <div class="group" role="group" aria-label="Visual cue">
+    <button data-cue="gate">Gauge</button><button data-cue="ring">Ring</button>
+   </div>
+   <button id="upgrades" aria-haspopup="dialog"><img src="/minnow-lab/art/icons-spark.png" alt="">Upgrades</button>
+   <button id="light" aria-label="Switch between day and sunset" title="Switch between day and sunset">Sunset</button>
+  </div>
+ </header>
+ <section class="viewport" aria-label="Practice lift">
+  <button id="lake" aria-label="Hold to reel. Release in green for speed and extra gold.">
+   <canvas width="480" height="270"></canvas>
+   <div class="wallet"><img src="/minnow-lab/art/icons-coin.png" alt=""><b id="total">0</b><span id="bonus">+0</span></div>
+   <div id="float" hidden></div>
+   <div id="action"><span id="hint">Hold to reel</span></div>
+  </button>
+ </section>
+ <section class="strip">
+  <p id="help">Hold click or Space. <span id="when"></span> <b id="rate"></b></p>
+  <p aria-live="polite" id="readout"></p>
+ </section>
+ <section class="controls">
+  <div role="group" aria-label="Reel speed" class="group">
+   <button data-speed="steady">Steady</button>
+   <button data-speed="winch">Max winch</button>
+   <button data-speed="burst">+ Quick hands</button>
+  </div>
+  <label id="liftOption"><input id="lift" type="checkbox"> Perfect Lift</label>
+  <label id="pullOption"><input id="pull" type="checkbox"> Rod physics</label>
+  <span id="speed"></span>
+  <button id="reset">Reset</button>
+ </section>
+ <details>
+  <summary>Test details</summary>
+  <p>Perfect landings this session <b id="streak">0 / 0</b></p>
+  <p>Release in green to finish the reel almost instantly and earn extra gold. Release above green to reel in quickly at the usual value. Release below green and your catch sinks until you pull again. Keep holding for an ordinary landing.</p>
+  <p>Steady Hand widens the green band around the same target. On fast pulls the marker slows as it crosses the target. The full reel takes the same time. The original ring is still here for comparison and scores on contact.</p>
+  <p>After a landing, let go and watch the empty gear drop. Hold again on the way down to reel as soon as the next catch bites. A perfect lift earns at least 1g extra for the whole catch, even with a net.</p>
+  <p>Steady uses a 32 m line at 20 m/s. Max winch uses 64 m at 140 m/s. Quick hands adds 70% speed. Perfect Lift simulates starting the rod right after a bite, with a 60% boost for up to half a second. Switch on Rod physics to feel the hook slow down near the boat. This models a 60 fps pull from rest with Linear bobbers. Actual speeds depend on tackle, depth and other bonuses.</p>
+  <p>Practice gold resets on reload. No game progress changes.</p>
+ </details>
+</main>
+<dialog id="skills" aria-labelledby="skills-title">
+ <form method="dialog">
+  <header><h2 id="skills-title">Landing upgrades</h2><button value="close" aria-label="Close upgrades">Close</button></header>
+  <p>Try any rank for free. Both skills work with rods and nets.</p>
+  <div id="ranks"></div>
+  <div class="skill-actions">
+   <a id="tree-link" href="/minnow-lab/#play/branches/0-grip-200-0-5cwg-" target="_blank" rel="noopener">Open skill tree</a>
+   <button class="apply" value="apply">Try on the lake</button>
+  </div>
+ </form>
+</dialog>
+<script type="module" src="season/landing.js"></script>
+</body>
+</html>

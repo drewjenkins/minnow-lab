@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better catches</title>
+<link rel="stylesheet" href="season/landing.css">
+<link rel="stylesheet" href="season/effects.css">
+<link rel="stylesheet" href="season/catches.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="group" id="ideas" role="group" aria-label="Streak idea"></div>
+  <div class="group"><button data-mode="watch">Watch</button><button data-mode="try">Try it</button></div>
+</header>
+<div class="viewport">
+  <button id="lake" class="manual" aria-label="Hold to reel, let go in green"><canvas width="1440" height="810"></canvas></button>
+</div>
+<div class="strip"><p id="help">Loading the lake…</p><output id="result"></output></div>
+<section class="row">
+  <div class="group" role="group" aria-label="Lake"><button data-lake="early">First trips</button><button data-lake="packed">Packed lake</button></div>
+  <div class="group" role="group" aria-label="Giant fight"><span>Giant</span><button data-fight="tug">Tug</button><button data-fight="beat">Rhythm</button><button data-fight="track">Follow</button><button id="call">Bring it now</button></div>
+  <div class="group"><button id="pause">Pause</button><button id="replay">Replay</button><button id="slow" aria-pressed="false">Half speed</button><button id="sound" aria-pressed="true">Sound</button></div>
+</section>
+<p class="note" id="note"></p>
+</main>
+<script type="module" src="season/catches.js"></script>
+</body>
+</html>

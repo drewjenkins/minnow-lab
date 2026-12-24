@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Listen at the dock</title><link rel="stylesheet" href="season/style.css"><style>
+main{max-width:840px}.scene{margin-bottom:12px}#report{font-size:1rem;color:#ffefb5}#stage{position:relative}.tune{gap:5px}.tune button{flex:auto}.line{border-top:2px dashed #c8904e;padding-top:10px}#takes button{flex:1}#takes{align-items:stretch}.bits button{font-size:.96rem;flex:auto}.mixes{margin-top:14px}</style>
+<main><header><h1>Sound check</h1><div role="status" id="report">Pick a place to start the music</div></header>
+<div id="stage"><canvas class="scene" width="320" height="120"></canvas></div>
+<div class="actions tune"><button data-song="01">Minnow Lake</button><button data-song="02">Harbor Market</button><button data-song="03">Cypress Reach</button><button id="stop">Stop</button></div>
+<div class="grid mixes">
+<section class="stack"><h2>Volume</h2><div id="vol"></div><div class="actions bits"><button data-clip="splash3">Cast</button><button data-clip="hook3">Hook</button><button data-clip="multi3">Catch six</button><button id="reel">Reel in</button></div><div class="actions bits"><button data-clip="dock1">Dry step</button><button data-clip="dock2">Old boards</button><button data-clip="dock3">Heavy step</button><button data-clip="dock4">Walk past</button></div></section>
+<section class="stack"><h2><img class="icon" src="/minnow-lab/art/dock-purse.png" alt=""> Otis’s toss</h2><p>Listen for the weight of the bag and the coins settling as it lands.</p>
+<div id="takes" class="actions"><button data-bag="1">In the palm</button><button data-bag="2">Loose pennies</button><button data-bag="3">Canvas sack</button></div>
+<div class="line stack"><p>Each pull chooses a different reel. A quick catch plays one wet pop per fish with a single reel.</p><a target="_top" href="/minnow-lab/#sound/purse1">Star your favorite coin bags</a> · <a href="season/Credits.txt" target="_blank">Credits</a></div></section>
+</div>
+<section class="stack" style="margin-top:14px"><h2>Listen for the loop</h2><p>Hear the last second of each tune flow into its first. The three loops turn over at 1, 3 and 5 seconds, in lake, market and cypress order.</p><div class="actions"><button id="joins">Hear all three · 6s</button></div></section>
+</main><script type="module" src="season/mix.js"></script></html>

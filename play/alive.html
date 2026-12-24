@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bringing Pip to life</title>
+<link rel="icon" href="alive/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(alive/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 150px)*1.882)));margin:auto;padding:10px 0}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+header div{display:flex;flex-wrap:wrap;gap:3px}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{position:relative;overflow:hidden;margin:10px auto;background:#07182e}
+#stage{position:absolute;left:0;bottom:0}
+iframe{display:block;width:100%;height:100%;border:0}
+#stage b{position:absolute;top:95.5%;transform:translate(-50%,-50%);padding:0 .5em .15em;border-radius:3px;background:#14223bdd;font-size:16px;white-space:nowrap;pointer-events:none}
+p{margin:0 0 6px;color:#b7d7e0;max-width:100ch}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div role="group" aria-label="What Pip wears" id="outfits"></div>
+<div><button id="catch">Catch a fish</button><button id="close" aria-pressed="false">Close up</button></div>
+</header>
+<div id="view"><div id="stage"><iframe title="Three Pips on the dock" src="alive/game.html"></iframe>
+<b style="left:8.3%">Today</b><b style="left:20%">Last try</b><b style="left:31.3%">New</b></div></div>
+<p><b>The new Pip.</b> The fisherman’s own body and movement, with the red headband, striped shirt and big round hair back. Watch the face: Pip glances at you, the cat and the float, hums, and grins at a catch.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),study=()=>frame.contentWindow.study,$=id=>document.getElementById(id)
+const outfits={own:'Own clothes',snack:'Chef’s hat'}
+let worn=outfits[location.hash.slice(1)]?location.hash.slice(1):'own'
+function wear(id){worn=id;if(study())study().outfit=id;history.replaceState(null,'','#'+id);for(const b of $('outfits').children)b.setAttribute('aria-pressed',b.dataset.id===id)}
+for(const [id,name] of Object.entries(outfits)){const b=Object.assign(document.createElement('button'),{textContent:name,onclick:()=>wear(id)});b.dataset.id=id;$('outfits').append(b)}
+$('catch').onclick=()=>study()?.catchNow()
+// The game draws in whole pixels, so its frame is a whole number of them too. The close-up draws it bigger and shows one corner.
+let close=false
+function fit(){
+  const dpr=devicePixelRatio,room=document.querySelector('main').clientWidth,k=Math.max(1,Math.floor(room*dpr/480)),big=close?Math.round(k*1.5):k
+  $('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'
+  $('stage').style.width=480*big/dpr+'px';$('stage').style.height=255*big/dpr+'px'
+}
+$('close').onclick=e=>{close=!close;e.currentTarget.setAttribute('aria-pressed',close);fit()}
+addEventListener('resize',fit);fit()
+wear(worn)
+const wait=setInterval(()=>{if(!study())return;clearInterval(wait);study().outfit=worn},50)
+</script>
+</body>
+</html>

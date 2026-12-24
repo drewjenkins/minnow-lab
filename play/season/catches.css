@@ -1,0 +1,9 @@
+#ideas button{font-size:17px;padding-inline:12px}
+#ideas i{font-style:normal;color:var(--gold)}
+#ideas [aria-pressed=true] i{color:inherit}
+.group span{color:#acd0dc;font-size:15px;margin-right:4px}
+#call{color:var(--gold);border-color:#ad7a43}
+#call:disabled{opacity:.45;cursor:default}
+button[data-mode=try]:not([aria-pressed=true]){color:var(--gold);border-color:#ad7a43}
+/* The canvas is at least as sharp as the screen, so shrink it smoothly instead of dropping pixels. */
+#lake canvas{image-rendering:auto}

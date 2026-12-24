@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dockside luck</title><link rel="stylesheet" href="season/style.css"><style>
+main{max-width:810px}#view{position:relative}#cat{position:absolute;left:25%;top:30%;width:24%;height:48%;min-width:48px;background:transparent;border:0;box-shadow:none}#cat:hover{outline:2px dashed #ffed94}
+#hearts{display:flex;gap:3px}#hearts img{width:min(7%,30px);height:auto}#hearts img.off{opacity:.25;filter:grayscale(1)}
+#buff{font-weight:700;background:#065b57;color:#fff0c9;padding:7px 12px;border:2px solid var(--ink)}
+</style><main><header><h1>Dockside luck</h1><span id="buff">Ten pets for a stretch</span></header><div id="view"><canvas width="320" height="120" class="scene"></canvas><button aria-label="Pet the dock cat" id="cat"></button></div>
+<section class="stack"><div class="bar"><h2 id="count"></h2><button id="pet" class="gold">Pet the cat</button></div>
+<div id="hearts"></div><p>Pet the cat ten times for 10% more gold for ten minutes. Another ten pets refresh the clock. The bonus stays at 10%.</p><div class="bar"><button id="sell">Try a 100 gold sale</button><strong role="status" id="gold">Practice sale</strong></div></section></main><script type="module" src="season/cat.js"></script></html>

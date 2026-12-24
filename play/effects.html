@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfect Landing · Effects</title>
+<link rel="stylesheet" href="season/landing.css">
+<link rel="stylesheet" href="season/effects.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="group" id="looks" aria-label="Landing effect"></div>
+  <div class="group"><button id="pause">Pause</button><button id="replay">Replay</button></div>
+</header>
+<div class="viewport">
+  <button id="lake" aria-label="Hold to reel and release in green"><canvas width="1280" height="720" aria-label="Perfect Landing"></canvas></button>
+</div>
+<div class="strip">
+  <p id="help">Loading the lake…</p><output id="result" aria-live="polite"></output>
+</div>
+<section class="row">
+  <div class="group">
+    <button data-outcome="perfect">Perfect</button><button data-outcome="late">Late</button><button data-outcome="held">Hold</button><button data-outcome="manual">Try it</button>
+  </div>
+  <div class="group"><button data-gear="rod">Rod</button><button data-gear="net">Net</button></div>
+  <button id="slow" aria-pressed="false">Half speed</button>
+</section>
+<section class="row">
+  <div class="group"><button data-light="morning">Day</button><button data-light="sunset">Sunset</button><button data-light="moonrise">Night</button></div>
+  <label><input type="checkbox" id="density">Busy lake</label>
+  <label><input type="checkbox" id="speed">Fast reel</label>
+  <label><input type="checkbox" id="accents">Bite &amp; landing</label>
+</section>
+<p class="note" id="note">Pick a close-up to see the full lake. Hold Space to take over.</p>
+</main>
+<script type="module" src="season/effects.js"></script>
+</body>
+</html>

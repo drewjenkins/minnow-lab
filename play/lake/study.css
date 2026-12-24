@@ -1,0 +1,34 @@
+/* The Lab's controls around a study. The lake inside uses the game's own style.css. */
+@font-face{font-family:Minnow;src:url(assets/MinnowSans-Medium.ttf);font-weight:500}
+@font-face{font-family:Minnow;src:url(assets/MinnowSans-Bold.ttf);font-weight:700}
+html,body{height:auto;min-height:100%;overflow:auto}
+body{display:block;background:#0d2738}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 190px)*1.882)));margin:auto;padding:10px 0;font:500 16px/1.35 Minnow,monospace;font-variant-ligatures:none;--mint:#83ecc3}
+main>header,main>.strip,main>.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:0;padding:0;min-height:0;margin:10px 0}
+.group{display:flex;gap:3px;align-items:center}
+main .group button{font-weight:700;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px}
+main .group button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+main .group button:hover{filter:brightness(1.15)}
+.frame{display:grid;place-items:center;background:#07182e}
+#result{color:#ffcf65}main>.note{color:#b7d7e0;max-width:100ch;font-size:15px}
+#game.paused *{animation-play-state:paused!important}
+/* Past full, the bar starts again in gold on top of the red. */
+#hold.over i{position:relative}#hold.over i:after{content:'';position:absolute;inset:0 auto 0 0;width:calc(100%*var(--over));background:var(--gold)}
+#hold.over #full{background:#3fb98a}#hold.over #count{color:var(--brick)}
+#route{position:absolute;left:calc(8*var(--px));top:calc(46% + 38*var(--px));display:flex;gap:calc(2*var(--px));transform:translateY(-50%);pointer-events:none;background:#14223be0;padding:calc(3*var(--px));border-radius:calc(2*var(--px))}
+#route i{width:calc(4*var(--px));height:calc(4*var(--px));background:var(--mint);outline:var(--px) solid var(--ink);animation:dot .35s}
+#route i.warm{background:var(--gold)}#route i.hot{background:#ff7a59}#route i.gone{opacity:.25}
+#route img{position:absolute;bottom:calc(5*var(--px));left:calc(100%*var(--at,1));width:calc(22*var(--px));height:auto;transform:translateX(-30%)}
+@keyframes dot{0%{transform:scale(2.6)}}
+#side{visibility:hidden}
+/* Perks that combine */
+#perks{flex-wrap:wrap;margin:10px 0}#perks button{display:flex;align-items:center;gap:6px}#perks img{width:33px;height:27px;padding:2px;background:#fff2ce;border-radius:3px}#perks u{color:#a8442f}
+#own{position:absolute;left:calc(8*var(--px));top:calc(26*var(--px));display:flex;gap:calc(3*var(--px));pointer-events:none}
+#own i{display:block;background:var(--paper);outline:var(--px) solid var(--ink);padding:calc(1*var(--px));line-height:0}#own img{width:calc(22*var(--px));height:calc(18*var(--px))}
+#own i.better{background:var(--gold)}#own i.hit{animation:hit .55s}
+@keyframes hit{0%{transform:none}25%{transform:translateY(calc(-4*var(--px))) scale(1.35);background:#79ffae;box-shadow:0 0 0 calc(2*var(--px)) #fffbdc}}
+#deal{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:calc(5*var(--px));background:#0b222f9c}
+#deal h2{font-size:calc(11*var(--px))}#deal .cards{width:calc(400*var(--px))}
+#deal .card{min-height:calc(112*var(--px));color:var(--ink)}#deal canvas{image-rendering:pixelated;outline:var(--px) solid var(--ink);max-width:100%}
+#deal .links{display:flex;gap:calc(2*var(--px));min-height:calc(18*var(--px));align-items:center}#deal .links img{width:calc(22*var(--px));height:calc(18*var(--px));background:var(--mint);outline:var(--px) solid var(--ink)}
+#game .pop.chain{font-size:1.5em;color:#fff2a8}

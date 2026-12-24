@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minnow Lake</title>
+<link rel="stylesheet" href="season/shoal.css">
+<script type="module" src="season/shoal.js"></script>
+</head><body>
+<main id="lake" hidden>
+ <button type="button" id="window" class="stage" aria-label="Hide controls for a clean view" aria-pressed="false">
+  <canvas id="water" width="480" height="270" role="img" aria-label="An animated pixel-art view of Minnow Lake"></canvas>
+ </button>
+ <div class="rail">
+  <div class="group" id="hours" role="group" aria-label="Light">
+   <button data-light="morning">Morning</button><button data-light="sunset">Sunset</button><button data-light="moonrise">Moonrise</button>
+  </div>
+  <div class="group" role="group" aria-label="View">
+   <button data-place="lake">Lake</button><button data-place="dock">Dock</button>
+  </div>
+  <button id="life">Details</button>
+  <button id="busy">Big school</button>
+  <button id="pause">Pause</button>
+  <button id="clean">Hide controls</button>
+ </div>
+ <span role="status" class="sr" id="description"></span>
+</main>
+<main id="studio" hidden>
+ <header>
+  <div class="group" id="browse">
+   <button id="back" aria-label="Previous species">‹</button>
+   <select id="species" aria-label="Species"></select>
+   <button id="next" aria-label="Next species">›</button>
+  </div>
+  <div class="group" role="group" aria-label="Color">
+   <button id="plain">Standard</button><button id="shiny">Shiny</button>
+  </div>
+  <div class="group" role="group" aria-label="Scale">
+   <button id="single">Close-up</button><button id="school">School</button>
+  </div>
+ </header>
+ <div class="poses" id="poses" role="group" aria-label="Fish designs"></div>
+ <div class="foot">
+  <span id="label" role="status"></span>
+  <div class="group">
+   <button id="play">Pause</button><button id="step" aria-label="Advance one frame">Step ›</button>
+  </div>
+ </div>
+ <div class="indexLine"><span>Species</span><span id="count"></span></div>
+ <div id="index" role="group" aria-label="Choose a species"></div>
+</main>
+<p id="error" role="alert" hidden>Couldn’t load the fish. Check your connection and reload.</p>
+</body></html>

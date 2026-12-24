@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perks at sea</title>
+<link rel="stylesheet" href="season/levels.css">
+</head>
+<body>
+<main>
+<header>
+ <div><small>Minnow Lab · Practice</small><h1>Perks at sea</h1></div>
+ <div class="controls">
+  <label>Season<select id="season" aria-label="Season"></select></label>
+  <label>Play style<select id="style" aria-label="Play style"></select></label>
+ </div>
+</header>
+<section class="chart" aria-label="Level timing">
+ <div class="summary"><b id="goal"></b><label id="plan" hidden><input type="checkbox" id="offshore"> Buy Offshore after sales</label><span>24 simulations · median trips</span></div>
+ <div id="routes"></div>
+</section>
+<section class="build" aria-label="Try the choices">
+ <div class="scene">
+  <canvas width="320" height="120" aria-hidden="true"></canvas>
+  <div class="strip"><strong id="xp"></strong><div id="kit" aria-label="Your build"></div></div>
+ </div>
+ <div class="deck">
+  <div class="action"><h2 id="call" aria-live="polite"></h2><button id="undo">Undo</button><button id="reset">Restart</button></div>
+  <div id="options"></div>
+ </div>
+</section>
+<p id="note"></p>
+<details><summary>How the comparison works</summary>
+<p>Both rows replay the same 24 simulated seasons, with seeds 101–124. Each dot marks a median trip when a choice becomes available. A 2 on a dot means two picks. The count at right is the median number of trips after the final pick. Medians can fall between trips.</p>
+<p>Each fish you land earns a point, even if you cook it. Only fish sold count toward the season. Fixed thresholds are 6, 20, 40, 68, 104 and 150. The scaled row uses those as minimums and scales later choices to the sale goal. The first season keeps its original thresholds.</p>
+<p>From season four, turn on Offshore to spend leftover gold after each sale on the cheapest available rank. Both rows then use those same simulated trips. The simulation includes the larger hold, rod and net capacity and winch speed. It excludes the proposed dinghy and any effect from the cards.</p>
+<p>Try six decisions below the chart. Each pick jumps to the next offer. Practice offers follow a fixed order so the same link always replays the same choice. A gold frame and plus sign mark an upgrade in its original slot. Your choices leave the trip estimates and your real save alone.</p></details>
+</main>
+<script type="module" src="season/levels.js"></script>
+</body></html>

@@ -1,0 +1,446 @@
+{
+  "school": {
+    "cell": [
+      96,
+      40
+    ],
+    "anchor": [
+      48,
+      20
+    ],
+    "facing": "left",
+    "frames": 8,
+    "fps": 8,
+    "standard": "MinnowFish.png",
+    "shiny": "MinnowShiny.png",
+    "records": [
+      {
+        "name": "Emerald Shiner",
+        "id": "shiner",
+        "row": 0,
+        "sparkRow": 0,
+        "rect": [
+          30,
+          12,
+          35,
+          17
+        ]
+      },
+      {
+        "name": "Pumpkinseed",
+        "id": "pumpkinseed",
+        "row": 1,
+        "sparkRow": 1,
+        "rect": [
+          26,
+          5,
+          43,
+          31
+        ]
+      },
+      {
+        "name": "Yellow Perch",
+        "id": "perch",
+        "row": 2,
+        "sparkRow": 2,
+        "rect": [
+          22,
+          7,
+          52,
+          26
+        ]
+      },
+      {
+        "name": "Rainbow Trout",
+        "id": "trout",
+        "row": 3,
+        "sparkRow": 3,
+        "rect": [
+          15,
+          7,
+          66,
+          27
+        ]
+      },
+      {
+        "name": "Northern Pike",
+        "id": "pike",
+        "row": 4,
+        "sparkRow": 4,
+        "rect": [
+          6,
+          8,
+          83,
+          25
+        ]
+      },
+      {
+        "name": "Lake Whitefish",
+        "id": "whitefish",
+        "row": 5,
+        "sparkRow": 5,
+        "rect": [
+          14,
+          4,
+          68,
+          32
+        ]
+      },
+      {
+        "name": "Walleye",
+        "id": "walleye",
+        "row": 6,
+        "sparkRow": 6,
+        "rect": [
+          9,
+          4,
+          77,
+          31
+        ]
+      },
+      {
+        "name": "Arctic Char",
+        "id": "char",
+        "row": 7,
+        "sparkRow": 7,
+        "rect": [
+          11,
+          6,
+          74,
+          29
+        ]
+      },
+      {
+        "name": "Burbot",
+        "id": "burbot",
+        "row": 8,
+        "sparkRow": 8,
+        "rect": [
+          8,
+          9,
+          80,
+          24
+        ]
+      },
+      {
+        "name": "Lake Sturgeon",
+        "id": "sturgeon",
+        "row": 9,
+        "sparkRow": 9,
+        "rect": [
+          3,
+          3,
+          90,
+          31
+        ]
+      },
+      {
+        "name": "Bluegill",
+        "id": "bluegill",
+        "row": 10,
+        "sparkRow": 10,
+        "rect": [
+          19,
+          2,
+          58,
+          36
+        ]
+      },
+      {
+        "name": "Largemouth Bass",
+        "id": "largemouth",
+        "row": 11,
+        "sparkRow": 15,
+        "rect": [
+          8,
+          4,
+          79,
+          32
+        ]
+      },
+      {
+        "name": "Black Crappie",
+        "id": "crappie",
+        "row": 12,
+        "sparkRow": 11,
+        "rect": [
+          15,
+          1,
+          65,
+          38
+        ]
+      },
+      {
+        "name": "Common Carp",
+        "id": "carp",
+        "row": 13,
+        "sparkRow": 18,
+        "rect": [
+          7,
+          3,
+          81,
+          34
+        ]
+      },
+      {
+        "name": "Channel Catfish",
+        "id": "catfish",
+        "row": 14,
+        "sparkRow": 19,
+        "rect": [
+          5,
+          5,
+          85,
+          29
+        ]
+      },
+      {
+        "name": "Rainbow Darter",
+        "id": "darter",
+        "row": 15,
+        "sparkRow": 13,
+        "rect": [
+          25,
+          9,
+          46,
+          23
+        ]
+      },
+      {
+        "name": "Brook Trout",
+        "id": "brookie",
+        "row": 16,
+        "sparkRow": 14,
+        "rect": [
+          12,
+          6,
+          72,
+          29
+        ]
+      },
+      {
+        "name": "Arctic Grayling",
+        "id": "grayling",
+        "row": 17,
+        "sparkRow": 23,
+        "rect": [
+          12,
+          1,
+          72,
+          34
+        ]
+      },
+      {
+        "name": "Sockeye Salmon",
+        "id": "sockeye",
+        "row": 18,
+        "sparkRow": 26,
+        "rect": [
+          7,
+          3,
+          82,
+          32
+        ]
+      },
+      {
+        "name": "Slimy Sculpin",
+        "id": "sculpin",
+        "row": 19,
+        "sparkRow": 17,
+        "rect": [
+          17,
+          8,
+          61,
+          26
+        ]
+      },
+      {
+        "name": "Threespine Stickleback",
+        "id": "stickleback",
+        "row": 20,
+        "sparkRow": 12,
+        "rect": [
+          26,
+          7,
+          43,
+          26
+        ]
+      },
+      {
+        "name": "Striped Bass",
+        "id": "stripedbass",
+        "row": 21,
+        "sparkRow": 24,
+        "rect": [
+          8,
+          4,
+          79,
+          32
+        ]
+      },
+      {
+        "name": "Freshwater Drum",
+        "id": "drum",
+        "row": 22,
+        "sparkRow": 20,
+        "rect": [
+          13,
+          3,
+          69,
+          35
+        ]
+      },
+      {
+        "name": "Gizzard Shad",
+        "id": "shad",
+        "row": 23,
+        "sparkRow": 16,
+        "rect": [
+          17,
+          2,
+          62,
+          34
+        ]
+      },
+      {
+        "name": "Golden Redhorse",
+        "id": "redhorse",
+        "row": 24,
+        "sparkRow": 21,
+        "rect": [
+          9,
+          6,
+          77,
+          29
+        ]
+      },
+      {
+        "name": "American Eel",
+        "id": "eel",
+        "row": 25,
+        "sparkRow": 25,
+        "rect": [
+          6,
+          13,
+          85,
+          16
+        ]
+      },
+      {
+        "name": "Bowfin",
+        "id": "bowfin",
+        "row": 26,
+        "sparkRow": 22,
+        "rect": [
+          7,
+          8,
+          81,
+          26
+        ]
+      },
+      {
+        "name": "Tiger Muskellunge",
+        "id": "tigermuskie",
+        "row": 27,
+        "sparkRow": 28,
+        "rect": [
+          4,
+          7,
+          88,
+          27
+        ]
+      },
+      {
+        "name": "Longnose Gar",
+        "id": "gar",
+        "row": 28,
+        "sparkRow": 27,
+        "rect": [
+          3,
+          8,
+          89,
+          24
+        ]
+      },
+      {
+        "name": "American Paddlefish",
+        "id": "paddlefish",
+        "row": 29,
+        "sparkRow": 29,
+        "rect": [
+          3,
+          3,
+          89,
+          32
+        ]
+      }
+    ]
+  },
+  "birds": {
+    "file": "MinnowBirds.png",
+    "cell": [
+      40,
+      32
+    ],
+    "anchor": [
+      20,
+      16
+    ],
+    "frames": 8,
+    "facing": "left",
+    "records": [
+      {
+        "name": "Gull",
+        "id": "gull",
+        "fps": 8,
+        "loop": true,
+        "row": 0,
+        "rect": [
+          8,
+          3,
+          24,
+          24
+        ]
+      },
+      {
+        "name": "Kingfisher",
+        "id": "kingfisher",
+        "fps": 13,
+        "loop": true,
+        "row": 1,
+        "rect": [
+          9,
+          6,
+          23,
+          19
+        ]
+      },
+      {
+        "name": "Kingfisher dive",
+        "id": "dive",
+        "fps": 12,
+        "loop": false,
+        "row": 2,
+        "rect": [
+          9,
+          3,
+          23,
+          22
+        ]
+      },
+      {
+        "name": "Goose",
+        "id": "goose",
+        "fps": 7,
+        "loop": true,
+        "row": 3,
+        "rect": [
+          2,
+          2,
+          33,
+          26
+        ]
+      }
+    ]
+  }
+}

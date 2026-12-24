@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Minnow wildlife</title><link rel="stylesheet" href="season/style.css">
+<style>
+body{background:#154f60}main{max-width:990px}.pond{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,144px),1fr));gap:8px}
+.pond button{padding:6px 2px 9px;background:#125969;line-height:1.12;display:grid;grid-template-rows:auto 2.3em;justify-items:center;align-items:center;box-shadow:inset 0 2px #51b4a6}.pond button[aria-pressed=true]{background:#26929b;color:white;border-color:#ffd479;outline:1px solid #30243c}
+.pond canvas{width:100%;max-width:192px}.pond span{max-width:15ch}.pair{display:flex;gap:10px;text-align:center;justify-content:center}.pair>div{width:50%}.pair canvas{width:100%;display:block;background:#62bfc3;border:3px solid #31233a}.pair strong{display:block;margin:5px 0}.bar{margin-bottom:8px}
+#sky{background:#97cee5;width:100%;border:3px solid #32243a}#flock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#flock canvas{width:100%;max-width:186px;background:#acdcdc}#flock div{text-align:center}
+@media(max-width:530px){#flock{grid-template-columns:1fr 1fr}.pond{grid-template-columns:repeat(2,1fr)}.row .actions{width:100%}.pair{gap:4px}.pair strong{font-size:.95rem}section{padding:9px}}
+</style><main><header><h1 id="title">Minnow wildlife</h1><div class="actions"><button id="pause">Pause</button></div></header><div id="screen"></div></main><script type="module" src="season/wildlife.js"></script></html>
