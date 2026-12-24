@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An evening at the sushi counter</title>
+<base href="sushi/">
+<link rel="icon" href="assets/MinnowCat.png">
+<style>
+@font-face{font-family:Minnow;src:url(assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d1b2c;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1800px,97vw);margin:auto;padding:10px 0;text-align:center}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+header div{display:flex;gap:3px}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{position:relative;width:max-content;margin:10px auto}
+canvas{display:block;image-rendering:pixelated;touch-action:none;background:#17233f}
+#again{position:absolute;left:63.6%;bottom:9%;transform:translateX(-50%);font-size:20px;padding:6px 22px 10px;color:#112d3b;background:#ffd257;border-color:#fff1a8;box-shadow:inset 0 -3px #c97f24}
+p{margin:0;color:#b7d7e0}
+kbd{font:inherit;color:#ffefc3;background:#19445d;border-radius:3px;padding:0 6px 2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div role="group" aria-label="Which counter"><button data-kit="first">First evening</button><button data-kit="later">Later, with everything</button></div>
+<div><button id="watch" aria-pressed="false">Watch one</button><button id="sound" aria-pressed="false">Sound</button></div>
+</header>
+<div id="view"><canvas id="room" aria-label="The sushi counter"></canvas><button id="again" hidden>Another evening</button></div>
+<p><kbd>←</kbd> <kbd>→</kbd> run. <kbd>Space</kbd> picks a fish, serves a plate and strokes the cat. Hold it to pour tea, and let go in the green. A mouse works too.</p>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
