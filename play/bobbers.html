@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobbers as extra lines</title>
+<link rel="icon" href="bobbers/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(bobbers/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 130px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Bobbers">Bobbers <button data-bobbers="0">0</button><button data-bobbers="1">1</button><button data-bobbers="2">2</button><button data-bobbers="3">3</button><button data-bobbers="4">4</button><button data-bobbers="5">5</button></div>
+<div role="group" aria-label="Lake"><button data-lake="rod">Season 1, one hook</button><button data-lake="hooks">Season 2, three hooks</button><button data-lake="net">Season 3, first net</button><button data-lake="late">Season 5, biggest net</button></div></nav>
+<div id="view"><iframe title="The lake" src="bobbers/game.html"></iframe></div>
+<p>Hold the mouse or the space bar to reel, and let go in the green. A bobber that dips has a fish on. Your next lift brings it up too, with the same Perfect, even when your own hook is empty.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study,lakes=['rod','hooks','net','late']
+const [a,b,c]=location.hash.slice(1).split('-'),now={lake:lakes.includes(a)?a:'rod',bobbers:/^[0-5]$/.test(b)?+b:3,watch:c==='watch'}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(){
+  press('[data-lake]',e=>e.dataset.lake===now.lake);press('[data-bobbers]',e=>+e.dataset.bobbers===now.bobbers);press('[data-watch]',e=>+e.dataset.watch===+now.watch)
+  history.replaceState(null,'','#'+[now.lake,now.bobbers,now.watch?'watch':'play'].join('-'))
+  study().set({...now});frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const d=e.target.closest('button')?.dataset;if(!d)return
+    if(d.lake)now.lake=d.lake;else if(d.bobbers)now.bobbers=+d.bobbers;else if(d.watch)now.watch=d.watch==='1';else return
+    show()
+  })
+  show()
+},50)
+</script>
+</body>
+</html>
