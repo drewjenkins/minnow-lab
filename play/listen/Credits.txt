@@ -17,6 +17,12 @@ Soft kick by tripjazz, CC0 1.0.
 https://freesound.org/people/tripjazz/sounds/511139
 Shaker and rim click come with Walzer, MIT License.
 
+Eight new songs
+Fresh Paint, Visitors' Day, Wide Water, Rain on the Boathouse, Full Sail, Last Light Home, The Garden Below, The Lamp Stays Lit
+Written for this game by Claude and rendered with the same tools. The scores are in lab/listen/music/songs.mjs.
+Strings, flute, clarinet, choir, guitars, accordion, celesta, music box and bass from FluidR3 by Frank Wen, MIT License.
+https://github.com/felixroos/webaudiofontdata
+
 Catches
 Knocking on wood.wav by Elandre01, CC0 1.0. Edited and layered with a thump and splashes.
 https://freesound.org/people/Elandre01/sounds/594389/
