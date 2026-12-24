@@ -1,4 +1,5 @@
 [
+{"id":"giants","state":"decided","when":"2026-12-24T16:18:31.842Z","title":"Five lake giants","line":"In the game since 24 December.","page":"play/giants.html","cover":"play/giants/Giants.jpg","video":"clips/giants.mp4"},
 {"id":"crew-screens","state":"look","when":"2026-12-24T15:32:45.012Z","title":"Crew pages and level-ups","line":"Does the bigger person make the gear page more fun, and is a new level special enough?","video":"clips/crew-screens.mp4"},
 {"id":"bands","state":"look","when":"2026-12-24T15:31:33.831Z","title":"Fish by depth","line":"Small fish now stay near the top and late fish near the bottom. Do the bands read clearly?","video":"clips/bands.mp4","cover":"clips/bands.jpg"},
 {"id":"deep","state":"look","when":"2026-12-24T15:30:50.051Z","title":"The deep lake","line":"Is this dark enough without being scary, and does the 300 m trip feel right? All numbers are placeholders.","page":"play/deep.html","video":"clips/deep.mp4","cover":"clips/deep.jpg"},
@@ -13,7 +14,6 @@
 {"id":"menus","state":"building","when":"2026-12-24T14:44:10Z","title":"Menus, cursor and highlights","line":"A gloved-hand cursor, things that light up when you point at them, and menus with more life."},
 {"id":"trip","state":"building","when":"2026-12-24T14:44:00Z","title":"A more satisfying fishing trip","line":"Going through one whole trip and fixing its weakest moments first, in picture and sound."},
 {"id":"balance","state":"building","when":"2026-12-24T14:43:00Z","title":"Balance pass","line":"Levels, gold, gear sets and head starts, checked with simulated players."},
-{"id":"giants","state":"decided","when":"2026-12-24T14:52:00Z","title":"Five lake giants","line":"You said yes to all five. They are going into the game, each with its own weather, fight and reward.","page":"play/giants.html","cover":"play/giants/Giants.jpg","video":"clips/giants.mp4"},
 {"id":"dock-layouts","state":"decided","when":"2026-12-24T14:46:30Z","title":"The new dock and lighthouse","line":"In the game since 24 December, with open water behind the crew and the town across the bay.","page":"play/dock.html#bay-5","cover":"play/dock/Layouts.jpg"},
 {"id":"alive","state":"decided","when":"2026-12-24T14:46:00Z","title":"New Pip, Bea and Finn","line":"In the game since 24 December. Each has a body, a face and habits of their own.","page":"play/alive.html","cover":"play/alive/Alive.jpg"},
 {"id":"plates","state":"decided","when":"2026-12-24T14:51:00Z","title":"Three plates before a trip","line":"In the game since 24 December. Eat up to three fish, each with a different effect, and every column is a tray of its own."},
