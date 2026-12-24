@@ -4,6 +4,14 @@ Music
 First Cast
 Otis, Keep the Change
 Fireflies on Cypress Reach
+Fresh Paint
+Visitors' Day
+Wide Water
+Rain on the Boathouse
+Full Sail
+Last Light Home
+The Garden Below
+The Lamp Stays Lit
 Original arrangements rendered with Walzer 0.2.0 by Dominik Scholz
 https://github.com/DominikScholz/walzer
 Piano, harp, vibraphone, marimba and kalimba from the
@@ -11,6 +19,9 @@ Versilian Community Sample Library, CC0 1.0
 https://github.com/sgossner/VCSL
 Soft kick by tripjazz, CC0 1.0
 https://freesound.org/people/tripjazz/sounds/511139/
+Strings, flute, clarinet, choir, guitars, accordion, celesta, music box
+and bass from FluidR3 by Frank Wen, MIT, by way of WebAudioFont
+https://github.com/felixroos/webaudiofontdata
 
 Sounds
 Splashes, boards, bumps and coin purse from Earshot by Leon Lin, edited
@@ -23,7 +34,7 @@ https://freesound.org/people/Omiranda14/sounds/789553/
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Edited: excerpted, slowed to half speed, filtered, faded and mixed with nylon line.
 
-Catch pop: Knocking on wood.wav by Elandre01, CC0 1.0, edited
+Catch pop and menu taps: Knocking on wood.wav by Elandre01, CC0 1.0, edited
 https://freesound.org/people/Elandre01/sounds/594389/
 
 Cat: Cat Purr & Meow by Kerzoven, CC0 1.0, edited
@@ -42,9 +53,10 @@ SIL Open Font License 1.1, in full in OFL.txt beside this file
 
 Built with PixiJS and Electron. Their licences come with the game.
 
-MIT License, for Walzer and Earshot
+MIT License, for Walzer, Earshot and FluidR3
 Copyright (c) 2026 Dominik Scholz
 Copyright (c) 2026 Leon Lin
+Copyright (c) 2000-2002, 2008 Frank Wen
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
