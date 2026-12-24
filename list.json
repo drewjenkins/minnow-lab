@@ -1,4 +1,5 @@
 [
+{"id":"music","state":"look","when":"2026-12-24T15:29:49.591Z","title":"More music","line":"Do the new songs fit their seasons and weather? And is the sound going dull deep down too much, too little or right?","page":"play/listen.html#songs","video":"clips/music.mp4"},
 {"id":"bands","state":"look","when":"2026-12-24T15:28:02.476Z","title":"Fish by depth","line":"Small fish now stay near the top and late fish near the bottom. Do the bands read clearly?","video":"clips/bands.mp4"},
 {"id":"deep","state":"look","when":"2026-12-24T15:27:05.776Z","title":"The deep lake","line":"Is this dark enough without being scary, and does the 300 m trip feel right? All numbers are placeholders.","page":"play/deep.html","video":"clips/deep.mp4"},
 {"id":"sushi","state":"look","when":"2026-12-24T15:17:54.078Z","title":"Sushi restaurant","line":"Is an evening like this fun to play, and is a minute and a half the right length?","page":"play/sushi.html","video":"clips/sushi.mp4"},
@@ -8,7 +9,6 @@
 {"id":"home","state":"building","when":"2026-12-24T14:52:20Z","title":"Your home in the lighthouse","line":"One bare room that ends up packed with your finds. Everything on show gives a small bonus."},
 {"id":"town","state":"building","when":"2026-12-24T14:45:00Z","title":"A livelier town","line":"People chatting and sitting, umbrellas and puddles in the rain, and a big aquarium window."},
 {"id":"home-screen","state":"building","when":"2026-12-24T14:52:10Z","title":"Home screen","line":"Play, Settings and Exit over a quiet dock that keeps moving."},
-{"id":"music","state":"building","when":"2026-12-24T14:44:30Z","title":"More music","line":"Eight new tracks for seasons, weather, the deep and the home screen. Music gets muffled deep down."},
 {"id":"crew-screens","state":"building","when":"2026-12-24T14:44:20Z","title":"Crew pages and level-ups","line":"Bigger people on the gear page, a road of levels and a proper moment for a level-up."},
 {"id":"menus","state":"building","when":"2026-12-24T14:44:10Z","title":"Menus, cursor and highlights","line":"A gloved-hand cursor, things that light up when you point at them, and menus with more life."},
 {"id":"trip","state":"building","when":"2026-12-24T14:44:00Z","title":"A more satisfying fishing trip","line":"Going through one whole trip and fixing its weakest moments first, in picture and sound."},
