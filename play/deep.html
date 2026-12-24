@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The deep lake</title>
+<link rel="icon" href="deep/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(deep/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 130px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+nav div:last-child{margin-left:auto}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+h2{margin:26px 0 8px;font-size:22px}
+#bands{display:grid;border-radius:6px;overflow:hidden}
+.band{display:grid;grid-template-columns:112px 1fr;align-items:center;padding:8px 14px;gap:8px}
+.band>div:last-child{display:flex;flex-wrap:wrap;gap:4px 18px}
+.band small,figcaption small{display:block;color:#a9c9d8;font-size:13px}
+figure{margin:0;display:grid;justify-items:center;text-align:center;min-width:140px}
+figure i{width:192px;height:80px;margin:0 -20px;image-rendering:pixelated;background:url(deep/assets/MinnowFish.png) 0 calc(-80px*var(--row))/1536px auto}
+figcaption{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Line">Line <button data-metres="64">64 m</button><button data-metres="100">100</button><button data-metres="150">150</button><button data-metres="200">200</button><button data-metres="250">250</button><button data-metres="300">300 m</button></div>
+<div role="group" aria-label="Winch">Winch <button data-winch="0">None</button><button data-winch="2">Half</button><button data-winch="4">Full</button></div>
+<div><button id="wreck">Send a sunken ship</button></div></nav>
+<div id="view"><iframe title="The lake" src="deep/game.html"></iframe></div>
+<p>Hold the mouse or the space bar to reel, and let go in the green. A sunken ship lies at 228 m: bring the line past it while it goes by to take its chest.</p>
+<h2>Who lives where</h2>
+<div id="bands"></div>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const [a,b,c]=location.hash.slice(1).split('-'),now={metres:[64,100,150,200,250,300].includes(+a)?+a:300,winch:[0,2,4].includes(+b)?+b:0,watch:c==='watch'}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(){
+  press('[data-metres]',e=>+e.dataset.metres===now.metres);press('[data-winch]',e=>+e.dataset.winch===now.winch);press('[data-watch]',e=>+e.dataset.watch===+now.watch)
+  history.replaceState(null,'','#'+[now.metres,now.winch,now.watch?'watch':'play'].join('-'))
+  study().set({...now});frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const names=['The dim','The drift','The black','The wrecks','The garden'],told=['Last daylight','Jellyfish light the water','Everything carries its own light','Sunken ships, better chests','The giant and its lamp']
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  const {species}=study(),bands=Array.from({length:13},(_,i)=>({from:i<8?i*8:[64,100,150,200,250][i-8],to:i<8?i*8+8:[100,150,200,250,300][i-8],fish:species.map((s,k)=>({...s,k})).filter(s=>i<8?s.k<30&&Math.floor(s.depth[0]/8)===i:s.k>=30+(i-8)*3&&s.k<33+(i-8)*3).sort((p,q)=>p.value-q.value)}))
+  const tint=['#2f97a6','#2a8a9f','#257d98','#207090','#1b6388','#17577e','#144b74','#12406a','#123461','#111f4b','#0c1433','#0a102b','#101b40']
+  $('bands').innerHTML=bands.map((b,i)=>`<section class="band" style="background:${tint[i]}"><div>${b.from} to ${b.to} m<small>${i<8?'Season '+[1,1,1,1,2,3,4,5][i]:'Season 6 on'}</small>${i<8?'':`<small>${names[i-8]}. ${told[i-8]}.</small>`}</div><div>${b.fish.map(s=>`<figure><i style="--row:${s.k}"></i><figcaption>${s.name}<small>${s.value.toLocaleString('en')}g${s.rare?', rare':''}</small></figcaption></figure>`).join('')}</div></section>`).join('')
+  addEventListener('click',e=>{
+    const d=e.target.closest('button')?.dataset;if(!d)return
+    if(d.metres)now.metres=+d.metres;else if(d.winch)now.winch=+d.winch;else if(d.watch)now.watch=d.watch==='1';else return
+    show()
+  })
+  $('wreck').onclick=()=>{if(now.metres<250){now.metres=300;show()}study().wreck();frame.contentWindow.focus()}
+  show()
+},50)
+</script>
+</body>
+</html>
