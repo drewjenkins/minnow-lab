@@ -1,4 +1,5 @@
 [
+{"id":"sushi","state":"look","when":"2026-12-24T16:33:05.394Z","title":"Sushi restaurant","line":"You love how it looks, and it is in your game from season 4. Once you play an evening, is it fun, and is a minute and a half the right length?","page":"play/sushi.html","video":"clips/sushi.mp4"},
 {"id":"town","state":"building","when":"2026-12-24T16:32:20.366Z","title":"A livelier town","line":"In the game, and you like it. People going in and out of the aquarium and dithered lights come next."},
 {"id":"menus","state":"building","when":"2026-12-24T16:31:38.732Z","title":"Menus, cursor and highlights","line":"You picked the white glove, which is in the game. Things that light up will also get a little hop."},
 {"id":"trip","state":"building","when":"2026-12-24T16:30:56.186Z","title":"A more satisfying fishing trip","line":"Strong fish stay, but rare and only when a big fish bites. That goes out with the next release."},
@@ -11,7 +12,6 @@
 {"id":"crew-screens","state":"look","when":"2026-12-24T15:32:45.012Z","title":"Crew pages and level-ups","line":"Does the bigger person make the gear page more fun, and is a new level special enough?","video":"clips/crew-screens.mp4"},
 {"id":"bands","state":"look","when":"2026-12-24T15:31:33.831Z","title":"Fish by depth","line":"Small fish now stay near the top and late fish near the bottom. Do the bands read clearly?","video":"clips/bands.mp4","cover":"clips/bands.jpg"},
 {"id":"music","state":"look","when":"2026-12-24T15:29:49.591Z","title":"More music","line":"Do the new songs fit their seasons and weather? And is the sound going dull deep down too much, too little or right?","page":"play/listen.html#songs","video":"clips/music.mp4"},
-{"id":"sushi","state":"look","when":"2026-12-24T15:17:54.078Z","title":"Sushi restaurant","line":"Is an evening like this fun to play, and is a minute and a half the right length?","page":"play/sushi.html","video":"clips/sushi.mp4"},
 {"id":"intro","state":"look","when":"2026-12-24T14:52:02Z","title":"The new-game intro","line":"Can you follow the story with the sound off? With it on, is the thunder too loud?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"crew-night","state":"look","when":"2026-12-24T14:54:55Z","title":"Calmer crew, sleepy at night","line":"Do their resting faces look right now? And do you like how each one nods off at night?","cover":"clips/crew-night.jpg","video":"clips/crew-night.mp4"},
 {"id":"dock-layouts","state":"decided","when":"2026-12-24T14:46:30Z","title":"The new dock and lighthouse","line":"In the game since 24 December, with open water behind the crew and the town across the bay.","page":"play/dock.html#bay-5","cover":"play/dock/Layouts.jpg"},
