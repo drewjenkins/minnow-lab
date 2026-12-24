@@ -1,8 +1,8 @@
 [
+{"id":"deep","state":"building","when":"2026-12-24T16:20:04.482Z","title":"The deep lake","line":"You love it. It is going into the game with the same mood, opening in season 6.","page":"play/deep.html","video":"clips/deep.mp4","cover":"clips/deep.jpg"},
 {"id":"giants","state":"decided","when":"2026-12-24T16:18:31.842Z","title":"Five lake giants","line":"In the game since 24 December.","page":"play/giants.html","cover":"play/giants/Giants.jpg","video":"clips/giants.mp4"},
 {"id":"crew-screens","state":"look","when":"2026-12-24T15:32:45.012Z","title":"Crew pages and level-ups","line":"Does the bigger person make the gear page more fun, and is a new level special enough?","video":"clips/crew-screens.mp4"},
 {"id":"bands","state":"look","when":"2026-12-24T15:31:33.831Z","title":"Fish by depth","line":"Small fish now stay near the top and late fish near the bottom. Do the bands read clearly?","video":"clips/bands.mp4","cover":"clips/bands.jpg"},
-{"id":"deep","state":"look","when":"2026-12-24T15:30:50.051Z","title":"The deep lake","line":"Is this dark enough without being scary, and does the 300 m trip feel right? All numbers are placeholders.","page":"play/deep.html","video":"clips/deep.mp4","cover":"clips/deep.jpg"},
 {"id":"music","state":"look","when":"2026-12-24T15:29:49.591Z","title":"More music","line":"Do the new songs fit their seasons and weather? And is the sound going dull deep down too much, too little or right?","page":"play/listen.html#songs","video":"clips/music.mp4"},
 {"id":"sushi","state":"look","when":"2026-12-24T15:17:54.078Z","title":"Sushi restaurant","line":"Is an evening like this fun to play, and is a minute and a half the right length?","page":"play/sushi.html","video":"clips/sushi.mp4"},
 {"id":"achievements","state":"building","when":"2026-12-24T15:16:49.102Z","title":"Steam achievements","line":"Forty Steam achievements with their own icons, a pop-up and a page. What you already did in your save counts."},
