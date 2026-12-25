@@ -1,5 +1,5 @@
 [
-{"id":"boat","state":"look","when":"2026-12-25T14:49:42.830Z","title":"A nicer boat","line":"Which of the three boats do you like?","page":"play/boat.html","cover":"clips/boat.png","video":"clips/boat.mp4"},
+{"id":"boat","state":"decided","when":"2026-12-25T18:04:40.419Z","title":"A nicer boat","line":"Cream and red. It goes into the game with the next release.","page":"play/boat.html","cover":"clips/boat.png","video":"clips/boat.mp4"},
 {"id":"ending","state":"look","when":"2026-12-25T14:43:14.502Z","title":"The ending with the giant","line":"Does it end the way you pictured it? Watch it with sound on, because nobody has heard the giant sing yet.","page":"play/ending.html","cover":"clips/ending.jpg","video":"clips/ending.mp4"},
 {"id":"ocean","state":"look","when":"2026-12-25T14:28:12.225Z","title":"The ocean rod","line":"Is fighting a big fish fun, and do five a trip feel like enough?","page":"play/ocean.html","video":"clips/ocean.mp4"},
 {"id":"squid","state":"look","when":"2026-12-25T14:09:53.484Z","title":"The squid at the bottom","line":"Is this the deep-sea squid you had in mind, and does the lost light under him work?","page":"play/squid.html","cover":"clips/squid.jpg","video":"clips/squid.mp4"},
