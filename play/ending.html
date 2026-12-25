@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The light goes home, the end of the story</title>
+<link rel="icon" href="ending/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(ending/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 150px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Start from"><button data-from="quiet">From the start</button><button data-from="rest">He wakes</button><button data-from="climb">The way up</button><button data-from="still">The leap</button><button data-from="light">The light</button></div>
+<div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button></div></nav>
+<div id="view"><iframe title="The end of the story" src="ending/game.html"></iframe></div>
+<p id="how"></p>
+<p>Season 8, after the squid. The orb is the lighthouse’s own light, lost in the storm on the first evening. Your gear makes no difference here and there is nothing to lose. The small red light far out is Maren’s lightship.</p>
+<p>About two and a half minutes, best with sound on. Nobody has listened to the music and the giant’s voice yet. Nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const how=['Click to let the light down. It sinks by itself: lead it from side to side with the mouse or the left and right arrows, and click to let it ring. When he has seen it, hold to bring it up.','It plays by itself, the way a calm player would.']
+const parts=[...document.querySelectorAll('[data-from]')].map(b=>b.dataset.from),[a,b]=location.hash.slice(1).split('-')
+const now={from:parts.includes(a)?a:'quiet',watch:b==='watch',paused:false}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(){
+  press('[data-from]',e=>e.dataset.from===now.from);press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
+  $('how').textContent=how[+now.watch]
+  history.replaceState(null,'','#'+now.from+(now.watch?'-watch':''));frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button'),d=button?.dataset;if(!d)return
+    if(button.id==='pause'){now.paused=!now.paused;study().pause(now.paused);return show()}
+    if(now.paused){now.paused=false;study().pause(false)}
+    // Changing who plays goes on from where it is.
+    if(d.watch){now.watch=d.watch==='1';study().watch(now.watch);if(study().beat==='over')study().begin(now.from)}
+    else{now.from=d.from;study().begin(now.from)}
+    show()
+  })
+  study().watch(now.watch);study().begin(now.from);show()
+},50)
+</script>
+</body>
+</html>
