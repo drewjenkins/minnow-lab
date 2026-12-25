@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ocean rod</title>
+<link rel="icon" href="ocean/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(ocean/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 150px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="What bites"><button data-fish="trip">A whole trip</button><button data-fish="mahi">Mahi-Mahi</button><button data-fish="yellowfin">Yellowfin</button><button data-fish="bluefin">Bluefin</button><button data-fish="marlin">Marlin</button></div>
+<div role="group" aria-label="Tackle"><button data-rig="first">First rod</button><button data-rig="best">Best rod</button></div>
+<div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Evening</button></div>
+<div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
+<div id="view"><iframe title="The ocean rod" src="ocean/game.html"></iframe></div>
+<p id="how"></p>
+<p>The hook works as it does in the lake: hold when something bites, and let go in the green. A big fish fights after that. Hold to reel while it is calm and let go when it runs. Pull just as it turns, when the ring closes in on its mouth, and it counts as a Perfect. The bar beside the rod shows how much more the line can take.</p>
+<p>Names, prices and weights are first tries, and the sounds are borrowed from the lake. Nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const how={
+  trip:'A whole trip: five bites, from a mackerel up to a bluefin or a marlin, and then home to Otis. One that gets away was one of the five.',
+  mahi:'Mahi-Mahi: quick darts, this way and that. The first one to learn on.',
+  yellowfin:'Yellowfin: one dive, and then round and round under the boat.',
+  bluefin:'Bluefin: the heaviest. It goes straight down, more than once, and rests for a while in between.',
+  marlin:'Marlin: it leaps. A line that is loose while it is in the air will hold.'
+}
+const [a,b,c,d]=location.hash.slice(1).split('-'),now={fish:how[a]?a:'trip',rig:b==='best'?b:'first',light:c==='dusk'?c:'day',watch:d==='watch',paused:false}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(again=true){
+  for(const k of ['fish','rig','light'])press(`[data-${k}]`,e=>e.dataset[k]===now[k])
+  press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
+  $('how').textContent=how[now.fish]
+  history.replaceState(null,'','#'+[now.fish,now.rig,now.light,now.watch?'watch':'play'].join('-'))
+  study().set({...now},again);frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button'),d=button?.dataset;if(!d)return
+    now.paused=button.id==='pause'&&!now.paused
+    for(const k of ['fish','rig','light'])if(d[k])now[k]=d[k]
+    if(d.watch)now.watch=d.watch==='1'
+    // Who plays can change in the middle of a trip.
+    show(button.id!=='pause'&&!d.watch)
+  })
+  show()
+},50)
+</script>
+</body>
+</html>
