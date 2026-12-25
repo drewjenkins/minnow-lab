@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to fish the deep by lamplight</title>
+<link rel="icon" href="light/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(light/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 150px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Way to fish"><button data-way="last">1. Last light</button><button data-way="out">2. Lights out</button><button data-way="down">3. The long way down</button></div>
+<div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
+<div id="view"><iframe title="The deep by lamplight" src="light/game.html"></iframe></div>
+<p id="how"></p>
+<p>Everything is lit only by the lamp, by the fish that glow, and at 300 m by the giant’s own lamp. In all three the net holds ten, and you let go in the green on the way up as always.</p>
+<p>Depths, prices and speeds are first tries, and the sounds are borrowed. Nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const how={
+  last:'Fish gather round the lamp while it burns down. Click to go a bit further, hold to head up. The white notch is what the way up needs. Fish that glow give the lamp a little back. If it goes out you keep the catch and pull it home by hand, which is slow.',
+  out:'Fish keep away from the lamp. Click to put it out, and they come by their own light. When enough of them are in the ring, hold: the lamp flares and the net takes everybody inside. Look for a crowd of lights below before you choose where to stop.',
+  down:'One slow way down. Point where the net should go, or use the left and right arrows, and hold to stop and call in whoever is near. You can’t go back up for what you passed, so choose who is worth a place. The up arrow heads home early.'
+}
+const [a,b]=location.hash.slice(1).split('-'),now={way:how[a]?a:'last',watch:b==='watch',paused:false}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(again=true){
+  press('[data-way]',e=>e.dataset.way===now.way);press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
+  $('how').textContent=how[now.way]
+  history.replaceState(null,'','#'+now.way+(now.watch?'-watch':''))
+  study().set({...now},again);frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button'),d=button?.dataset;if(!d)return
+    now.paused=button.id==='pause'&&!now.paused
+    if(d.way)now.way=d.way;else if(d.watch)now.watch=d.watch==='1'
+    show(button.id!=='pause')
+  })
+  show()
+},50)
+</script>
+</body>
+</html>
