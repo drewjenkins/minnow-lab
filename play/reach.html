@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to fish a flooded forest</title>
+<link rel="icon" href="reach/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(reach/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 130px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Way of fishing"><button data-way="drift">Drift</button><button data-way="lantern">Lantern</button><button data-way="pots">Pots</button></div>
+<div role="group" aria-label="Light"><button data-night="0">Evening</button><button data-night="1">Night</button></div>
+<div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
+<div id="view"><iframe title="The flooded forest" src="reach/game.html"></iframe></div>
+<p id="how"></p>
+<p>All three share the forest, the boat, the lift with its green zone and about the same number of fish a minute. The fish are borrowed from the lake for now, and nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const how={
+  drift:'Drift: the current carries you. Click to drop the net where the ring lies. It turns green over the middle of a school, and then the whole school swims in. Hold to lift, and let go in the green.',
+  lantern:'Lantern: fish gather for as long as the lamp burns, bigger ones the longer it does. When it flutters it may go out, and they all leave. Hold to lift whenever you think it’s enough, and let go in the green.',
+  pots:'Pots: click to lower a pot, best where fish gather. After six the boat turns round. On the way back, hold when a buoy lights up to lift its pot, and let go in the green.'
+}
+const [a,b,c]=location.hash.slice(1).split('-'),now={way:how[a]?a:'drift',night:b?b==='night':a==='lantern',watch:c==='watch',paused:false}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(again=true){
+  press('[data-way]',e=>e.dataset.way===now.way);press('[data-night]',e=>+e.dataset.night===+now.night);press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
+  $('how').textContent=how[now.way]
+  history.replaceState(null,'','#'+[now.way,now.night?'night':'evening',now.watch?'watch':'play'].join('-'))
+  study().set({...now},again);frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button'),d=button?.dataset;if(!d)return
+    now.paused=button.id==='pause'&&!now.paused
+    // Lantern is meant for the dark, so it opens there. Either light can be picked for all three.
+    if(d.way){if((d.way==='lantern')!==(now.way==='lantern'))now.night=d.way==='lantern';now.way=d.way}else if(d.night)now.night=d.night==='1';else if(d.watch)now.watch=d.watch==='1'
+    show(button.id!=='pause')
+  })
+  show()
+},50)
+</script>
+</body>
+</html>
