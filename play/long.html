@@ -26,19 +26,19 @@ p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
 <nav><div role="group" aria-label="Who plays"><button data-is="watch:0">I play</button><button data-is="watch:1">Watch</button></div>
 <div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div>
 <div role="group" aria-label="Lantern"><span>Lantern</span><button data-is="lantern:1">1</button><button data-is="lantern:2">2</button><button data-is="lantern:3">3</button><button data-is="lantern:4">4</button></div>
-<div role="group" aria-label="Knocks the net takes"><span>Net takes</span><button data-is="net:2">2</button><button data-is="net:3">3</button><button data-is="net:5">5</button><span>knocks</span></div>
-<div role="group" aria-label="What a torn net loses"><span>Then you lose</span><button data-is="loses:0.34">a third</button><button data-is="loses:0.5">half</button><button data-is="loses:1">all of it</button></div>
+<div role="group" aria-label="Knocks the net takes"><span>Net takes</span><button data-is="net:1">1</button><button data-is="net:2">2</button><button data-is="net:3">3</button><span>hard knocks</span></div>
 <div role="group" aria-label="Rocks"><span>Rocks</span><button data-is="rocks:soft">Forgiving</button><button data-is="rocks:fair">Fair</button><button data-is="rocks:strict">Strict</button></div>
 <div role="group" aria-label="How wide the water is"><span>Water</span><button data-is="wide:1">Wide</button><button data-is="wide:0">One screen</button></div>
 <div><button id="shapes" aria-pressed="false">Show hit boxes</button></div></nav>
 <div id="view"><iframe title="The long way down" src="long/game.html"></iframe></div>
 <p id="how"><b>Hold to rise, let go to sink, and point where the net should go.</b> Space and the arrow keys work too. The net takes any fish it gets close to, up to ten, and then trades the cheapest for a better one. Hold the right button, or R, to head up whenever you like, and let go in the green as always.</p>
-<p>A gentle touch slides along the rock. A hard knock wears the net, and when it tears some of the catch slips out and you go up with the rest. The best chests lie in the side pockets. The octopus and the eel duck into the rock if you rush at them, so drift in. The tunnels change every trip, but the ledge, the wreck and the giant’s garden stay where they are.</p>
+<p>A gentle touch only slides along the rock, and so does rising or sinking into it. Rush into it and the net tears, half the fish slip out at random, and you go up with the rest. The rim of the net turns red just before that. Gold from chests is always safe. A stronger net would be the upgrade, up to three knocks, and the half would stay a half.</p>
+<p>The best chests lie in the side pockets. The octopus and the eel duck into their holes if you rush at them, so drift in. The tunnels change every trip, but the ledge, the wreck and the giant’s garden stay where they are.</p>
 <p>Depths, prices and speeds are first tries, and the sounds are borrowed. Nothing here is in the game or touches a save.</p>
 </main>
 <script type="module">
 const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
-const now={watch:0,lantern:1,net:3,loses:.34,rocks:'fair',wide:1,paused:false,shapes:false},live=['lantern','loses','rocks'] // these change in the middle of a trip
+const now={watch:0,lantern:1,net:1,rocks:'fair',wide:1,paused:false,shapes:false},live=['lantern','rocks'] // these change in the middle of a trip
 for(const part of location.hash.slice(1).split('&')){const [k,v]=part.split('=');if(k in now&&document.querySelector(`[data-is="${k}:${v}"]`))now[k]=k==='rocks'?v:+v}
 function show(again=true){
   document.querySelectorAll('[data-is]').forEach(e=>{const [k,v]=e.dataset.is.split(':');e.setAttribute('aria-pressed',String(now[k])===v)})
