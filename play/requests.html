@@ -28,26 +28,26 @@ p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
 <div role="group" aria-label="Time"><button id="skip">Skip the fishing</button><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
 <div id="view"><iframe title="The dock, the lake and the town" src="requests/game.html"></iframe></div>
 <p id="how"></p>
-<p>This is the whole game with one neighbor added. Whoever waits by the lighthouse shows what they would like. Set sail, bring it home, then click them. The numbers are placeholders, and nothing here is in the game or touches a save.</p>
+<p>This is the whole game with one neighbor added. Whoever waits by the lighthouse shows what they would like. Set sail, bring it home, then click them. Nothing you bring is ever lost, and there is no deadline. The numbers are placeholders, and nothing here is in the game or touches a save.</p>
 </main>
 <script type="module">
 const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
 const how=[
   'Kitten, season 2: ten of one kind of fish. More of that kind come by while it waits.',
-  'Flowers, season 3: fish caught in the rain. Someone asks for this only on a rainy day.',
+  'Flowers, season 3: three baskets of fish caught in the rain, over as many trips as you like. What you have brought waits for the next rainy day.',
   'Chalk, season 3: one of each fish in the picture, from shallow to deep. They end up on the harbor wall.',
-  'Lanterns, season 3: fish caught at night. Look at the street once they hang.',
+  'Lanterns, season 3: three baskets of fish caught at night. Every full basket hangs a string of them in the street.',
   'Boat, season 3: three fish of 90 cm or more. Small arrows show which ones are long enough.',
-  'Paint, season 3: a hold and a half of any fish, so it takes two trips.',
+  'Paint, season 3: five baskets of any fish, over as many trips as you like. Every full basket paints a house.',
   'All six: the town at dusk once everyone has been helped. The sign on the right leads back to the dock.'
 ],names=['kitten','flowers','chalk','lanterns','boat','paint','all']
 const [a,b]=location.hash.slice(1).split('-'),now={ask:Math.max(0,names.indexOf(a)),watch:b==='watch',paused:false}
 const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
-function show(again=true){
+function show(again=true,afresh=false){
   press('[data-ask]',e=>+e.dataset.ask===now.ask);press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
   $('how').textContent=how[now.ask];$('skip').disabled=now.ask>5
   history.replaceState(null,'','#'+names[now.ask]+(now.watch?'-watch':''))
-  study().set({...now},again);frame.contentWindow.focus()
+  study().set({...now},again,afresh);frame.contentWindow.focus()
 }
 // The game draws in whole pixels, so its frame is a whole number of them too.
 function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
@@ -62,7 +62,7 @@ const wait=setInterval(()=>{
     if(button.id==='skip'){show(false);study().skip();return}
     if(d.ask)now.ask=+d.ask;else if(d.watch)now.watch=d.watch==='1'
     // Taking over, or handing over, carries on where it is.
-    show(!!d.ask||button.id==='again')
+    show(!!d.ask||button.id==='again',button.id==='again')
   })
   show()
 },50)
