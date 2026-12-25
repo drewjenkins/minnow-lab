@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The squid</title>
+<link rel="icon" href="squid/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(squid/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 190px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+nav span{color:#b7d7e0;margin-right:3px}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-is="watch:0">I play</button><button data-is="watch:1">Watch</button></div>
+<div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div>
+<div role="group" aria-label="Round"><span>Round</span><button data-is="round:1">1</button><button data-is="round:2">2</button><button data-is="round:3">3</button></div>
+<div role="group" aria-label="Lantern"><span>Lantern</span><button data-is="lantern:1">1</button><button data-is="lantern:2">2</button><button data-is="lantern:3">3</button><button data-is="lantern:4">4</button></div>
+<div role="group" aria-label="Knocks the net takes"><span>Net takes</span><button data-is="net:2">2</button><button data-is="net:3">3</button><button data-is="net:5">5</button><span>knocks</span></div>
+<div role="group" aria-label="How fast he is"><span>He is</span><button data-is="pace:slow">Slow</button><button data-is="pace:fair">Fair</button><button data-is="pace:fast">Fast</button></div>
+<div role="group" aria-label="After a loss"><span>After a loss</span><button data-is="same:1">Same round</button><button data-is="same:0">From the start</button></div>
+<div><button id="shapes" aria-pressed="false">Show hit boxes</button></div></nav>
+<div id="view"><iframe title="The squid" src="squid/game.html"></iframe></div>
+<p id="how"><b>Hold to rise, let go to sink, and point where the net should go.</b> Space and the arrow keys work too. He holds on to the way down because he’s afraid of the dark. Get close between his attacks and keep your light on his eye until all twelve lights around it are lit.</p>
+<p>Every arm lights up its lane before it comes. Round two adds ink, which shrinks your light, and round three adds gaps to slip through. If the net tears, you go home with your whole catch and the next cast comes straight back to him. Once he’s calm, he lets go and you can drift down to the garden.</p>
+<p>In the game this would happen once, at the bottom of The long way down. Speeds and times are first tries, and the sounds are borrowed. Nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const now={watch:0,round:1,lantern:2,net:3,pace:'fair',same:1,paused:false,shapes:false},live=['lantern','pace','same'] // these change in the middle of the fight
+for(const part of location.hash.slice(1).split('&')){const [k,v]=part.split('=');if(k in now&&document.querySelector(`[data-is="${k}:${v}"]`))now[k]=k==='pace'?v:+v}
+function show(again=true){
+  document.querySelectorAll('[data-is]').forEach(e=>{const [k,v]=e.dataset.is.split(':');e.setAttribute('aria-pressed',String(now[k])===v)})
+  for(const id of ['pause','shapes'])$(id).setAttribute('aria-pressed',now[id==='pause'?'paused':id])
+  const {watch,same,...rest}=now;study().set({...rest,watch:!!watch,same:!!same},again);frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button');if(!button)return
+    const [k,v]=(button.dataset.is??'').split(':')
+    if(button.id==='pause')now.paused=!now.paused;else if(button.id==='shapes')now.shapes=!now.shapes;else if(k)now[k]=k==='pace'?v:+v
+    const goesOn=['pause','shapes'].includes(button.id)||live.includes(k)
+    if(!goesOn)now.paused=false
+    show(!goesOn)
+  })
+  show()
+},50)
+</script>
+</body>
+</html>
