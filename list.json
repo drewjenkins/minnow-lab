@@ -1,4 +1,5 @@
 [
+{"id":"ocean","state":"look","when":"2026-12-25T14:28:12.225Z","title":"The ocean rod","line":"Is fighting a big fish fun, and do five a trip feel like enough?","page":"play/ocean.html","video":"clips/ocean.mp4"},
 {"id":"squid","state":"look","when":"2026-12-25T14:09:53.484Z","title":"The squid at the bottom","line":"Is this the deep-sea squid you had in mind, and does the lost light under him work?","page":"play/squid.html","cover":"clips/squid.jpg","video":"clips/squid.mp4"},
 {"id":"long","state":"look","when":"2026-12-25T14:09:30.637Z","title":"The long way down","line":"Does this read as the ocean, and does one hard knock for half the fish feel right?","page":"play/long.html","cover":"clips/long.png","video":"clips/long.mp4"},
 {"id":"light","state":"decided","when":"2026-12-25T12:50:18.315Z","title":"Three ways to fish the deep","line":"The long way down, with real risk. Lights out is off the table. The new version is its own entry.","page":"play/light.html","cover":"clips/light.jpg","video":"clips/light.mp4"},
