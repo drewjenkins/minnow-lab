@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season bosses</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Minnow;src:url(bosses/assets/MinnowSans-Bold.ttf);font-weight:700}
+@font-face{font-family:Minnow;src:url(bosses/assets/MinnowSans-Medium.ttf);font-weight:500}
+body{margin:0;background:#0d2738;color:#ffefc3;font:500 16px/1.4 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 215px)*1.882)));margin:auto;padding:10px 0 40px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+button,a.button{font:700 16px/1.35 Minnow,monospace;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover,a.button:hover{filter:brightness(1.15)}
+canvas{display:block;margin:10px auto;background:#07182e;touch-action:none;cursor:crosshair;user-select:none}
+#about{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 26px;margin-top:12px}
+#about h2{grid-column:1/-1;font-size:21px;margin:4px 0 0}
+#about p{margin:0;color:#cfe3ea}
+#about b{display:block;color:#83ecc3}
+.note{color:#b7d7e0;max-width:110ch;margin:20px 0 0}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Boss" id="who"></div></nav>
+<nav><div role="group" aria-label="Who plays"><button data-is="watch:0">I play</button><button data-is="watch:1">Watch</button></div>
+<div role="group" aria-label="Round"><button data-is="round:1">Round 1</button><button data-is="round:2">Round 2</button><button data-is="round:3">Round 3</button></div>
+<div role="group" aria-label="Setting"><button id="gentle" aria-pressed="false">Gentle bosses</button></div>
+<div><button id="again">Start again</button><button id="pause" aria-pressed="false">Pause</button></div></nav>
+<canvas id="fight" width="960" height="510" aria-label="The fight"></canvas>
+<section id="about" aria-live="polite"></section>
+<p class="note">Hold and let go with the mouse or Space, and point with the mouse or the arrow keys. These are first tries with no sound. Speeds and names are guesses. The seasons are recolored stand-ins, and nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+import {bosses,load,Stage} from './bosses/stage.mjs'
+const $=id=>document.getElementById(id),canvas=$('fight'),stage=new Stage(canvas,await load())
+globalThis.stage=stage
+const now={boss:bosses[0].about.id,watch:0,round:1,gentle:false};let paused=false
+for(const part of location.hash.slice(1).split('&')){const [k,v]=part.split('=');if(k==='boss'&&bosses.some(b=>b.about.id===v))now.boss=v;if(k==='watch'||k==='round')now[k]=+v||now[k]}
+for(const {about} of bosses){const b=document.createElement('button');b.dataset.is='boss:'+about.id;b.textContent=about.season.match(/\d/)[0]+' '+about.name;$('who').append(b)}
+const squid=Object.assign(document.createElement('a'),{className:'button',href:'squid.html',textContent:'7 The squid'});$('who').append(squid)
+function show(){
+  document.querySelectorAll('[data-is]').forEach(e=>{const [k,v]=e.dataset.is.split(':');e.setAttribute('aria-pressed',String(now[k])===v)})
+  $('gentle').setAttribute('aria-pressed',now.gentle);$('pause').setAttribute('aria-pressed',paused)
+  const a=bosses.find(b=>b.about.id===now.boss).about,box=$('about');box.replaceChildren(Object.assign(document.createElement('h2'),{textContent:`${a.name}, ${a.what}. ${a.season}`}))
+  for(const [head,text] of [['Why he’s upset',a.upset],['How you calm him',a.calm],['What it feels like',a.feels],['Afterwards',a.after],['Another idea for this season',a.other]]){const p=document.createElement('p');p.append(Object.assign(document.createElement('b'),{textContent:a.id==='shoal'?head.replace('he’s','they’re').replace('him','them'):head}),text);box.append(p)}
+  history.replaceState(null,'',`#boss=${now.boss}${now.watch?'&watch=1':''}`)
+}
+const begin=()=>{paused=false;stage.set({...now,watch:!!now.watch});show()}
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur()
+  if(b.id==='pause'){paused=!paused;return show()}
+  if(b.id==='gentle')now.gentle=!now.gentle
+  const [k,v]=(b.dataset.is??'').split(':');if(k){now[k]=k==='boss'?v:+v;if(k==='boss')now.round=1}
+  begin()})
+const hand=stage.hand,keys=new Set(),point=e=>{const r=canvas.getBoundingClientRect();hand.x=(e.clientX-r.left)/r.width*480;hand.y=(e.clientY-r.top)/r.height*255}
+canvas.addEventListener('pointerdown',e=>{point(e);hand.held=true;canvas.setPointerCapture(e.pointerId);e.preventDefault()})
+canvas.addEventListener('pointermove',point)
+for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{hand.held=false})
+addEventListener('keydown',e=>{if([' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();keys.add(e.key);if(e.key===' ')hand.held=true}})
+addEventListener('keyup',e=>{keys.delete(e.key);if(e.key===' ')hand.held=false})
+addEventListener('blur',()=>{keys.clear();hand.held=false})
+// A whole number of the screen's pixels for each of the picture's.
+function fit(){const dpr=devicePixelRatio||1,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));stage.g.size(k);canvas.style.width=480*k/dpr+'px';canvas.style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit();begin()
+let last=performance.now()
+function frame(at){const s=Math.min(.1,(at-last)/1000);last=at
+  if(!globalThis.held){for(const [k,d] of [['ArrowLeft',-1],['ArrowRight',1]])if(keys.has(k))hand.x=Math.max(0,Math.min(480,(stage.fight.x>0&&stage.fight.x<480?stage.fight.x:hand.x)+d*90))
+  if(!paused)stage.step(s);stage.draw()}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>
