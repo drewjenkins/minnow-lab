@@ -2948,4 +2948,8 @@ button:disabled { --hand: var(--hand-rest) }
 .order .btn.asked { border-image-source: url(assets/ui/gold.png); animation: nudge 1.1s ease-in-out infinite }
 .controls .note { min-height: calc(12*var(--px)); line-height: calc(12*var(--px)) }
 .controls footer { justify-content: flex-end }
-#hint.bare{font-size:calc(11*var(--px));color:var(--gold)}#buffs,#award,#version,#log,#metres,#load,#side,#gear,#perks,#abilities,#run,#tackle,#collect,#spots,#route{display:none!important}
+#hint.bare{font-size:calc(11*var(--px));color:var(--gold)}#hint.doing{color:var(--mint);animation:none}#hint.stop{color:#ff6a55;font-size:calc(13*var(--px));animation:nudge .36s ease-in-out infinite}#hint.rest{color:var(--paper);animation:none}
+#hint.doing :is(.press,.key,.button),#hint.rest :is(.press,.key,.button){animation:none}#hint.doing .press{background-position-x:100%}#hint.doing :is(.key,.button){translate:0 var(--px);box-shadow:0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #b98a58,0 var(--px) 0 calc(2*var(--px)) var(--ink)}#hint.rest .press{background-position-x:0}
+#hint.stop .press{animation:lift .5s steps(1) infinite}#hint.stop :is(.key,.button){animation:up .5s steps(1) infinite}@keyframes lift{0%{background-position-x:100%}40%{background-position-x:0}}@keyframes up{0%{translate:0 var(--px);box-shadow:0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #b98a58,0 var(--px) 0 calc(2*var(--px)) var(--ink)}40%{translate:0 0}}
+.pop.snapped{display:grid;justify-items:center;gap:calc(2*var(--px));color:#ff6a55;font-size:calc(14*var(--px));line-height:1;animation:rise 2.8s ease-out}.pop.snapped small{font-size:calc(10*var(--px));color:var(--paper)}
+#buffs,#award,#version,#log,#metres,#load,#side,#gear,#perks,#abilities,#run,#tackle,#collect,#spots,#route{display:none!important}

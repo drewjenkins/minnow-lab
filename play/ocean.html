@@ -29,7 +29,7 @@ p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
 <div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
 <div id="view"><iframe title="The ocean rod" src="ocean/game.html"></iframe></div>
 <p id="how"></p>
-<p>The hook works as it does in the lake: hold when something bites, and let go in the green. A big fish fights after that. Hold to reel while it is calm and let go when it runs. Pull just as it turns, when the ring closes in on its mouth, and it counts as a Perfect. The bar beside the rod shows how much more the line can take.</p>
+<p>Hook a fish as you do in the lake. The game should explain the rest by itself, so please tell me where it doesn't. The words are there until three big fish are aboard, and those three are a little easier. Start again brings the words back.</p>
 <p>Names, prices and weights are first tries, and the sounds are borrowed from the lake. Nothing here is in the game or touches a save.</p>
 </main>
 <script type="module">
@@ -43,12 +43,12 @@ const how={
 }
 const [a,b,c,d]=location.hash.slice(1).split('-'),now={fish:how[a]?a:'trip',rig:b==='best'?b:'first',light:c==='dusk'?c:'day',watch:d==='watch',paused:false}
 const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
-function show(again=true){
+function show(again=true,afresh=false){
   for(const k of ['fish','rig','light'])press(`[data-${k}]`,e=>e.dataset[k]===now[k])
   press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
   $('how').textContent=how[now.fish]
   history.replaceState(null,'','#'+[now.fish,now.rig,now.light,now.watch?'watch':'play'].join('-'))
-  study().set({...now},again);frame.contentWindow.focus()
+  study().set({...now},again,afresh);frame.contentWindow.focus()
 }
 // The game draws in whole pixels, so its frame is a whole number of them too.
 function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
@@ -61,7 +61,7 @@ const wait=setInterval(()=>{
     for(const k of ['fish','rig','light'])if(d[k])now[k]=d[k]
     if(d.watch)now.watch=d.watch==='1'
     // Who plays can change in the middle of a trip.
-    show(button.id!=='pause'&&!d.watch)
+    show(button.id!=='pause'&&!d.watch,button.id==='again')
   })
   show()
 },50)
