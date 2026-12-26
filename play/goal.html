@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The goal bar</title>
+<link rel="icon" href="goal/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(goal/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 130px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#steps{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Where it is">Where <button data-look="top">Across the top</button><button data-look="post">A post in the water</button><button data-look="corner">In the corner</button></div>
+<div role="group" aria-label="What it says">Words <button data-words="0">Grumpy neighbor</button><button data-words="1">Something stirs</button><button data-words="2">Otis tells it</button><button data-words="3">Plain</button></div></nav>
+<nav><div role="group" aria-label="Season"><button data-season="1">Season 1</button><button data-season="4">Season 4</button></div>
+<div role="group" aria-label="How far along"><button data-part="0">Empty</button><button data-part=".45">Nearly half</button><button data-part=".9">Nearly full</button></div>
+<div role="group" aria-label="Fish"><button id="haul">Sell a haul</button><button id="watch" aria-pressed="false">Watch</button></div></nav>
+<div id="view"><iframe title="The dock" src="goal/game.html"></iframe></div>
+<p id="steps"></p>
+<p>Sell a haul and watch the bar. When it is full, click it. The fight is left out here and has its own study. Everything else is the real game, so you can also go fishing. The bar across the top, its first words and the pearl upgrades you see from season 2 on are built into the game and come with the next release. The other places and words are only here. Nothing here touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study,looks=['top','post','corner']
+const [a,b,c,d]=location.hash.slice(1).split('-'),now={look:looks.includes(a)?a:'top',words:/^[0-3]$/.test(b)?+b:0,season:c==='4'?4:1,watch:d==='watch'}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(){
+  press('[data-look]',e=>e.dataset.look===now.look);press('[data-words]',e=>+e.dataset.words===now.words);press('[data-season]',e=>+e.dataset.season===now.season);press('#watch',()=>now.watch)
+  study().set({...now})
+  const w=study().wordings[now.words];$('steps').textContent=[...new Set(w.steps),w.full,'['+w.go+']',w.after].join('  ·  ')
+  history.replaceState(null,'','#'+[now.look,now.words,now.season,now.watch?'watch':'play'].join('-'));frame.contentWindow.focus()
+}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button'),d=button?.dataset;if(!d)return
+    if(d.look)now.look=d.look;else if(d.words)now.words=+d.words;else if(d.season)now.season=+d.season;else if(button.id==='watch')now.watch=!now.watch
+    show()
+    if(d.part)study().start(+d.part)
+    if(button.id==='haul'){study().haul();setTimeout(()=>study().sell(),700)}
+  })
+  show()
+},50)
+</script>
+</body>
+</html>
