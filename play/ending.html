@@ -22,26 +22,25 @@ p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
 </head>
 <body>
 <main>
-<nav><div role="group" aria-label="His size"><button data-full="1">As big as his eye</button><button data-full="0">As it was</button></div>
-<div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
-<div role="group" aria-label="Start from"><button data-from="quiet">From the start</button><button data-from="rest">He wakes</button><button data-from="climb">The way up</button><button data-from="still">The leap</button><button data-from="light">The light</button></div>
+<nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
+<div role="group" aria-label="Start from"><button data-from="quiet">From the start</button><button data-from="rest">He wakes</button><button data-from="climb">The way up</button><button data-from="flung">The leap</button><button data-from="light">The light</button></div>
 <div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button></div></nav>
 <div id="view"><iframe title="The end of the story" src="ending/game.html"></iframe></div>
 <p id="how"></p>
 <p>Season 8, after the squid. The orb is the lighthouse’s own light, lost in the storm on the first evening. Your gear makes no difference here and there is nothing to lose. The small red light far out is Maren’s lightship.</p>
-<p><b>New: his size.</b> His eye always made him look enormous, and then his whole body fitted in the picture. Now the eye sets his size in every shot: the view draws back from it until you see his face, and only his head fits over the lighthouse. The story, the timing and the music are the same, and you can switch between the two at any moment.</p>
+<p><b>New: the chase.</b> He is as big as his eye in every shot now. He turns, climbs straight up with the light just ahead of his nose, and gains on it. At the surface your rod flings it into the air, he leaps after it, catches it and drops it into the lighthouse as he goes over.</p>
 <p>About two and a half minutes, best with sound on. It goes into the game with the ocean seasons that lead up to it. Nothing here touches a save.</p>
 </main>
 <script type="module">
 const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
 const how=['Click to let the light down. It sinks by itself: lead it from side to side with the mouse or the left and right arrows, and click to let it ring. When he has seen it, hold to bring it up.','It plays by itself, the way a calm player would.']
 const parts=[...document.querySelectorAll('[data-from]')].map(b=>b.dataset.from),words=location.hash.slice(1).split('-')
-const now={from:parts.includes(words[0])?words[0]:'quiet',watch:words.includes('watch'),full:!words.includes('before'),paused:false}
+const now={from:parts.includes(words[0])?words[0]:'quiet',watch:words.includes('watch'),paused:false}
 const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
 function show(){
-  press('[data-from]',e=>e.dataset.from===now.from);press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('[data-full]',e=>+e.dataset.full===+now.full);press('#pause',()=>now.paused)
+  press('[data-from]',e=>e.dataset.from===now.from);press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
   $('how').textContent=how[+now.watch]
-  history.replaceState(null,'','#'+now.from+(now.watch?'-watch':'')+(now.full?'':'-before'));frame.contentWindow.focus()
+  history.replaceState(null,'','#'+now.from+(now.watch?'-watch':''));frame.contentWindow.focus()
 }
 // The game draws in whole pixels, so its frame is a whole number of them too.
 function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
@@ -51,14 +50,13 @@ const wait=setInterval(()=>{
   addEventListener('click',e=>{
     const button=e.target.closest('button'),d=button?.dataset;if(!d)return
     if(button.id==='pause'){now.paused=!now.paused;study().pause(now.paused);return show()}
-    if(d.full){now.full=d.full==='1';study().full(now.full);return show()}
     if(now.paused){now.paused=false;study().pause(false)}
     // Changing who plays goes on from where it is.
     if(d.watch){now.watch=d.watch==='1';study().watch(now.watch);if(study().beat==='over')study().begin(now.from)}
     else{now.from=d.from;study().begin(now.from)}
     show()
   })
-  study().full(now.full);study().watch(now.watch);study().begin(now.from);show()
+  study().watch(now.watch);study().begin(now.from);show()
 },50)
 </script>
 </body>
