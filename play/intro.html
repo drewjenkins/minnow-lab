@@ -25,7 +25,7 @@ p{margin:0;color:#b7d7e0}
 <div id="parts" role="group" aria-label="Start from"></div>
 <div><button id="pause" aria-pressed="false">Pause</button><button id="again">Start over</button></div></nav>
 <div id="view"><iframe title="The game" src="intro/game.html"></iframe></div>
-<p>Click the Minnow Lake sign to go fishing, then hold Space or the mouse to reel. After the morning it is the real first season, kept only until you close the page.</p>
+<p>The evening waits. Click the Minnow Lake sign to go fishing, then hold Space or the mouse to reel. After the morning it is the real first season, kept only until you close the page.</p>
 </main>
 <script type="module">
 const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
@@ -51,7 +51,7 @@ const wait=setInterval(()=>{
   $('again').onclick=()=>begin('evening');$('pause').onclick=()=>{study().pause(!study().paused);frame.contentWindow.focus()}
   // Shows the part that is playing now.
   setInterval(()=>{
-    const {beat,paused}=study(),now={leaving:'evening',storm:'turn',giant:'eye',over:'morning'}[beat]??beat
+    const {beat,paused}=study(),now={leaving:'evening',storm:'turn',drift:'eye',over:'morning'}[beat]??beat
     press('[data-part]',e=>e.dataset.part===now);press('#pause',()=>paused);$('pause').textContent=paused?'Carry on':'Pause'
   },100)
   press('[data-watch]',e=>+e.dataset.watch===+watch);begin(from)
