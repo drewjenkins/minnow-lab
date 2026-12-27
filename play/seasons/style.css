@@ -85,13 +85,16 @@ img { image-rendering: pixelated; object-fit: contain }
 .btn:disabled { filter: grayscale(.8); opacity: .65 }
 
 /* Around the lake */
+/* What there is no room for beside the goal bar goes underneath. */
 #top {
   position: absolute;
   left: calc(5*var(--px));
   top: calc(5*var(--px));
+  max-width: calc(100% - 275*var(--px));
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: calc(3*var(--px));
+  gap: calc(6*var(--px)) calc(3*var(--px));
   pointer-events: none;
 }
 .tag {
@@ -166,7 +169,7 @@ u {
   justify-items: end;
   gap: calc(2*var(--px));
 }
-#badge, #goal {
+#badge {
   display: flex;
   align-items: center;
   gap: calc(4*var(--px));
@@ -178,41 +181,7 @@ u {
 }
 #badge img { width: calc(15*var(--px)); height: calc(13*var(--px)) }
 #badge i { margin-top: calc(1.5*var(--px)); width: calc(44*var(--px)) }
-#goal { border-image-source: url(assets/ui/sea.png) }
-#goal img { width: calc(14*var(--px)); height: calc(12*var(--px)) }
-#goal-art { display: grid }
-#goal-says {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: space-between;
-  column-gap: calc(6*var(--px));
-  white-space: nowrap;
-}
-#goal-says em { font-style: normal; opacity: .75 }
-#goal-says i {
-  grid-column: 1/3;
-  display: flex;
-  height: calc(4*var(--px));
-  margin-top: calc(1*var(--px));
-  background: #0c4a45;
-  outline: var(--px) solid var(--ink);
-}
-#goal-says u { background: var(--gold) }
-#goal-says s { background: #fff2ce99 } /* aboard, and not sold yet */
-#goal:disabled { pointer-events: none }
-#goal.nod { animation: nod .5s .75s ease-out; transform-origin: right } /* as Otis's purse lands */
-/* Everything needed is there. It stays large and keeps calling, and a perk to choose holds still beside it. */
-#goal.ready { border-image-source: url(assets/ui/gold.png); font-size: 1.2em; border-width: calc(5*var(--px)); border-image-width: calc(5*var(--px)) }
-#goal.ready img { width: calc(14*var(--px)); height: calc(14*var(--px)) }
-#goal.ready:not(:disabled) { animation: nudge 1.6s ease-in-out infinite }
-#goal.ready.ding { animation: season-lands .9s ease-out,nudge 1.6s .9s ease-in-out infinite; transform-origin: right }
-#side:has(>#goal.ready:not(:disabled)) #pick { animation: none }
-@keyframes season-lands {
-  25% { scale: 1.3; filter: brightness(1.4) }
-  45% { scale: .96 }
-  60% { scale: 1.08 }
-}
-#badge:hover, #goal:hover { filter: brightness(1.08) }
+#badge:hover { filter: brightness(1.08) }
 #pick {
   border: calc(4*var(--px)) solid transparent;
   border-image: url(assets/ui/gold.png) 7 fill/calc(4*var(--px));
@@ -642,6 +611,7 @@ u {
 }
 #hint .key {
   margin-right: calc(2*var(--px));
+  border: 0;
   padding: 0 calc(5*var(--px)) calc(1*var(--px));
   font: 700 max(.72em,var(--least))/1.3 Minnow,sans-serif;
   color: var(--ink);
@@ -681,7 +651,7 @@ u {
 }
 #spot-book { background-image: url(assets/dock-fieldbook.png) }
 #spot-sky { background-image: url(assets/dock-almanac.png) }
-.in-town #collect, #game:has(>#hint.beside:not(.toward,:empty)) #goal { visibility: hidden }
+.in-town #collect { visibility: hidden }
 #run {
   position: absolute;
   left: calc((156 + var(--beside))*var(--px));
@@ -910,7 +880,7 @@ u {
   40% { filter: brightness(2) }
 }
 @media(prefers-reduced-motion:reduce) {
-  #hint, #hint *, .brim i, .pop.season i, .below, #pick, #goal, #home.call, .ability img { animation: none!important }
+  #hint, #hint *, .brim i, .pop.season i, .below, #pick, #home.call, .ability img { animation: none!important }
 }
 /* Pictures of achievements, cut from one sheet */
 .won {
@@ -971,13 +941,7 @@ u {
   #award { animation-name: come-and-go }
 }
 /* The perks you own, in a row under your gold and buffs */
-#perks {
-  position: absolute;
-  left: calc(6*var(--px));
-  top: calc(29*var(--px));
-  display: flex;
-  gap: calc(3*var(--px));
-}
+#perks { width: 100%; padding-left: calc(1*var(--px)); display: flex; gap: calc(3*var(--px)); pointer-events: auto }
 .own {
   display: grid;
   place-items: center;
@@ -1154,9 +1118,9 @@ u {
   clip-path: polygon(0 0,100% 0,50% 100%);
 }
 @keyframes speak { 0% { opacity: 0; transform: translateY(calc(4*var(--px))) } }
-.story :is(#top,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip), .still #hint, .hush #hint, .still #spots { visibility: hidden }
+.story :is(#top,#side,#goal,#gear,#home,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip), .still #hint, .hush #hint, .still #spots { visibility: hidden }
 .story .spot:not(#spot-sail), .story .parcel, .story .prop { display: none }
-.dawned :is(#top,#side,#gear) { animation: appear .9s ease-out }
+.dawned :is(#top,#side,#goal,#gear) { animation: appear .9s ease-out }
 @keyframes appear { 0% { opacity: 0 } }
 
 #log div:has(.giant-pic) { grid-template-columns: calc(66*var(--px)) calc(88*var(--px)) calc(26*var(--px)) calc(34*var(--px)) }
@@ -2537,14 +2501,22 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   width: calc(16*var(--px));
   height: calc(16*var(--px));
   image-rendering: pixelated;
-  background: url(assets/swamp-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(112*var(--px)) calc(16*var(--px)) no-repeat;
+  background: url(assets/swamp-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(144*var(--px)) calc(16*var(--px)) no-repeat;
 }
-#pots .ware-pic {
+#pots .ware-pic, #shells .ware-pic, .cost .ware-pic, .lifted .ware-pic {
   width: calc(12*var(--px));
   height: calc(12*var(--px));
-  background-size: calc(84*var(--px)) calc(12*var(--px));
+  background-size: calc(108*var(--px)) calc(12*var(--px));
   background-position-x: calc(-12*var(--n)*var(--px));
 }
+/* Out in the swamp the pots and what comes after them keep to lines of their own, so a longer number before them moves none of them.
+   Beside the houseboat there is only what Fen takes, and the house shows. */
+.line-end { display: none }
+#top:has(>#pots:not([hidden])) { row-gap: calc(3*var(--px)) }
+#top:has(>#pots:not([hidden])) .line-end { display: block; width: 100% }
+#top:has(>#pots:not([hidden])) #buffs { width: 100% }
+#top:has(>#pots:not([hidden])) #perks:not(:empty) { margin-top: calc(3*var(--px)) }
+#top:has(>#shells:not([hidden])):has(>#pots[hidden]) #buffs { display: none }
 /* The old lens, a piece at a time */
 #lens {
   flex-direction: column-reverse;
@@ -2607,10 +2579,10 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 .what .change { display: inline }
 #shard { transform: translate(calc(-50% + 50%*var(--side)),-50%); width: max-content }
 .cost { display: grid; justify-items: end; gap: calc(2*var(--px)); font-weight: 700 }
+.shells { display: inline-flex; align-items: center; gap: calc(1.5*var(--px)) }
 .ranks { display: flex; gap: calc(1.7*var(--px)) }
 .ranks u { width: calc(6*var(--px)); height: calc(3*var(--px)); background: #c39a66; outline: calc(.7*var(--px)) solid var(--ink) }
 .ranks .on { background: var(--mint) }
-.ranks .part-paid { background: linear-gradient(90deg,#8fe4d8 calc(100%*var(--paid)),#c39a66 0) }
 .ways { display: flex; justify-content: end; gap: calc(4*var(--px)) }
 .ways .btn { min-height: calc(19*var(--px)); padding: 0 calc(10*var(--px)) }
 /* The title screen. The picture behind it is the game's own. */
@@ -2652,16 +2624,16 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 @keyframes title-bob { 0%, 100% { transform: none } 50% { transform: translateY(1px) } }
 @keyframes title-wink { 0%, 100% { opacity: 1 } 88% { opacity: .35 } 94% { opacity: 0 } }
 
-.titled > :is(#spots,#top,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,#hint,#tackle,#duel,#shoo,.pop) { visibility: hidden }
+.titled > :is(#spots,#top,#side,#goal,#gear,#home,#log,#metres,#load,#run,#abilities,#collect,#route,#hint,#tackle,#duel,#shoo,.pop) { visibility: hidden }
 .titled .spot, .titled .parcel, .titled .prop { visibility: hidden }
 .titled [data-do=title] { display: none }
-.begun > :is(#top,#side,#gear,#spots,#collect,#hint) { animation: appear .9s ease-out }
+.begun > :is(#top,#side,#goal,#gear,#spots,#collect,#hint) { animation: appear .9s ease-out }
 
 /* From one voyage to another: the picture goes dark, the page starts again, and the other one comes up. */
 #game.fading { opacity: 0; transition: opacity .35s ease-in; pointer-events: none }
 #game.arriving { animation: appear .7s ease-out }
 /* The calendar that hangs over the dock while one season turns into the next */
-.passing :is(#top,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip,#hint,#spots,.flying) { visibility: hidden }
+.passing :is(#top,#goal,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip,#hint,#spots,.purse,.flying) { visibility: hidden }
 #passing { position: absolute; left: calc(16*var(--px)); top: 0; z-index: 2; pointer-events: none }
 .hung { position: relative; width: calc(98*var(--px)); padding-top: calc(16*var(--px)); animation: lower .4s steps(8) }
 .hung:before, .hung:after {
@@ -3182,6 +3154,154 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   :is(#menu,#leaving,#spots,#tip), :is(#menu,#leaving) *, :is(#menu,#leaving) :before, :is(#menu,#leaving) :after { animation: none!important }
   #bird { display: none }
 }
+/* The goal bar, between the hold and the badge. The window at its end is cut from eyes.png: a row for each step, four pictures in each. */
+#goal {
+  position: absolute;
+  right: calc(104*var(--px));
+  top: calc(3*var(--px));
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  text-align: left;
+}
+#goal:disabled { pointer-events: none }
+#goal:enabled:hover { filter: brightness(1.07) }
+.eyes {
+  flex: none;
+  width: calc(34*var(--px));
+  height: calc(34*var(--px));
+  background: url(assets/eyes.png) calc(-34*var(--way,0)*var(--px)) calc(-34*var(--step,4)*var(--px))/calc(136*var(--px)) auto;
+  image-rendering: pixelated;
+}
+#goal-body {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: calc(1.5*var(--px)) calc(6*var(--px));
+  min-width: calc(134*var(--px));
+  box-sizing: border-box;
+  margin-right: calc(-15*var(--px));
+  padding: calc(1*var(--px)) calc(14*var(--px)) calc(2*var(--px)) calc(2*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px));
+  white-space: nowrap;
+}
+#goal-count { justify-self: end; font-weight: 700; font-size: .95em; font-variant-numeric: tabular-nums }
+#goal-count em { font-style: normal; opacity: .65 }
+#goal-track {
+  grid-column: 1/3;
+  display: flex;
+  position: relative;
+  height: calc(7*var(--px));
+  background: #123a52;
+  outline: var(--px) solid var(--ink);
+  box-shadow: inset 0 var(--px) #0b2740;
+}
+/* A mark for each quarter */
+#goal-track:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0000 calc(100% - 1*var(--px)),#fff2ce88 0) 0/25% 100%;
+  clip-path: inset(0 calc(1*var(--px)) 0 0);
+}
+#goal-fill { position: relative; background: linear-gradient(#a8f4e4 0 calc(1*var(--px)),#4fd0c0 0 calc(3*var(--px)),#2ba3ac 0 calc(5*var(--px)),#1f7f98 0) }
+#goal-more { background: repeating-linear-gradient(90deg,#a8f4e466 0 calc(2*var(--px)),#a8f4e422 0 calc(4*var(--px))) } /* aboard, and not sold yet */
+#goal-edge { position: absolute; right: 0; top: 0; width: calc(2*var(--px)); height: 100%; background: #f2fff8 }
+/* Lake Pearls to spend */
+#goal-pearls {
+  position: absolute;
+  right: calc(8*var(--px));
+  bottom: calc(-3*var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(1*var(--px));
+  padding: 0 calc(2*var(--px));
+  background: var(--paper);
+  outline: var(--px) solid var(--ink);
+  font-weight: 700;
+  font-size: .85em;
+}
+#goal-pearls[hidden] { display: none }
+#goal-pearls img { width: calc(6*var(--px)); height: calc(6*var(--px)) }
+
+#goal.gulp #goal-track { animation: gulp .22s ease-out }
+@keyframes gulp { 40% { transform: scaleY(1.35); filter: brightness(1.25) } }
+#goal.stirred .eyes { animation: rouse .7s ease-out }
+@keyframes rouse {
+  15% { transform: scale(1.35) rotate(-7deg) }
+  35% { transform: scale(1.2) rotate(6deg) }
+  55% { transform: scale(1.12) rotate(-4deg) }
+  75% { transform: scale(1.05) rotate(2deg) }
+}
+#game.rumble #lake { animation: rumble .55s steps(8) }
+@keyframes rumble {
+  20% { transform: translate(var(--px),0) }
+  40% { transform: translate(calc(-1*var(--px)),var(--px)) }
+  60% { transform: translate(var(--px),0) }
+  80% { transform: translate(0,var(--px)) }
+}
+/* Awake: the bar is a gold button now, and it can wait forever. */
+#goal.ready #goal-body { border-image-source: url(assets/ui/gold.png) }
+#goal.ready #goal-says { font-size: 1.25em }
+#goal.ready #goal-track { background: #7b3b1a }
+#goal.ready #goal-fill { background: linear-gradient(#fff2ce 0 calc(1*var(--px)),#ffb14a 0 calc(3*var(--px)),#e87a36 0 calc(5*var(--px)),#b8502c 0) }
+#goal.ready:enabled { animation: beckon 1.9s ease-in-out infinite }
+@keyframes beckon { 50% { transform: translateY(calc(-2*var(--px))) } }
+#goal.ready .eyes { animation: glare 1.9s ease-in-out infinite }
+@keyframes glare { 50% { transform: scale(1.08) } }
+#goal.done #goal-body { border-image-source: url(assets/ui/sea.png) }
+@media(prefers-reduced-motion:reduce) {
+  #goal, #goal *, #game.rumble #lake { animation: none!important }
+}
+
+/* The pearls it gives */
+.purse {
+  position: absolute;
+  left: 50%;
+  top: calc((94 + var(--above))*var(--px));
+  translate: -50% 0;
+  z-index: 3;
+  font-size: 1.5em;
+  animation: purse 6.4s ease-out both;
+}
+.purse img { width: calc(14*var(--px)); height: calc(14*var(--px)) }
+.purse.richer b { animation: swell .3s ease-out }
+@keyframes purse { 0% { opacity: 0 } 5%, 94% { opacity: 1 } to { opacity: 0 } }
+
+/* What a full bar opens */
+.meeting { display: flex; align-items: center; gap: calc(8*var(--px)); font-size: 1.15em }
+.meeting .eyes { animation: glare 1.9s ease-in-out infinite }
+.fate.met { margin: calc(4*var(--px)) 0; font-size: 1em }
+.fate.met p { display: grid; grid-template-columns: calc(62*var(--px)) 1fr }
+.fate.met b { width: auto }
+.fate.met img { width: calc(9*var(--px)); height: calc(9*var(--px)); vertical-align: -.2em }
+
+/* What Lake Pearls buy: three short branches side by side */
+.board:has(.branches) { width: calc(432*var(--px)) }
+.goal:has(+.branches) { display: flex; align-items: baseline; gap: calc(4*var(--px)) }
+.goal .coin { font-size: 1.5em; font-weight: 700 }
+.branches { display: grid; grid-template-columns: repeat(3,1fr); gap: calc(5*var(--px)); margin-top: calc(3*var(--px)) }
+.branches section { display: grid; align-content: start; gap: calc(2*var(--px)) }
+.branches h2 { margin: 0; text-align: center }
+.gem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: calc(3*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px));
+}
+.gem.has { border-image-source: url(assets/ui/sea.png) }
+.gem.shut { filter: saturate(.35) brightness(.86) }
+.gem .medal { grid-row: 1/3; width: calc(17*var(--px)); height: calc(17*var(--px)) }
+.gem .medal img { width: calc(11*var(--px)); height: calc(11*var(--px)); object-fit: contain }
+.gem>b, .gem>span { grid-column: 2 }
+.gem>span { font-size: .9em; line-height: 1.12 }
+.gem .change { white-space: nowrap }
+.gem footer { grid-column: 3; grid-row: 1/3; display: grid; justify-items: center; gap: calc(1*var(--px)); margin: 0 }
+.gem footer>img { width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain }
+.gem .btn { white-space: nowrap }
 /* The gloved hand, shell/hand.ts. This is the one place that says which pose goes with what. */
 :root { --hand: var(--hand-rest) }
 * { cursor: var(--hand)!important }
