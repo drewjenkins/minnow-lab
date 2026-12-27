@@ -35,6 +35,7 @@ small { font-size: .8333em } /* as the browser has it, so --least counts for it 
   font-variant-ligatures: none;
   image-rendering: pixelated;
 }
+#game.loading { visibility: hidden } /* until the first picture is drawn, see start() in main.ts. The page is one plain color until then */
 #lake {
   width: 100%;
   height: 100%;
@@ -3449,9 +3450,9 @@ button:disabled { --hand: var(--hand-rest) }
 #hint.stop .press{animation:lift .5s steps(1) infinite}#hint.stop :is(.key,.button){animation:up .5s steps(1) infinite}@keyframes lift{0%{background-position-x:100%}40%{background-position-x:0}}@keyframes up{0%{translate:0 var(--px);box-shadow:0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #b98a58,0 var(--px) 0 calc(2*var(--px)) var(--ink)}40%{translate:0 0}}
 .pop.snapped{display:grid;justify-items:center;gap:calc(2*var(--px));color:#ff6a55;font-size:calc(14*var(--px));line-height:1;animation:rise 2.8s ease-out}.pop.snapped small{font-size:calc(10*var(--px));color:var(--paper)}
 /* The open sea: Maren's words, the scale, and the chart, which is laid out in the pixels of its own picture */
-.sea-pic { flex: none; display: inline-block; width: calc(16*var(--px)); height: calc(16*var(--px)); image-rendering: pixelated; background: url(assets/ocean-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(96*var(--px)) calc(16*var(--px)) no-repeat }
+.sea-pic { flex: none; display: inline-block; width: calc(16*var(--px)); height: calc(16*var(--px)); image-rendering: pixelated; background: url(assets/ocean-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(112*var(--px)) calc(16*var(--px)) no-repeat }
 #kilos { display: flex; align-items: center; gap: calc(2*var(--px)) }
-#kilos .sea-pic { width: calc(12*var(--px)); height: calc(12*var(--px)); margin: calc(-1*var(--px)) 0; background-size: calc(72*var(--px)) calc(12*var(--px)) }
+#kilos .sea-pic { width: calc(12*var(--px)); height: calc(12*var(--px)); margin: calc(-1*var(--px)) 0; background-size: calc(84*var(--px)) calc(12*var(--px)) }
 #kilos i:last-child:not(.sea-pic) { font-style: normal; color: var(--sea) }
 #bites { display: flex; align-items: center; gap: calc(2.5*var(--px)) }
 #bites i { width: calc(6*var(--px)); height: calc(6*var(--px)); background: #c39a66; outline: calc(.7*var(--px)) solid var(--ink) }
@@ -3480,7 +3481,7 @@ button:disabled { --hand: var(--hand-rest) }
 #chart h2 { left: calc(60*var(--px)); top: calc(4*var(--px)); font-size: calc(10*var(--px)); line-height: 1 }
 #chart .spend { left: calc(60*var(--px)); top: calc(14*var(--px)); display: flex; align-items: center; gap: calc(2*var(--px)); font-size: calc(8*var(--px)); line-height: 1; white-space: nowrap }
 #chart .spend b { color: #1f6d64; font-size: calc(9*var(--px)) }
-#chart .spend .sea-pic { width: calc(12*var(--px)); height: calc(12*var(--px)); margin: calc(-1*var(--px)) 0; background-size: calc(72*var(--px)) calc(12*var(--px)) }
+#chart .spend .sea-pic { width: calc(12*var(--px)); height: calc(12*var(--px)); margin: calc(-1*var(--px)) 0; background-size: calc(84*var(--px)) calc(12*var(--px)) }
 .drawn { left: calc(9*var(--px)); top: calc((33 + 34*var(--i))*var(--px)); width: calc(96*var(--px)); height: calc(34*var(--px)) }
 .drawn i { position: absolute; inset: 0; background: url(assets/ocean-log.png) 0 calc(-34*var(--i)*var(--px))/calc(192*var(--px)) auto no-repeat }
 .drawn.landed i { background-position-x: calc(-96*var(--px)) }
@@ -3490,13 +3491,13 @@ button:disabled { --hand: var(--hand-rest) }
 /* The line that was let down so far, with a hook on its end */
 .sounding { left: calc(107*var(--px)); top: calc(29*var(--px)); width: calc(1*var(--px)); height: calc((34*var(--reach) - 10)*var(--px)); background: #b93c3a; transition: height .8s cubic-bezier(.4,0,.2,1.3) }
 .sounding::after { content: ''; position: absolute; left: calc(-4*var(--px)); bottom: calc(-5*var(--px)); width: calc(3*var(--px)); height: calc(4*var(--px)); border: calc(1*var(--px)) solid #b93c3a; border-top: 0 }
-.sea-ware { left: calc(114*var(--px)); top: calc((36 + 33*var(--i))*var(--px)); width: calc(92*var(--px)); height: calc(31*var(--px)); display: grid; grid-template: "p n n" auto "p w w" auto "r r c" 1fr/calc(18*var(--px)) auto 1fr; align-items: center; column-gap: calc(1*var(--px)); padding: calc(2*var(--px)) calc(4*var(--px)) calc(2*var(--px)) calc(2*var(--px)); text-align: left; color: #4a2e2c; font: 700 calc(7*var(--px))/1.1 Minnow,monospace; background: #fff6d8; border: 0; box-shadow: 0 0 0 calc(1*var(--px)) #7a5238, calc(1*var(--px)) calc(2*var(--px)) 0 calc(1*var(--px)) #a87c5055; cursor: pointer }
+.sea-ware { left: calc(114*var(--px)); top: calc((33 + 28*var(--i))*var(--px)); width: calc(92*var(--px)); height: calc(26*var(--px)); display: grid; grid-template: "p n n" auto "p w w" auto "r r c" 1fr/calc(18*var(--px)) auto 1fr; align-items: center; column-gap: calc(1*var(--px)); padding: calc(1.5*var(--px)) calc(4*var(--px)) calc(1.5*var(--px)) calc(2*var(--px)); text-align: left; color: #4a2e2c; font: 700 calc(7*var(--px))/1 Minnow,monospace; background: #fff6d8; border: 0; box-shadow: 0 0 0 calc(1*var(--px)) #7a5238, calc(1*var(--px)) calc(2*var(--px)) 0 calc(1*var(--px)) #a87c5055; cursor: pointer }
 .sea-ware:nth-of-type(odd) { rotate: -.4deg } .sea-ware:nth-of-type(even) { rotate: .5deg }
 .sea-ware .sea-pic { grid-area: p }
 .sea-ware b { grid-area: n; font-size: calc(8*var(--px)) }
 .sea-ware > span:not(.ranks) { grid-area: w; font-weight: 400; white-space: nowrap }
 .sea-ware .ranks { grid-area: r; padding-left: calc(2*var(--px)) }
-.sea-ware em { grid-area: c; justify-self: end; font-style: normal; font-size: calc(8.5*var(--px)); color: #1f6d64 }
+.sea-ware em { grid-area: c; justify-self: end; font-style: normal; font-size: calc(8*var(--px)); translate: 0 calc(-1*var(--px)); color: #1f6d64 }
 .sea-ware:enabled { box-shadow: 0 0 0 calc(1*var(--px)) #7a5238, 0 0 0 calc(2*var(--px)) var(--gold), calc(1*var(--px)) calc(3*var(--px)) 0 calc(1*var(--px)) #a87c5055 }
 .sea-ware:enabled:hover { filter: brightness(1.05); translate: 0 calc(-1*var(--px)) }
 .sea-ware:disabled { cursor: default; background: #f3dfb2; color: #7a5a4c }
