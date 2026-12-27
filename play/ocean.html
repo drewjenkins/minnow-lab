@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The ocean rod</title>
+<title>The open sea</title>
 <link rel="icon" href="ocean/assets/dock-crest.png">
 <style>
 @font-face{font-family:Minnow;src:url(ocean/assets/MinnowSans-Bold.ttf)}
 body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
-main{width:min(1440px,97vw,max(480px,calc((100svh - 150px)*1.882)));margin:auto;padding:10px 0}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 190px)*1.882)));margin:auto;padding:10px 0}
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
 nav div{display:flex;gap:4px;align-items:center}
 button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
@@ -18,37 +18,43 @@ button:hover{filter:brightness(1.15)}
 iframe{display:block;width:100%;height:100%;border:0}
 p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
 #how{color:#ffefc3}
+a{color:#83ecc3}
 </style>
 </head>
 <body>
 <main>
 <nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
-<div role="group" aria-label="What bites"><button data-fish="trip">A whole trip</button><button data-fish="mahi">Mahi-Mahi</button><button data-fish="yellowfin">Yellowfin</button><button data-fish="bluefin">Bluefin</button><button data-fish="marlin">Marlin</button></div>
-<div role="group" aria-label="Tackle"><button data-rig="first">First rod</button><button data-rig="best">Best rod</button></div>
-<div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Evening</button></div>
+<div role="group" aria-label="When in the season"><button data-day="first">First trip</button><button data-day="early">Early days</button><button data-day="middle">Halfway</button><button data-day="late">Last days</button></div>
+<div role="group" aria-label="Practice with one fish"><button data-fish="mahi">Mahi-Mahi</button><button data-fish="yellowfin">Yellowfin</button><button data-fish="bluefin">Bluefin</button><button data-fish="marlin">Marlin</button></div>
+<div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Evening</button><button data-light="night">Night</button></div>
 <div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
-<div id="view"><iframe title="The ocean rod" src="ocean/game.html"></iframe></div>
+<div id="view"><iframe title="The open sea" src="ocean/game.html"></iframe></div>
 <p id="how"></p>
-<p>Hook a fish as you do in the lake. The game should explain the rest by itself, so please tell me where it doesn't. The words are there until three big fish are aboard, and those three are a little easier. Start again brings the words back.</p>
-<p>Names, prices and weights are first tries, and the sounds are borrowed from the lake. Nothing here is in the game or touches a save.</p>
+<p>Click to go on when Maren talks. Weights and prices are first tries, the sounds are borrowed from the lake, and Otis buys the fish by himself here. The Out to sea button stands in for a third sign on the dock. Nothing here is in the game or touches a save.</p>
+<p>After this comes the deep, season 7. Three pieces of it can be tried already: <a href="long.html">the way down</a>, <a href="squid.html">the squid</a> and <a href="ending.html">the ending</a>.</p>
 </main>
 <script type="module">
 const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
-const how={
-  trip:'A whole trip: five bites, from a mackerel up to a bluefin or a marlin, and then home to Otis. One that gets away was one of the five.',
-  mahi:'Mahi-Mahi: quick darts, this way and that. The first one to learn on.',
-  yellowfin:'Yellowfin: one dive, and then round and round under the boat.',
-  bluefin:'Bluefin: the heaviest. It goes straight down, more than once, and rests for a while in between.',
-  marlin:'Marlin: it leaps. A line that is loose while it is in the air will hold.'
+const days={
+  first:'The first trip: from the dock down the river to Maren’s lightship, then out to fish with the new ocean rod. It’s the only trip that sails the whole way.',
+  early:'The second trip. From now on you come out right beside the lightship. The line holds only a Mahi-Mahi until you buy a stronger one.',
+  middle:'About trip seven. Yellowfin and bluefin bite now, and there is room for five.',
+  late:'About trip thirteen. The line holds a marlin, and Maren has something to tell once you’ve landed one.'
 }
-const [a,b,c,d]=location.hash.slice(1).split('-'),now={fish:how[a]?a:'trip',rig:b==='best'?b:'first',light:c==='dusk'?c:'day',watch:d==='watch',paused:false}
+const fish={
+  mahi:'Only Mahi-Mahi: quick darts, this way and that. Flying fish run from them.',
+  yellowfin:'Only yellowfin: one dive, and then round and round under the boat. Gulls find them first.',
+  bluefin:'Only bluefin: the heaviest. They go straight down, more than once, and rest for a while in between.',
+  marlin:'Only marlin: they leap. A line that is loose while they’re in the air will hold.'
+}
+const [a,b,c]=location.hash.slice(1).split('-'),now={day:days[a]?a:'first',fish:fish[a]?a:'',light:['dusk','night'].includes(b)?b:'day',watch:c==='watch',paused:false}
 const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
-function show(again=true,afresh=false){
-  for(const k of ['fish','rig','light'])press(`[data-${k}]`,e=>e.dataset[k]===now[k])
+function show(again=true){
+  press('[data-day]',e=>!now.fish&&e.dataset.day===now.day);press('[data-fish]',e=>e.dataset.fish===now.fish);press('[data-light]',e=>e.dataset.light===now.light)
   press('[data-watch]',e=>+e.dataset.watch===+now.watch);press('#pause',()=>now.paused)
-  $('how').textContent=how[now.fish]
-  history.replaceState(null,'','#'+[now.fish,now.rig,now.light,now.watch?'watch':'play'].join('-'))
-  study().set({...now},again,afresh);frame.contentWindow.focus()
+  $('how').textContent=fish[now.fish]??days[now.day]
+  history.replaceState(null,'','#'+[now.fish||now.day,now.light,now.watch?'watch':'play'].join('-'))
+  study().set({...now},again);frame.contentWindow.focus()
 }
 // The game draws in whole pixels, so its frame is a whole number of them too.
 function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
@@ -58,10 +64,12 @@ const wait=setInterval(()=>{
   addEventListener('click',e=>{
     const button=e.target.closest('button'),d=button?.dataset;if(!d)return
     now.paused=button.id==='pause'&&!now.paused
-    for(const k of ['fish','rig','light'])if(d[k])now[k]=d[k]
+    if(d.day)Object.assign(now,{day:d.day,fish:''})
+    if(d.fish)now.fish=d.fish
+    if(d.light)now.light=d.light
     if(d.watch)now.watch=d.watch==='1'
-    // Who plays can change in the middle of a trip.
-    show(button.id!=='pause'&&!d.watch,button.id==='again')
+    // Who plays and the light can change in the middle of a trip.
+    show(!!(d.day||d.fish)||button.id==='again')
   })
   show()
 },50)

@@ -9,6 +9,7 @@
   --mint: #79ffae;
   --sea: #157a5b;
   --brick: #a8442f;
+  --violet: #7b35c4; /* the light around a rare fish */
   --least: 0px; /* the smallest a letter may be */
 }
 /* A window that holds the picture only twice over, as the Steam Deck does. Valve wants no letter under 9 pixels there, and 12.9px makes a capital of 9 */
@@ -84,13 +85,16 @@ img { image-rendering: pixelated; object-fit: contain }
 .btn:disabled { filter: grayscale(.8); opacity: .65 }
 
 /* Around the lake */
+/* Everything along the top is 18 high. What there is no room for before the goal bar, in the middle, goes underneath. */
 #top {
   position: absolute;
   left: calc(5*var(--px));
   top: calc(5*var(--px));
+  max-width: calc(50% - 88*var(--px));
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: calc(3*var(--px));
+  gap: calc(6*var(--px)) calc(3*var(--px));
   pointer-events: none;
 }
 .tag {
@@ -102,10 +106,12 @@ img { image-rendering: pixelated; object-fit: contain }
 .tag img { width: calc(11*var(--px)); height: calc(10*var(--px)) }
 #aboard { color: var(--sea); font-weight: 700; font-size: .86em }
 #aboard:empty { display: none }
+#hold b, #badge b { display: block; line-height: 1 }
 #hold i, #badge i {
   display: block;
-  width: calc(30*var(--px));
+  min-width: calc(26*var(--px));
   height: calc(3*var(--px));
+  margin: calc(.5*var(--px)) 0 calc(-.5*var(--px));
   background: #c39a66;
   outline: calc(.7*var(--px)) solid var(--ink);
 }
@@ -116,7 +122,7 @@ u {
   width: 0;
 }
 #hold u { background: linear-gradient(90deg,#3fb98a var(--fit,100%),var(--brick) 0) }
-#buffs { display: flex; gap: calc(2*var(--px)); pointer-events: auto }
+#buffs { display: contents; pointer-events: auto } /* each goes where there is room */
 .chip {
   width: calc(10*var(--px));
   height: calc(10*var(--px));
@@ -163,9 +169,9 @@ u {
   top: calc(5*var(--px));
   display: grid;
   justify-items: end;
-  gap: calc(2*var(--px));
+  gap: calc(4*var(--px));
 }
-#badge, #goal {
+#badge {
   display: flex;
   align-items: center;
   gap: calc(4*var(--px));
@@ -175,11 +181,9 @@ u {
   padding: 0 calc(2*var(--px));
   text-align: left;
 }
-#badge img { width: calc(15*var(--px)); height: calc(13*var(--px)) }
-#badge i { margin-top: calc(1.5*var(--px)); width: calc(44*var(--px)) }
-#goal { border-image-source: url(assets/ui/sea.png) }
-#goal img { width: calc(10*var(--px)); height: calc(10*var(--px)) }
-#badge:hover, #goal:hover { filter: brightness(1.08) }
+#badge img { width: calc(15*var(--px)); height: calc(13*var(--px)); margin: calc(-2*var(--px)) 0 }
+#badge i { width: calc(44*var(--px)) }
+#badge:hover { filter: brightness(1.08) }
 #pick {
   border: calc(4*var(--px)) solid transparent;
   border-image: url(assets/ui/gold.png) 7 fill/calc(4*var(--px));
@@ -316,7 +320,7 @@ u {
   text-shadow: var(--px) var(--px) var(--ink);
 }
 .ability.on { outline: calc(1.5*var(--px)) solid var(--gold); outline-offset: calc(4.5*var(--px)) }
-.ability.ready img { animation: glint .7s }
+.ability.ready img { animation: flash .7s }
 
 /* Words over the lake */
 .pop, #hint { word-spacing: .25em }
@@ -354,6 +358,8 @@ u {
 .lifted .gold:first-child { font-size: calc(13*var(--px)) }
 .lifted .good { color: var(--mint); font-size: calc(9*var(--px)) }
 .lifted .plain { color: var(--paper); font-size: calc(7*var(--px)) }
+.lifted .brim { color: #ffab9e; font-size: calc(14*var(--px)) }
+.lifted .brim i { display: inline-block; font-style: normal; animation: wave .8s calc(var(--n)*85ms - 1.6s) ease-in-out infinite }
 .lifted.back { translate: -100% 0; justify-items: end }
 .lifted.back p { transform-origin: right }
 .lifted img { height: 1em; width: auto; vertical-align: -.1em }
@@ -361,6 +367,10 @@ u {
   0% { opacity: 0; transform: scale(.4) }
   45% { opacity: 1; transform: scale(1.3) }
   to { opacity: 1; transform: none }
+}
+@keyframes wave {
+  0%, 100% { translate: 0 calc(2*var(--px)) }
+  50% { translate: 0 calc(-3*var(--px)) }
 }
 @keyframes gone {
   0% { opacity: 1 }
@@ -415,11 +425,12 @@ u {
 #game:has(>#legend:not([hidden])) :is(.pop,.lifted,#run,#log,#hint,#abilities,#perks,#home,#load,#haul,#collect,#metres,#route) {
   visibility: hidden;
 }
+@keyframes dawn { 0% { opacity: 0 } }
 @keyframes marvel {
   0% { opacity: 0; translate: 0 calc(10*var(--px)) }
 }
 
-/* What an open chest held. On the dock a click anywhere else puts it away */
+/* What an open chest held, until it is taken */
 #haul { position: absolute; inset: 0; z-index: 2 }
 #game:has(>#haul.docked:not([hidden])) :is(#spots,#hint) { opacity: 0 }
 #game:has(>#haul:not([hidden])) :is(#run,#hint,#home,#abilities,#metres) { visibility: hidden }
@@ -431,7 +442,7 @@ u {
   font-size: calc(10*var(--px));
   color: var(--gold);
   text-shadow: 0 var(--px) var(--ink),var(--px) 0 var(--ink),0 calc(-1*var(--px)) var(--ink),calc(-1*var(--px)) 0 var(--ink);
-  animation: marvel .3s .3s ease-out both;
+  animation: dawn .3s .3s ease-out both;
 }
 #haul p img { height: 1em; width: auto; vertical-align: -.1em }
 .got {
@@ -446,6 +457,12 @@ u {
   pointer-events: none;
 }
 .got.ready { pointer-events: auto }
+/* The button that takes it all, under the chest. In the air everything goes over it, and the words are gone */
+#haul .btn { position: absolute; translate: -50% 0; visibility: hidden; white-space: nowrap }
+#haul.ready .btn { visibility: visible; animation: dawn .25s ease-out }
+#haul.taken :is(.btn,p) { visibility: hidden; animation: none }
+#haul.taken .got { pointer-events: none }
+#haul .flying { translate: -50% -50%; opacity: 0 }
 :is(.got .piece,.got>img,.parcel svg) {
   filter: drop-shadow(var(--px) 0 var(--lit)) drop-shadow(calc(-1*var(--px)) 0 var(--lit)) drop-shadow(0 var(--px) var(--lit)) drop-shadow(0 calc(-1*var(--px)) var(--lit));
   --lit: #fff6bf;
@@ -469,30 +486,40 @@ u {
 }
 #log [data-find]:hover, .pop[data-find]:hover { opacity: 1!important }
 #tip small { display: block; opacity: .75 }
+.gives { display: block; color: var(--mint) }
 #tip p { margin: 0 0 calc(2*var(--px)) }
 .pop.good { color: var(--mint); font-size: calc(8*var(--px)) }
 .pop.plain { color: var(--paper); font-size: calc(7*var(--px)) }
 .pop.slow { animation-duration: 2.2s }
-.pop.ding { font-size: calc(12*var(--px)); z-index: 3; animation: ding 1.5s ease-out }
+.pop.day { display: grid; grid-auto-flow: row; justify-items: center; animation-duration: 3s }
+.pop.day .told { font-size: .75em; color: var(--paper) }
 .pop.filled {
   display: grid;
   justify-items: center;
   text-align: center;
   color: var(--paper);
-  font-size: calc(10*var(--px));
+  font-size: calc(7*var(--px));
+  line-height: 1.2;
   animation-duration: 3.4s;
   animation-name: ding;
 }
-.pop.filled small { font-size: .7em; line-height: 1.2 }
+/* A new season is ready, over fireworks */
+.pop.season {
+  display: grid;
+  justify-items: center;
+  z-index: 3;
+  font-size: calc(18*var(--px));
+  line-height: 1.1;
+  animation: ding 4.2s ease-out;
+}
+.pop.season small { font-size: calc(9*var(--px)); color: var(--paper) }
+.pop.season i { display: inline-block; animation: wave .9s calc(var(--n)*80ms - 1.8s) ease-in-out infinite }
 @keyframes ding {
   0% { opacity: 0; transform: translate(-50%,70%) scale(.5) }
   10% { opacity: 1; transform: translate(-50%,-10%) scale(1.25) }
   18%, 80% { opacity: 1; transform: translate(-50%,0) }
   to { opacity: 0; transform: translate(-50%,-60%) }
 }
-/* A new level reaches the badge, and the choice it brings lights up under it. */
-#badge.ding { animation: nod .5s ease-out; transform-origin: right }
-#pick.ding { animation: nod .5s .12s ease-out,nudge 1.6s .7s ease-in-out infinite }
 /* The counter turns over the first time the hold fills. */
 #hold.over b { color: var(--brick) }
 #hold.turn b { animation: turn .45s steps(6) }
@@ -577,15 +604,16 @@ u {
 #hint.bare:after { display: none }
 /* What to hold down, left of the word: the mouse with its button going down, or the space bar */
 #hint:has(>.with) { display: flex; align-items: center; gap: calc(3*var(--px)) }
-#hint .press {
+#hint .press, #boss .press {
   width: calc(11*var(--px));
   height: calc(15*var(--px));
   background: url(assets/ui/mouse.png) 100% 0/200% 100%;
   image-rendering: pixelated;
   animation: press 1.2s steps(1) infinite;
 }
-#hint .key {
+#hint .key, #boss .key {
   margin-right: calc(2*var(--px));
+  border: 0;
   padding: 0 calc(5*var(--px)) calc(1*var(--px));
   font: 700 max(.72em,var(--least))/1.3 Minnow,sans-serif;
   color: var(--ink);
@@ -599,6 +627,9 @@ u {
   0% { translate: 0 0 }
   25% { translate: 0 var(--px); box-shadow: 0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #b98a58,0 var(--px) 0 calc(2*var(--px)) var(--ink) }
 }
+#hint.under { transform: translate(-50%) }
+#hint.under:after { order: -1; clip-path: polygon(50% 0,100% 100%,0 100%) }
+#game.told:not(.story)>#hint { visibility: hidden } /* behind a tooltip, which the opening has none of */
 #hint.beside {
   transform: translate(-100%,-50%);
   color: var(--ink);
@@ -613,7 +644,7 @@ u {
 
 /* On the way to town everything on the dock slides out of sight, and what is in the corners stays. */
 .spot { translate: var(--walk,0) }
-#hint:not(.beside) { margin-left: var(--walk,0) }
+#hint:not(.beside,[data-of=goal]) { margin-left: var(--walk,0) } /* the bar stays where it is */
 :is(#spot-book,#spot-sky) {
   translate: none;
   background: var(--paper) center/70% no-repeat;
@@ -622,7 +653,7 @@ u {
 }
 #spot-book { background-image: url(assets/dock-fieldbook.png) }
 #spot-sky { background-image: url(assets/dock-almanac.png) }
-.in-town #collect, #game:has(>#hint.beside:not(:empty)) #goal { visibility: hidden }
+.in-town #collect { visibility: hidden }
 #run {
   position: absolute;
   left: calc((156 + var(--beside))*var(--px));
@@ -675,6 +706,49 @@ u {
   font-style: normal;
 }
 
+/* A new level, in the order it is seen: words hop up over the angler one letter at a time and a light runs through them, the star arrives,
+   the badge lights up as its bar rolls over, and the perk to choose comes up under it. Nothing here takes a click. */
+.pop.rose { display: grid; justify-items: center; z-index: 3; line-height: 1.05; animation: level-up 2.1s linear both }
+.rose b { color: #dcbcff; font-size: calc(18*var(--px)); word-spacing: .2em }
+.rose b i { display: inline-block; font-style: normal; animation: letter .42s calc(var(--n)*38ms) ease-out both,gleam-by .5s calc(620ms + var(--n)*42ms) linear }
+.rose small { color: var(--paper); font-size: calc(9*var(--px)); animation: stamp .26s .5s ease-out both }
+@keyframes level-up {
+  0%, 86% { opacity: 1; transform: translate(-50%,0) }
+  to { opacity: 0; transform: translate(-50%,calc(-9*var(--px))) }
+}
+@keyframes letter {
+  0% { opacity: 0; transform: translateY(calc(12*var(--px))) scale(.4,.7) }
+  45% { opacity: 1; transform: translateY(calc(-7*var(--px))) scale(1.1,1.2) }
+  75% { transform: translateY(calc(1*var(--px))) scale(1.08,.9) }
+  to { opacity: 1; transform: none }
+}
+@keyframes gleam-by {
+  40% { color: #fffbdc; translate: 0 calc(-2*var(--px)) }
+}
+.flying.glint { width: calc(2*var(--px)); height: calc(2*var(--px)); background: #ffe580; z-index: 4 }
+.flying.glint:nth-of-type(2n) { background: #fffbdc }
+#badge.ding { animation: badge-lit .8s ease-out; transform-origin: right }
+#badge.ding #xp { animation: rolls-over .8s linear }
+#pick.ding { animation: pick-in .62s .34s ease-out backwards,nudge 1.6s 1.2s ease-in-out infinite; transform-origin: top }
+@keyframes badge-lit {
+  0% { filter: brightness(1) }
+  14% { scale: 1.14; filter: brightness(1.55) drop-shadow(0 0 calc(4*var(--px)) #ffe580) }
+  45% { scale: 1; filter: brightness(1.25) drop-shadow(0 0 calc(3*var(--px)) #ffe580) }
+  to { filter: brightness(1) drop-shadow(0 0 0 #ffe58000) }
+}
+@keyframes rolls-over {
+  0%, 38% { width: 100%; background: #fffbdc }
+  39% { width: 0; background: #79ffae }
+}
+@keyframes pick-in {
+  0% { opacity: 0; scale: .3; translate: 0 calc(-8*var(--px)) }
+  40% { opacity: 1; scale: 1.22; translate: 0 0; filter: brightness(1.45) drop-shadow(0 0 calc(4*var(--px)) #ffe580) }
+  70% { scale: .97 }
+  to { scale: 1; filter: brightness(1) drop-shadow(0 0 0 #ffe58000) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rose b i, #pick.ding, #badge.ding { animation: none!important }
+}
 /* The dock */
 .spot { position: absolute; border-radius: calc(2*var(--px)) }
 .spot:focus-visible { outline: 0 } /* it lights up where it is drawn instead, in drawing/lit.ts */
@@ -711,6 +785,19 @@ u {
 .parcel.legend .lid { fill: #ffc13d }
 .parcel.legend .side { fill: #e8791f }
 
+/* The perk cards' ribbon, over the door at home. The door under it is what gets clicked */
+#homenews {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0 calc(4*var(--px)) calc(1*var(--px));
+  translate: calc(-50% + var(--walk,0px)) 0;
+  animation: float 2.2s steps(3) infinite alternate;
+  pointer-events: none;
+}
+#homenews[hidden] { display: none }
+#homenews:before, #homenews:after { width: calc(3*var(--px)); top: calc(2*var(--px)); z-index: -1 }
+
 /* The cat gives itself away only by the cursor. */
 :is(#spot-pet,#spot-book,#spot-sky,.prop):before { display: none }
 /* A glint visits what can be clicked, one thing after another. */
@@ -727,6 +814,9 @@ u {
   animation: glance 11s calc(var(--n)*.9s) steps(1) infinite;
 }
 .spot:is(:hover,:focus-visible):before { visibility: hidden }
+/* The sky beside a sloping roof is not part of the building. */
+:is(#spot-tank,#spot-sushi) { clip-path: polygon(10% 0,90% 0,100% 36%,100% 100%,0 100%,0 36%) }
+:is(#spot-tank,#spot-sushi):before { right: 14% }
 @keyframes glance {
   0%, 1.6%, 4.2% { scale: .43 }
   .8%, 3.4% { scale: 1 }
@@ -788,11 +878,11 @@ u {
 @keyframes nudge {
   50% { translate: 0 calc(-3*var(--px)) }
 }
-@keyframes glint {
+@keyframes flash {
   40% { filter: brightness(2) }
 }
 @media(prefers-reduced-motion:reduce) {
-  #hint, #hint *, .below, #pick, #home.call, .ability img { animation: none!important }
+  #hint, #hint *, .brim i, .pop.season i, .below, #pick, #home.call, .ability img { animation: none!important }
 }
 /* Pictures of achievements, cut from one sheet */
 .won {
@@ -829,6 +919,9 @@ u {
 #award small { color: #ffcf8a; font-size: .86em }
 #award b { font-size: 1.2em; color: #fff }
 #award em { font-style: normal }
+/* It hangs under the goal bar where there is one */
+#goal:not([hidden])~#award { top: calc(20*var(--px)) }
+#goal:not([hidden])~#award>i { top: calc(3*var(--px)); height: calc(6*var(--px)) }
 /* Ropes, light on one side */
 #award>i {
   position: absolute;
@@ -848,18 +941,12 @@ u {
   8% { translate: -50% calc(-2*var(--px)) }
   11%, 95% { translate: -50% 0 }
 }
-@keyframes appear { 0%, 100% { opacity: 0 } 6%, 94% { opacity: 1 } }
+@keyframes come-and-go { 0%, 100% { opacity: 0 } 6%, 94% { opacity: 1 } }
 @media(prefers-reduced-motion:reduce) {
-  #award { animation-name: appear }
+  #award { animation-name: come-and-go }
 }
 /* The perks you own, in a row under your gold and buffs */
-#perks {
-  position: absolute;
-  left: calc(6*var(--px));
-  top: calc(29*var(--px));
-  display: flex;
-  gap: calc(3*var(--px));
-}
+#perks { width: 100%; padding-left: calc(1*var(--px)); display: flex; gap: calc(3*var(--px)); pointer-events: auto }
 .own {
   display: grid;
   place-items: center;
@@ -1036,9 +1123,9 @@ u {
   clip-path: polygon(0 0,100% 0,50% 100%);
 }
 @keyframes speak { 0% { opacity: 0; transform: translateY(calc(4*var(--px))) } }
-.story :is(#top,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip), .still #hint, .hush #hint, .still #spots { visibility: hidden }
-.story .spot:not(#spot-sail,#spot-pet), .story .parcel, .story .prop { display: none }
-.dawned :is(#top,#side,#gear) { animation: appear .9s ease-out }
+.story :is(#top,#side,#goal,#gear,#home,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip), .still #hint, .hush #hint, .still #spots { visibility: hidden }
+.story .spot:not(#spot-sail), .story .parcel, .story .prop { display: none }
+.dawned :is(#top,#side,#goal,#gear) { animation: appear .9s ease-out }
 @keyframes appear { 0% { opacity: 0 } }
 
 #log div:has(.giant-pic) { grid-template-columns: calc(66*var(--px)) calc(88*var(--px)) calc(26*var(--px)) calc(34*var(--px)) }
@@ -1155,6 +1242,20 @@ u {
   outline: var(--px) solid var(--ink);
 }
 .goal b { font-size: 1.25em }
+/* What would be lost with the season */
+.unpicked {
+  display: flex;
+  align-items: center;
+  gap: calc(4*var(--px));
+  margin-bottom: calc(4*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/gold.png) 7 fill/calc(4*var(--px));
+}
+.unpicked>img { width: calc(12*var(--px)); height: calc(12*var(--px)) }
+.unpicked span { flex: 1 }
+.unpicked b { display: block }
+.goal .timed { float: right; margin-right: calc(8*var(--px)) } /* clear of the closing corner */
+.goal .timed img { height: calc(8*var(--px)); margin-right: calc(3*var(--px)); vertical-align: calc(-1*var(--px)) }
 
 /* Choosing a perk */
 .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: calc(5*var(--px)) }
@@ -1174,6 +1275,36 @@ u {
 .card b { font-size: 1.1em }
 .card small { color: var(--sea); font-weight: 700; font-size: .86em }
 .card.ability-card small { color: var(--brick) }
+/* A ribbon across the foot of the picture: red for a new perk, green for a better one */
+.sash {
+  position: relative;
+  z-index: 1;
+  margin: calc(-6*var(--px)) 0 calc(-1*var(--px));
+  padding: calc(1.5*var(--px)) calc(7*var(--px)) calc(2*var(--px));
+  font-style: normal;
+  font-weight: 700;
+  color: var(--paper);
+  background: #c23b3d;
+  box-shadow: 0 0 0 var(--px) var(--ink), inset 0 var(--px) #e8685a;
+}
+.sash:before, .sash:after {
+  content: '';
+  position: absolute;
+  top: calc(3*var(--px));
+  width: calc(5*var(--px));
+  height: 100%;
+  background: #8f2437;
+  box-shadow: 0 0 0 var(--px) var(--ink);
+}
+.sash:before { right: calc(100% + 1*var(--px)) }
+.sash:after { left: calc(100% + 1*var(--px)) }
+.better .sash { background: var(--sea); box-shadow: 0 0 0 var(--px) var(--ink), inset 0 var(--px) #3fb98a }
+.better .sash:before, .better .sash:after { background: #0f5744 }
+.climbs { display: grid; justify-content: center; font-style: normal }
+.climbs .pips u { width: calc(8*var(--px)); height: calc(4*var(--px)) }
+.climbs .pips u:last-child { background: #ffc13d; animation: gained 1s steps(1) infinite }
+@keyframes gained { 50% { background: #fff2ce } }
+@media(prefers-reduced-motion:reduce) { .climbs .pips u:last-child { animation: none } }
 .card:hover, .card:focus-visible {
   border-image-source: url(assets/ui/gold.png);
   outline: 0;
@@ -1406,8 +1537,6 @@ u {
   text-align: right;
   line-height: 1.25;
 }
-.tool { margin-left: auto; margin-right: calc(10*var(--px)); display: flex; gap: calc(3*var(--px)) }
-.tool img { width: calc(10*var(--px)); height: calc(10*var(--px)) }
 .work b { display: block; white-space: nowrap; color: var(--sea); font-size: 1.1em }
 .road {
   width: calc(128*var(--px));
@@ -1567,7 +1696,13 @@ b.legend { color: #c2600c }
 .worn .of { color: var(--ink) }
 .worn>small:first-child { float: right }
 .worn p { margin: calc(1*var(--px)) 0 }
-#found { min-height: calc(25*var(--px)); padding-block: calc(2*var(--px)) }
+.brings img { width: calc(9*var(--px)); height: calc(9*var(--px)); margin-right: calc(2*var(--px)); vertical-align: -.2em }
+.worn .brings strong { color: var(--sea) }
+#tip .brings .change { display: inline }
+.brings img { filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(1px 0 var(--ink)) drop-shadow(-1px 0 var(--ink)) drop-shadow(0 1px var(--ink)) drop-shadow(0 -1px var(--ink)) }
+#found :is(.brings,.sight) { display: inline-block; margin: 0 calc(8*var(--px)) 0 0 }
+.sight { font-size: .86em; font-style: italic; opacity: .72 }
+#found { flex: none; min-height: calc(25*var(--px)); padding-block: calc(2*var(--px)) }
 .themes { gap: calc(3*var(--px)) }
 .theme {
   line-height: 1.15;
@@ -1695,7 +1830,7 @@ label.btn {
   font-size: .72em;
   font-weight: 700;
   color: var(--paper);
-  background: var(--brick);
+  background: var(--violet);
   padding: 0 calc(2*var(--px));
   vertical-align: middle;
 }
@@ -1710,28 +1845,7 @@ label.btn {
 .spread .row b.long { font-size: .8em }
 .spread .row>div { min-width: 0 }
 .spread .fish { margin-right: calc(-4*var(--px)) }
-.opens {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: calc(4*var(--px));
-  margin-bottom: calc(4*var(--px));
-}
-.opens+.gifts { margin-bottom: calc(3*var(--px)) }
 .goal+.bar { flex: none }
-.opens>div {
-  display: flex;
-  align-items: center;
-  gap: calc(4*var(--px));
-  padding: 0 calc(2*var(--px));
-  border: calc(4*var(--px)) solid transparent;
-  border-image: url(assets/ui/inset.png) 6 fill/calc(4*var(--px));
-}
-.opens>div:first-child { border-image-source: url(assets/ui/gold.png) }
-.opens .figure, .opens .trinket { flex: none }
-.opens .medal { flex: none }
-.opens .medal img { width: calc(14*var(--px)); height: calc(14*var(--px)); object-fit: contain }
-.opens b, .opens span { display: block }
-.opens span { font-size: .86em }
 .fate { display: grid; gap: calc(1*var(--px)); font-size: .92em }
 .fate p { margin: 0 }
 .fate b { display: inline-block; width: calc(62*var(--px)); color: var(--sea) }
@@ -1808,6 +1922,10 @@ label.btn {
   border-bottom: var(--px) solid var(--ink);
   background: linear-gradient(#86c9d9 0 35%,#a9dcd8 0 60%,#d3ecd2 0 72%,#3ea0ad 0 86%,#2b8a9e 0);
 }
+.view.spring { background: linear-gradient(#93cdf4 0 35%,#c3dff2 0 60%,#efe2ea 0 72%,#4fb2c6 0 86%,#2a86b4 0) }
+.view.summer { background: linear-gradient(#5cb8ea 0 35%,#9dd6e0 0 60%,#f6eab4 0 72%,#40bcb4 0 86%,#148fb4 0) }
+.view.autumn { background: linear-gradient(#8fb6cc 0 35%,#d8c8b0 0 60%,#f8d29c 0 72%,#5c999c 0 86%,#2f6c84 0) }
+.view.winter { background: linear-gradient(#a8cce6 0 35%,#d0e0ec 0 60%,#f0f0f4 0 72%,#82b4c8 0 86%,#4080a4 0) }
 .view i {
   position: absolute;
   inset: auto 0 calc(-8*var(--px));
@@ -1919,17 +2037,7 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 #note p { margin: 0 }
 #note b { display: block }
 #note div>img { width: calc(24*var(--px)); height: calc(24*var(--px)); margin: calc(2*var(--px)) }
-.card .gives { display: flex; gap: calc(4*var(--px)); align-items: center }
-.card .gives i {
-  display: flex;
-  align-items: center;
-  font-style: normal;
-  gap: calc(1*var(--px));
-}
-.card .gives img { width: calc(10*var(--px)); height: calc(10*var(--px)); object-fit: contain }
-.card .gives b { font-size: 1em; color: var(--sea) }
 .card:disabled { opacity: .5 }
-.starts .card { min-height: calc(112*var(--px)) }
 
 /* The aquarium */
 #menu.room { display: block; background: var(--ink) }
@@ -1971,9 +2079,23 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   outline: var(--px) solid var(--ink);
 }
 .floor .piece { zoom: .72 }
+.stair {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(17*var(--px));
+  margin: 0 calc(-1*var(--px));
+  padding: 0;
+  line-height: 0;
+}
+.stair .sign { height: calc(10*var(--px)); margin-bottom: calc(3*var(--px)) }
+.stair.none { visibility: hidden }
+.stair.bob { animation: bob 1.2s steps(1) infinite }
 .floor.here { background: linear-gradient(#ffd45f 88%,#e59a35 0) }
 .floor:is(:hover,:focus-visible) { outline-color: #ffe07a }
-.floor.new::after {
+:is(.floor,.stair).new::after {
   content: '';
   position: absolute;
   right: calc(-2*var(--px));
@@ -1983,9 +2105,11 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   background: #e4493f;
   outline: var(--px) solid var(--ink);
 }
+.stair.new::after { right: calc(-6*var(--px)); top: calc(-6*var(--px)) } /* past its border */
 .home .come { animation: settle .18s var(--come,.42s) backwards }
 @keyframes settle { from { opacity: 0 } }
 .home #fishname small { font-size: .92em; opacity: .8 }
+.home #fishname:has(.gives) :is(b,small) { display: block }
 #tank {
   position: absolute;
   inset: 0;
@@ -2047,7 +2171,6 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   width: calc(52*var(--px));
   height: calc(62*var(--px));
 }
-.opens .exhibit { width: calc(37*var(--px)); image-rendering: pixelated }
 
 /* What a number is now, and what it becomes */
 .row .pearled { display: flex; align-items: center; gap: calc(5*var(--px)) }
@@ -2074,15 +2197,15 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 .friendly>div { flex: 1; display: grid; gap: calc(3*var(--px)) }
 .board .friendly h2 { margin: 0; font-size: calc(10*var(--px)) }
 .otis {
+  position: relative;
   flex: none;
-  width: calc(60*var(--px));
-  height: calc(56*var(--px));
-  background: url(assets/crew.png) calc(-1660*var(--px)) calc(-844*var(--px))/calc(1768*var(--px)) auto,linear-gradient(#8acfe6 60%,#c57737 0);
+  width: calc(70*var(--px));
+  height: calc(48*var(--px));
   outline: calc(1.5*var(--px)) solid var(--ink);
   image-rendering: pixelated;
 }
-.hearts { display: flex; gap: calc(3*var(--px)) }
-.hearts img { display: block; width: calc(14*var(--px)); height: calc(13*var(--px)) }
+.hearts { display: flex; gap: calc(5*var(--px)); margin-bottom: calc(1*var(--px)) }
+.hearts img { display: block; width: calc(12*var(--px)); height: calc(12*var(--px)) }
 .hearts .off { filter: grayscale(1); opacity: .35 }
 .friendly .bar { width: calc(150*var(--px)) }
 .steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: calc(5*var(--px)) }
@@ -2122,8 +2245,11 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 
 /* A day someone's gear has changed */
 .date.brought { background: #ffe9a8 }
-#note .by { font-size: .86em }
-#note .by b { display: inline; color: var(--sea) }
+#note .by { display: block; font-size: .86em }
+:is(#tip,#note,.told) .by b { display: inline; white-space: nowrap }
+.by .patch { margin: 0 calc(1.5*var(--px)) 0 calc(.5*var(--px)); vertical-align: -.25em }
+#note .by b { color: var(--sea) }
+#tip .by { display: block; white-space: nowrap }
 
 .had { display: flex; gap: calc(12*var(--px)); margin: calc(-2*var(--px)) 0 }
 .had span { display: flex; align-items: center; gap: calc(3*var(--px)); font-weight: 700; font-size: .9em }
@@ -2133,19 +2259,39 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 .orders .row { flex: 1 }
 .step .medal img { max-height: none }
 
-.friendly .otis { height: calc(46*var(--px)); background-position: calc(-1660*var(--px)) calc(-844*var(--px)),0 0 }
 .friendly>div { gap: calc(1.5*var(--px)) }
 .steps .step { gap: calc(1.5*var(--px)) }
 .friendly+.had { margin: calc(-3*var(--px)) 0 }
 .orders .row { min-height: 0; padding-block: 0 }
 .orders .big { margin-block: calc(-6*var(--px)) }
 
-/* Several fish to eat, on trial: plates on a cloth, and what is aboard by what it does */
+/* What is aboard by what it does, plates on a cloth, and the way on. The board hangs so that the button lies where Otis and the sign of the
+   lake were a moment ago, so a second press in the same place sells and goes on. */
+:is(#menu,#leaving)[data-page=basket] { align-items: start }
+[data-page=basket] .board {
+  margin-top: calc((7 + var(--above))*var(--px));
+  height: calc(182*var(--px));
+}
+[data-page=basket] .note { flex: none }
+[data-page=basket] .scroll { flex: 1 }
+[data-page=basket] footer { align-items: start; gap: calc(5*var(--px)) }
+.onward {
+  width: calc(138*var(--px));
+  height: calc(33*var(--px));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: calc(1*var(--px));
+  line-height: 1;
+}
+.onward b { font-size: 1.15em }
+.onward span { display: inline-flex; align-items: center }
 .laid {
+  flex: 1;
   display: flex;
   justify-content: center;
-  gap: calc(8*var(--px));
-  padding: calc(4*var(--px)) 0 calc(2*var(--px));
+  gap: calc(2*var(--px));
+  padding: calc(3*var(--px)) 0 calc(2*var(--px));
   background: repeating-linear-gradient(90deg, #d9573f 0 calc(8*var(--px)), #f2e3c4 0 calc(16*var(--px)));
   box-shadow: inset 0 0 0 calc(1.5*var(--px)) var(--ink);
 }
@@ -2245,6 +2391,67 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 .told-of .far .bar { margin-top: calc(3*var(--px)) }
 .told-of .far .bar u { display: block; height: 100%; background: #3fb98a }
 
+
+/* Stats: the time of each season on the left, and everything else that was counted on the right */
+.spans { display: flex; justify-content: space-around }
+.spans>div { display: flex; align-items: center; gap: calc(5*var(--px)) }
+.spans .medal { width: calc(20*var(--px)); height: calc(20*var(--px)) }
+.spans .medal img { width: calc(12*var(--px)); height: calc(12*var(--px)); object-fit: contain }
+.spans b { display: block; font-size: 1.4em; line-height: 1; color: var(--sea) }
+.tallies { gap: calc(14*var(--px)); padding: 0 calc(4*var(--px)) 0 calc(2*var(--px)) }
+.tallies table { width: 100%; border-collapse: collapse }
+.tallies tr:first-child, .tallies [colspan] { color: #7a5a4a; font-size: .86em }
+.tallies :is(th,td) { padding: calc(2*var(--px)) 0; text-align: right; font-weight: 500; white-space: nowrap }
+.tallies th { text-align: left }
+.tallies tr+tr :is(th,td), .tallies dl div { border-bottom: var(--px) solid #e6cf9f }
+.tallies .now { background: #ffe9a8; box-shadow: 0 0 0 calc(2*var(--px)) #ffe9a8 }
+.tallies .now th { font-weight: 700 }
+.tallies table+h2 { margin-top: calc(7*var(--px)) }
+.tallies h2 { margin-bottom: 0 }
+.tallies dl { margin: 0 }
+.tallies dl div { display: flex; justify-content: space-between; padding: calc(2*var(--px)) 0; white-space: nowrap }
+.tallies dd { margin: 0; font-weight: 700 }
+/* The first Treasure: what a chest holds pops out of it one by one, over the light */
+#menu[data-page=treasure] .board { width: calc(272*var(--px)); align-items: center; text-align: center }
+.hoard {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3,calc(66*var(--px)));
+  justify-content: center;
+  width: calc(236*var(--px));
+  height: calc(110*var(--px));
+  outline: var(--px) solid var(--ink);
+}
+.hoard canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
+.hoard div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: calc(18*var(--px));
+  color: var(--paper);
+  line-height: 1.1;
+  text-shadow: 0 var(--px) var(--ink),var(--px) 0 var(--ink),0 calc(-1*var(--px)) var(--ink),calc(-1*var(--px)) 0 var(--ink);
+  animation: out-of-it .46s var(--wait) ease-out both;
+}
+.hoard div:nth-of-type(2) { padding-top: calc(4*var(--px)) }
+.hoard div:nth-of-type(1) { --from: 58 }
+.hoard div:nth-of-type(3) { --from: -58 }
+.hoard div>i { display: grid; place-items: center; height: calc(26*var(--px)); animation: afloat 2.6s calc(var(--wait) + .5s) ease-in-out infinite }
+.hoard img { width: calc(20*var(--px)); height: calc(20*var(--px)); object-fit: contain }
+.hoard .piece { scale: 1.35 }
+.hoard b { font-size: 1.2em; color: var(--gold) }
+.hoard small { font-size: .9em }
+[data-page=treasure] p { margin: 0; max-width: calc(220*var(--px)) }
+[data-page=treasure] footer { justify-content: center }
+@keyframes out-of-it {
+  0% { opacity: 0; transform: translate(calc(var(--from,0)*var(--px)),calc(52*var(--px))) scale(.2) }
+  25% { opacity: 1 }
+  62% { transform: translate(0,calc(-7*var(--px))) scale(1.16) }
+  to { opacity: 1; transform: none }
+}
+@keyframes afloat { 50% { translate: 0 calc(-2*var(--px)) } }
+@media(prefers-reduced-motion:reduce) { .hoard div, .hoard div>i { animation: none } }
 /* The sushi restaurant. It covers the whole window, and --r is one of the room's own pixels */
 #menu.sushi { display: block }
 #menu.sushi:before { display: none }
@@ -2267,20 +2474,29 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   width: calc(16*var(--px));
   height: calc(16*var(--px));
   image-rendering: pixelated;
-  background: url(assets/swamp-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(112*var(--px)) calc(16*var(--px)) no-repeat;
+  background: url(assets/swamp-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(144*var(--px)) calc(16*var(--px)) no-repeat;
 }
-#pots .ware-pic {
+#pots .ware-pic, #shells .ware-pic, .cost .ware-pic, .lifted .ware-pic {
   width: calc(12*var(--px));
   height: calc(12*var(--px));
-  background-size: calc(84*var(--px)) calc(12*var(--px));
+  margin: calc(-1*var(--px)) 0;
+  background-size: calc(108*var(--px)) calc(12*var(--px));
   background-position-x: calc(-12*var(--n)*var(--px));
 }
+/* Out in the swamp the pots and what comes after them keep to lines of their own, so a longer number before them moves none of them.
+   Beside the houseboat there is only what Fen takes, which gold isn't, and the house shows. */
+.line-end { display: none }
+#top:has(>#pots:not([hidden])) { row-gap: calc(3*var(--px)) }
+#top:has(>#pots:not([hidden])) .line-end { display: block; width: 100% }
+#top:has(>#pots:not([hidden])) #buffs { display: flex; gap: calc(3*var(--px)); width: 100% }
+#top:has(>#pots:not([hidden])) #perks:not(:empty) { margin-top: calc(3*var(--px)) }
+#top:has(>#shells:not([hidden])):has(>#pots[hidden]) :is(#wallet,#buffs) { display: none }
 /* The old lens, a piece at a time */
 #lens {
   flex-direction: column-reverse;
   justify-content: center;
   gap: 0;
-  height: calc(12*var(--px));
+  height: calc(10*var(--px));
   min-width: calc(12*var(--px));
 }
 .part {
@@ -2337,10 +2553,10 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 .what .change { display: inline }
 #shard { transform: translate(calc(-50% + 50%*var(--side)),-50%); width: max-content }
 .cost { display: grid; justify-items: end; gap: calc(2*var(--px)); font-weight: 700 }
+.shells { display: inline-flex; align-items: center; gap: calc(1.5*var(--px)) }
 .ranks { display: flex; gap: calc(1.7*var(--px)) }
 .ranks u { width: calc(6*var(--px)); height: calc(3*var(--px)); background: #c39a66; outline: calc(.7*var(--px)) solid var(--ink) }
 .ranks .on { background: var(--mint) }
-.ranks .part-paid { background: linear-gradient(90deg,#8fe4d8 calc(100%*var(--paid)),#c39a66 0) }
 .ways { display: flex; justify-content: end; gap: calc(4*var(--px)) }
 .ways .btn { min-height: calc(19*var(--px)); padding: 0 calc(10*var(--px)) }
 /* The title screen. The picture behind it is the game's own. */
@@ -2372,29 +2588,62 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   gap: calc(5*var(--px));
   animation: appear .8s ease-out backwards .35s;
 }
-#title nav .btn { min-width: calc(58*var(--px)); min-height: calc(19*var(--px)) }
-#title nav .btn[data-do=play] { min-width: calc(76*var(--px)); font-size: calc(9*var(--px)) }
-.which {
-  position: absolute;
-  right: calc(6*var(--px));
-  bottom: calc(5*var(--px));
-  font-weight: 700;
-  opacity: .8;
-  text-shadow: 0 var(--px) var(--ink),var(--px) 0 var(--ink),0 calc(-1*var(--px)) var(--ink),calc(-1*var(--px)) 0 var(--ink);
-  animation: appear 1.2s ease-out backwards 1s;
-}
-.which:hover, .which:focus-visible { opacity: 1 }
-/* Once Play is pressed. */
+#title nav .btn { min-width: calc(54*var(--px)); min-height: calc(19*var(--px)); white-space: nowrap }
+#title nav .btn[data-do=play] { min-width: calc(80*var(--px)); font-size: calc(9*var(--px)); line-height: 1 }
+#title nav small { display: block; margin-top: calc(1*var(--px)); font-size: calc(6*var(--px)); font-weight: 500 }
+/* Once the game begins. */
 #title.gone { opacity: 0; transition: opacity .55s ease-in }
 #title.gone button { pointer-events: none }
 @keyframes title-in { 0% { opacity: 0; transform: translateY(calc(-26*var(--px))) } }
 @keyframes title-bob { 0%, 100% { transform: none } 50% { transform: translateY(1px) } }
 @keyframes title-wink { 0%, 100% { opacity: 1 } 88% { opacity: .35 } 94% { opacity: 0 } }
 
-.titled > :is(#spots,#top,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,#hint,#tackle,#duel,#shoo,.pop) { visibility: hidden }
+.titled > :is(#spots,#top,#side,#goal,#gear,#home,#log,#metres,#load,#run,#abilities,#collect,#route,#hint,#tackle,#duel,#shoo,.pop) { visibility: hidden }
 .titled .spot, .titled .parcel, .titled .prop { visibility: hidden }
 .titled [data-do=title] { display: none }
-.begun > :is(#top,#side,#gear,#spots,#collect,#hint) { animation: appear .9s ease-out }
+.begun > :is(#top,#side,#goal,#gear,#spots,#collect,#hint) { animation: appear .9s ease-out }
+
+/* From one voyage to another: the picture goes dark, the page starts again, and the other one comes up. */
+#game.fading { opacity: 0; transition: opacity .35s ease-in; pointer-events: none }
+#game.arriving { animation: appear .7s ease-out }
+/* The calendar that hangs over the dock while one season turns into the next */
+.passing :is(#top,#goal,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip,#hint,#spots,.purse,.flying) { visibility: hidden }
+#passing { position: absolute; left: calc(16*var(--px)); top: 0; z-index: 2; pointer-events: none }
+.hung { position: relative; width: calc(98*var(--px)); padding-top: calc(16*var(--px)); animation: lower .4s steps(8) }
+.hung:before, .hung:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: calc(2*var(--px));
+  height: calc(16*var(--px));
+  background: #e9c98c;
+  box-shadow: var(--px) 0 var(--ink),calc(-1*var(--px)) 0 var(--ink);
+}
+.hung:before { left: calc(18*var(--px)) }
+.hung:after { right: calc(18*var(--px)) }
+.hung .rings { top: calc(12*var(--px)); z-index: 2 }
+#passing .page {
+  background: #fff6dd;
+  color: var(--ink);
+  outline: var(--px) solid var(--ink);
+  box-shadow: 0 calc(2*var(--px)) #e6d3a8,0 calc(3*var(--px)) var(--ink);
+}
+#passing .past { position: absolute; inset: calc(16*var(--px)) 0 0; transform-origin: 50% 0 }
+#passing .view { height: calc(40*var(--px)) }
+#passing .view i { left: 50%; right: auto; width: calc(224*var(--px)); translate: -50% 0; bottom: calc(-7*var(--px)) }
+#passing h1 { font-size: calc(10*var(--px)); left: calc(4*var(--px)); top: calc(7*var(--px)); margin: 0 }
+#passing .page>b { display: block; padding: 0 0 calc(1*var(--px)); background: #c9503f; color: #fff6dd; text-align: center; border-bottom: var(--px) solid var(--ink) }
+#passing .days { display: grid; grid-template-columns: repeat(7,1fr); --line: #d8c6a0 }
+#passing .days i { height: calc(8*var(--px)); box-sizing: border-box; border: 0 solid var(--line); border-width: 0 var(--px) var(--px) 0 }
+#passing .days i:nth-child(7n) { border-right: 0 }
+#passing .days i:nth-child(n+22) { border-bottom: 0 }
+#passing .x { background: linear-gradient(45deg,#0000 44%,#c9503f 0 56%,#0000 0),linear-gradient(-45deg,#0000 44%,#c9503f 0 56%,#0000 0) }
+#passing .torn { animation: torn .8s steps(14) forwards }
+@keyframes lower { 0% { transform: translateY(-100%) } }
+@keyframes torn {
+  25% { transform: translateY(calc(-3*var(--px))) rotate(-3deg) }
+  100% { transform: translate(calc(-30*var(--px)),calc(330*var(--px))) rotate(-38deg) }
+}
 /* What moves in the menus. Nothing here waits: a page takes clicks from its first frame, and a redraw never replays an arrival.
    Moves go in whole art pixels and a few steps, like everything else in the game. shell/frame.ts puts up the ropes, the lamp and the bird. */
 #menu:before, #leaving:before {
@@ -2482,16 +2731,18 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 }
 [data-page=settings] { --sign: url(assets/ui/cog.svg) }
 [data-page=controls] { --sign: url(assets/ui/pad.svg) }
-[data-page=saves] { --sign: url(assets/ui/map.svg) }
+[data-page=saves], [data-page=anew] { --sign: url(assets/ui/map.svg) }
 [data-page=credits] { --sign: url(assets/icons-heart.png) }
 [data-page=achievements] { --sign: url(assets/icons-star.png) }
+[data-page=stats] { --sign: url(assets/icons-clock.png) }
 [data-page=crew] { --sign: url(assets/icons-knot.png) }
+[data-page=treasure] { --sign: url(assets/ui/chest.svg) }
 [data-page=collection] { --sign: url(assets/ui/chest.svg) }
 [data-page=otis] { --sign: url(assets/dock-purse.png) }
 [data-page=book] { --sign: url(assets/icons-book.png) }
 [data-page=basket] { --sign: url(assets/dock-basket.png) }
 [data-page=perks] { --sign: url(assets/icons-hat.png) }
-[data-page=season] { --sign: url(assets/ui/pearl.svg) }
+[data-page=season] { --sign: url(assets/icons-star.png) }
 [data-page=chart] { --sign: url(assets/ui/map.svg) }
 .ropes, .drips, .leaves { display: contents }
 .ropes u {
@@ -2646,10 +2897,14 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 /* Arrivals: what a page is made of falls into place, once */
 :is(.opening,.turning) .bar u { animation: fill .45s steps(18) }
 @keyframes fill { from { width: 0 } }
-:is(.opening,.turning) :is(.gifts,.opens)>div, .opening .step, .opening .gives i { animation: pop .18s steps(1) backwards }
+:is(.opening,.turning) :is(.gifts,.opens)>div, .opening .step, .opening .kit li { animation: pop .18s steps(1) backwards }
 :is(.gifts,.opens,.steps)>:nth-child(2) { animation-delay: 60ms!important }
 :is(.gifts,.opens,.steps)>:nth-child(3) { animation-delay: 120ms!important }
 :is(.gifts,.opens,.steps)>:nth-child(4) { animation-delay: 180ms!important }
+/* What starts over, what stays and what comes on top follow each other, slowly enough to be read that way. */
+:is(.opening,.turning) .changes section { animation: pop .18s steps(1) .3s backwards }
+:is(.opening,.turning) .changes .stays { animation-delay: .5s }
+:is(.opening,.turning) .changes .brings { animation-delay: .7s }
 @keyframes pop {
   0% { translate: 0 calc(4*var(--px)) }
   40% { translate: 0 calc(-2*var(--px)) }
@@ -2771,28 +3026,36 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
 }
 
 /* Otis at his stall, and a heart for every step so far */
+/* The dock's own pictures, seen through a window whose corner is at 276, 122 on the dock: the bay and the water, then him, then his counter. */
 .otis {
-  background: url(assets/crew.png) calc(-1660*var(--px)) calc(-844*var(--px))/calc(1768*var(--px)) auto, var(--stall);
-  --stall: linear-gradient(#0000 0 calc(38*var(--px)), #30243c 0 calc(39*var(--px)), #e08a3f 0 calc(41*var(--px)), #a8552b 0) , linear-gradient(#30243c 0 0) 0 calc(9*var(--px))/100% var(--px) no-repeat, repeating-linear-gradient(90deg, #d9402f 0 calc(8*var(--px)), #f6e6c8 0 calc(16*var(--px))) 0 0/100% calc(9*var(--px)) no-repeat, linear-gradient(#7a4a34 0 calc(23*var(--px)), #5a3428 0 calc(24*var(--px)), #6b3f2f 0);
+  background: var(--back) calc(-276*var(--px)) calc(-122*var(--px))/calc(480*var(--px)) auto no-repeat, var(--bay) calc(-390*var(--px)) calc(-116*var(--px))/calc(570*var(--px)) auto no-repeat, linear-gradient(#5fa9b0 calc(20*var(--px)), #3a93ad);
+}
+.otis:before, .otis:after { content: ''; position: absolute; inset: 0 }
+.otis:before {
+  left: calc(11*var(--px));
+  top: calc(6*var(--px));
+  width: calc(52*var(--px));
+  background: url(assets/crew.png) 0 0/calc(1768*var(--px)) auto;
   animation: idle 2s steps(1) infinite;
 }
+.otis:after { background: url(assets/dock-scale.png) calc(16*var(--px)) calc(29*var(--px))/calc(19*var(--px)) auto no-repeat, var(--front) calc(-276*var(--px)) calc(-122*var(--px))/calc(480*var(--px)) auto no-repeat }
 @keyframes idle {
-  0% { background-position: calc(-1660*var(--px)) calc(-844*var(--px)),0 0 }
-  6.25% { background-position: calc(-1712*var(--px)) calc(-844*var(--px)),0 0 }
-  12.5% { background-position: calc(4*var(--px)) calc(-904*var(--px)),0 0 }
-  18.75% { background-position: calc(-48*var(--px)) calc(-904*var(--px)),0 0 }
-  25% { background-position: calc(-100*var(--px)) calc(-904*var(--px)),0 0 }
-  31.25% { background-position: calc(-152*var(--px)) calc(-904*var(--px)),0 0 }
-  37.5% { background-position: calc(-204*var(--px)) calc(-904*var(--px)),0 0 }
-  43.75% { background-position: calc(-256*var(--px)) calc(-904*var(--px)),0 0 }
-  50% { background-position: calc(-308*var(--px)) calc(-904*var(--px)),0 0 }
-  56.25% { background-position: calc(-360*var(--px)) calc(-904*var(--px)),0 0 }
-  62.5% { background-position: calc(-412*var(--px)) calc(-904*var(--px)),0 0 }
-  68.75% { background-position: calc(-464*var(--px)) calc(-904*var(--px)),0 0 }
-  75% { background-position: calc(-516*var(--px)) calc(-904*var(--px)),0 0 }
-  81.25% { background-position: calc(-568*var(--px)) calc(-904*var(--px)),0 0 }
-  87.5% { background-position: calc(-620*var(--px)) calc(-904*var(--px)),0 0 }
-  93.75% { background-position: calc(-672*var(--px)) calc(-904*var(--px)),0 0 }
+  0% { background-position: calc(-1664*var(--px)) calc(-840*var(--px)) }
+  6.25% { background-position: calc(-1716*var(--px)) calc(-840*var(--px)) }
+  12.5% { background-position: calc(0*var(--px)) calc(-900*var(--px)) }
+  18.75% { background-position: calc(-52*var(--px)) calc(-900*var(--px)) }
+  25% { background-position: calc(-104*var(--px)) calc(-900*var(--px)) }
+  31.25% { background-position: calc(-156*var(--px)) calc(-900*var(--px)) }
+  37.5% { background-position: calc(-208*var(--px)) calc(-900*var(--px)) }
+  43.75% { background-position: calc(-260*var(--px)) calc(-900*var(--px)) }
+  50% { background-position: calc(-312*var(--px)) calc(-900*var(--px)) }
+  56.25% { background-position: calc(-364*var(--px)) calc(-900*var(--px)) }
+  62.5% { background-position: calc(-416*var(--px)) calc(-900*var(--px)) }
+  68.75% { background-position: calc(-468*var(--px)) calc(-900*var(--px)) }
+  75% { background-position: calc(-520*var(--px)) calc(-900*var(--px)) }
+  81.25% { background-position: calc(-572*var(--px)) calc(-900*var(--px)) }
+  87.5% { background-position: calc(-624*var(--px)) calc(-900*var(--px)) }
+  93.75% { background-position: calc(-676*var(--px)) calc(-900*var(--px)) }
 }
 .opening .hearts i:not(.off) { animation: beat-once .3s steps(1) backwards }
 .hearts i:nth-child(2) { animation-delay: 90ms!important }
@@ -2869,6 +3132,238 @@ button.date:hover, .date:focus-visible { background: #ffe9a8; outline: 0 }
   :is(#menu,#leaving,#spots,#tip), :is(#menu,#leaving) *, :is(#menu,#leaving) :before, :is(#menu,#leaving) :after { animation: none!important }
   #bird { display: none }
 }
+/* The goal bar, in the middle of the window, as high as everything else along the top. Its words are on the water that fills it.
+   Whoever looks out of the window at its end is cut from eyes-bar.png, and on a page from eyes.png: a row for each step, four pictures in each. */
+#goal {
+  position: absolute;
+  left: calc(50% - 80*var(--px));
+  top: calc(5*var(--px));
+  width: calc(160*var(--px));
+  height: calc(18*var(--px));
+  color: var(--paper);
+}
+#goal:disabled { pointer-events: none }
+#goal:enabled:hover { filter: brightness(1.07) }
+.eyes {
+  --s: calc(34*var(--px));
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  background: url(assets/eyes.png) calc(-1*var(--way,0)*var(--s)) calc(-1*var(--step,4)*var(--s))/calc(4*var(--s)) auto;
+  image-rendering: pixelated;
+}
+#goal-eyes { --s: calc(18*var(--px)); position: absolute; right: 0; top: 0; background-image: url(assets/eyes-bar.png) }
+#goal-body {
+  position: absolute;
+  inset: 0 calc(12*var(--px)) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(6*var(--px)) 0 calc(3*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px));
+  white-space: nowrap;
+  text-shadow: 0 var(--px) #0b2740,var(--px) var(--px) #0b2740;
+}
+#goal-says, #goal-count { position: relative }
+#goal-count { font-weight: 700; font-size: .95em; font-variant-numeric: tabular-nums }
+#goal-count em { font-style: normal; color: #a8f4e4 }
+#goal-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: #123a52;
+  outline: var(--px) solid var(--ink);
+  box-shadow: inset 0 var(--px) #0b2740;
+}
+/* A mark for each quarter */
+#goal-track:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0000 calc(100% - 1*var(--px)),#fff2ce55 0) 0/25% 100%;
+  clip-path: inset(0 calc(1*var(--px)) 0 0);
+}
+#goal-fill { position: relative; background: linear-gradient(#7fe0d4 0 calc(1*var(--px)),#2c9ca6 0 calc(4*var(--px)),#228794 0 calc(8*var(--px)),#186b80 0) }
+#goal-more { background: repeating-linear-gradient(90deg,#a8f4e466 0 calc(2*var(--px)),#a8f4e422 0 calc(4*var(--px))) } /* aboard, and not sold yet */
+#goal-edge { position: absolute; right: 0; top: 0; width: var(--px); height: 100%; background: #f2fff8 } /* thin, or it hides a digit on its way */
+/* Lake Pearls to spend, beside it */
+#goal-pearls { position: absolute; left: calc(100% + 3*var(--px)); top: 0; font-weight: 700 }
+#goal-pearls img { width: calc(10*var(--px)) }
+
+#goal.gulp #goal-track { animation: gulp .22s ease-out }
+@keyframes gulp { 40% { transform: scaleY(1.2); filter: brightness(1.25) } }
+#goal.stirred .eyes { animation: rouse .7s ease-out }
+@keyframes rouse {
+  15% { transform: scale(1.7) rotate(-7deg) }
+  35% { transform: scale(1.45) rotate(6deg) }
+  55% { transform: scale(1.25) rotate(-4deg) }
+  75% { transform: scale(1.05) rotate(2deg) }
+}
+#game.rumble #lake { animation: rumble .55s steps(8) }
+@keyframes rumble {
+  20% { transform: translate(var(--px),0) }
+  40% { transform: translate(calc(-1*var(--px)),var(--px)) }
+  60% { transform: translate(var(--px),0) }
+  80% { transform: translate(0,var(--px)) }
+}
+/* Full: it is a button now, gold while somebody waits and sea green once they are calm, with dark words like any other. It can wait forever. */
+#goal:is(.ready,.done) { color: var(--ink) }
+#goal:is(.ready,.done) #goal-body { text-shadow: none }
+#goal:is(.ready,.done) #goal-track:after { background: none }
+#goal:is(.ready,.done) #goal-edge { display: none }
+#goal.ready #goal-body { border-image-source: url(assets/ui/gold.png) }
+#goal.ready #goal-fill { background: linear-gradient(#fff2ce 0 calc(1*var(--px)),#ffc75c 0 calc(5*var(--px)),#ffb14a 0 calc(8*var(--px)),#e87a36 0) }
+#goal.ready:enabled { animation: beckon 1.9s ease-in-out infinite }
+@keyframes beckon { 50% { transform: translateY(calc(-2*var(--px))) } }
+#goal.ready .eyes { animation: glare 1.9s ease-in-out infinite }
+@keyframes glare { 50% { transform: scale(1.08) } }
+#goal.done #goal-body { border-image-source: url(assets/ui/sea.png) }
+#goal.done #goal-fill { background: linear-gradient(#d6fff2 0 calc(1*var(--px)),#8beed8 0 calc(5*var(--px)),#6fdccb 0 calc(8*var(--px)),#3fb8b4 0) }
+@media(prefers-reduced-motion:reduce) {
+  #goal, #goal *, #game.rumble #lake { animation: none!important }
+}
+
+/* The pearls it gives */
+.purse {
+  position: absolute;
+  left: 50%;
+  top: calc((94 + var(--above))*var(--px));
+  translate: -50% 0;
+  z-index: 3;
+  font-size: 1.5em;
+  animation: purse 6.4s ease-out both;
+}
+.purse img { width: calc(14*var(--px)); height: calc(14*var(--px)) }
+.purse.richer b { animation: swell .3s ease-out }
+@keyframes purse { 0% { opacity: 0 } 5%, 94% { opacity: 1 } to { opacity: 0 } }
+
+/* What a full bar opens */
+.meeting { display: flex; align-items: center; gap: calc(8*var(--px)); font-size: 1.15em }
+.meeting .eyes { animation: glare 1.9s ease-in-out infinite }
+.fate.met { margin: calc(4*var(--px)) 0; font-size: 1em }
+.fate.met p { display: grid; grid-template-columns: calc(62*var(--px)) 1fr }
+.fate.met b { width: auto }
+.fate.met img { width: calc(9*var(--px)); height: calc(9*var(--px)); vertical-align: -.2em }
+
+/* What Lake Pearls buy: three short branches side by side */
+.board:has(.branches) { width: calc(432*var(--px)) }
+.goal:has(+.branches) { display: flex; align-items: baseline; gap: calc(4*var(--px)) }
+.goal .coin { font-size: 1.5em; font-weight: 700 }
+.branches { display: grid; grid-template-columns: repeat(3,1fr); gap: calc(5*var(--px)); margin-top: calc(3*var(--px)) }
+.branches section { display: grid; align-content: start; gap: calc(2*var(--px)) }
+.branches h2 { margin: 0; text-align: center }
+.gem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: calc(3*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px));
+}
+.gem.has { border-image-source: url(assets/ui/sea.png) }
+.gem.shut { filter: saturate(.35) brightness(.86) }
+.gem .medal { grid-row: 1/3; width: calc(17*var(--px)); height: calc(17*var(--px)) }
+.gem .medal img { width: calc(11*var(--px)); height: calc(11*var(--px)); object-fit: contain }
+.gem>b, .gem>span { grid-column: 2 }
+.gem>span { font-size: .9em; line-height: 1.12 }
+.gem .change { white-space: nowrap }
+.gem footer { grid-column: 3; grid-row: 1/3; display: grid; justify-items: center; gap: calc(1*var(--px)); margin: 0 }
+.gem footer>img { width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain }
+.gem .btn { white-space: nowrap }
+
+/* Out with a season's boss. Only the sign that leads home and the settings stay. */
+.facing > :is(#top,#side,#goal,#perks,#log,#tackle,#collect,#abilities) { visibility: hidden }
+#boss {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: calc(2*var(--px));
+  text-align: center;
+  white-space: nowrap;
+  word-spacing: .15em;
+  pointer-events: none;
+  color: var(--paper);
+  text-shadow: 0 var(--px) var(--ink),var(--px) 0 var(--ink),0 calc(-1*var(--px)) var(--ink),calc(-1*var(--px)) 0 var(--ink),var(--px) var(--px) var(--ink),calc(-1*var(--px)) var(--px) var(--ink),var(--px) calc(-1*var(--px)) var(--ink),calc(-1*var(--px)) calc(-1*var(--px)) var(--ink);
+}
+#boss[hidden] { display: none }
+#boss b { color: #fff1b9 }
+#boss span { display: flex; align-items: center; gap: calc(3*var(--px)) }
+#boss .with { font-style: normal }
+#boss .key { text-shadow: none }
+#boss[data-kind=name] { bottom: calc(26*var(--px)); animation: appear .5s ease-out }
+#boss[data-kind=name] b { font-size: calc(24*var(--px)); line-height: 1 }
+#boss[data-kind=low] { bottom: calc(5*var(--px)) }
+#boss[data-kind=top] { top: calc(14*var(--px)); animation: appear .5s ease-out }
+#boss[data-kind=top] b { font-size: 1.4em }
+#boss[data-kind=board] {
+  top: 50%;
+  translate: -50% -50%;
+  padding: calc(5*var(--px)) calc(12*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px));
+  color: var(--ink);
+  text-shadow: none;
+  animation: appear .3s ease-out;
+}
+#boss[data-kind=board] b { color: var(--ink); font-size: 1.25em }
+/* Between two seasons: what the next one opens, what changes with it in three columns, and what is kept forever */
+.opens {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: calc(4*var(--px));
+}
+.opens>div {
+  display: flex;
+  align-items: center;
+  gap: calc(4*var(--px));
+  padding: 0 calc(2*var(--px));
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/inset.png) 6 fill/calc(4*var(--px));
+}
+.opens>div:first-child { border-image-source: url(assets/ui/gold.png) }
+.opens .figure { flex: none; height: calc(51*var(--px)); margin: calc(-4*var(--px)) 0 }
+.opens .trinket { flex: none }
+.opens .medal { flex: none }
+.opens .medal img { width: calc(14*var(--px)); height: calc(14*var(--px)); object-fit: contain }
+.opens .exhibit { width: calc(37*var(--px)); image-rendering: pixelated }
+.opens b, .opens span { display: block }
+.opens span { font-size: .86em }
+.board h2:has(+.opens) { margin: calc(1*var(--px)) 0 calc(-2*var(--px)) }
+
+.changes { display: grid; grid-template-columns: 74fr 146fr 118fr; gap: calc(4*var(--px)) }
+.changes section {
+  border: calc(4*var(--px)) solid transparent;
+  border-image: url(assets/ui/inset.png) 6 fill/calc(4*var(--px));
+  padding: 0 calc(2*var(--px));
+}
+.changes .brings { border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px)) }
+.changes h2 { margin-bottom: calc(2*var(--px)) }
+.over h2 { color: var(--brick) }
+.stays h2 { color: var(--sea) }
+.changes ul, .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(1.5*var(--px)) }
+.changes li { display: flex; align-items: center; gap: calc(3*var(--px)) }
+.changes li img { flex: none; width: calc(10*var(--px)); height: calc(9*var(--px)); object-fit: contain }
+.changes li small { display: block; line-height: 1.1 }
+.changes li:has(small) { align-items: start }
+.changes .stays ul { grid-template-columns: 1fr 1fr }
+.changes .stays li { white-space: nowrap }
+.over li { opacity: .8 }
+.unpicked:has(+h2) { margin-bottom: 0 }
+
+.starts .card { gap: calc(3*var(--px)); align-content: normal; grid-template-rows: auto auto 1fr auto; min-height: calc(118*var(--px)) }
+.starts .card .medal { width: calc(26*var(--px)); height: calc(26*var(--px)) }
+.starts .card>span { font-size: .92em }
+.card .kit { width: 100%; align-self: center }
+.kit li { display: grid; grid-template-columns: calc(10*var(--px)) 1fr auto; align-items: center; gap: calc(2*var(--px)); text-align: left; font-size: .92em }
+.kit li>img, .kit .sign { justify-self: center; width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain; text-align: center }
+.kit li>b { font-weight: 500; font-size: 1em }
+.kit .same { opacity: .6 }
+.card .had { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin: 0; gap: calc(3*var(--px)) }
+.card .had img { display: block; width: calc(11*var(--px)); height: calc(11*var(--px)); object-fit: contain }
 /* The gloved hand, shell/hand.ts. This is the one place that says which pose goes with what. */
 :root { --hand: var(--hand-rest) }
 * { cursor: var(--hand)!important }
@@ -2930,7 +3425,8 @@ button:disabled { --hand: var(--hand-rest) }
 .btn .button.flip { margin: 0 calc(1*var(--px)) }
 .btn.x .button { margin: 0 }
 [data-with=pad] .btn.x { display: grid; place-items: center; border-image: none; overflow: visible } /* just the button that closes it */
-.faces .flip, .floors .flip { align-self: center; justify-self: center }
+.faces .flip { align-self: center; justify-self: center }
+.floors .flip { position: absolute; right: calc(100% + 7*var(--px)) }
 #hint .button { animation: down 1.2s steps(1) infinite }
 @keyframes down { 25% { translate: 0 var(--px); box-shadow: 0 0 0 var(--px) var(--ink) } }
 .help .button, .controls .note .button { margin: 0 calc(1*var(--px)) }
@@ -2952,4 +3448,57 @@ button:disabled { --hand: var(--hand-rest) }
 #hint.doing :is(.press,.key,.button),#hint.rest :is(.press,.key,.button){animation:none}#hint.doing .press{background-position-x:100%}#hint.doing :is(.key,.button){translate:0 var(--px);box-shadow:0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #b98a58,0 var(--px) 0 calc(2*var(--px)) var(--ink)}#hint.rest .press{background-position-x:0}
 #hint.stop .press{animation:lift .5s steps(1) infinite}#hint.stop :is(.key,.button){animation:up .5s steps(1) infinite}@keyframes lift{0%{background-position-x:100%}40%{background-position-x:0}}@keyframes up{0%{translate:0 var(--px);box-shadow:0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #b98a58,0 var(--px) 0 calc(2*var(--px)) var(--ink)}40%{translate:0 0}}
 .pop.snapped{display:grid;justify-items:center;gap:calc(2*var(--px));color:#ff6a55;font-size:calc(14*var(--px));line-height:1;animation:rise 2.8s ease-out}.pop.snapped small{font-size:calc(10*var(--px));color:var(--paper)}
-#buffs,#award,#version,#log,#metres,#load,#side,#gear,#perks,#abilities,#run,#tackle,#collect,#spots,#route{display:none!important}
+/* The open sea: Maren's words, the scale, and the chart, which is laid out in the pixels of its own picture */
+.sea-pic { flex: none; display: inline-block; width: calc(16*var(--px)); height: calc(16*var(--px)); image-rendering: pixelated; background: url(assets/ocean-icons.png) calc(-16*var(--n)*var(--px)) 0/calc(96*var(--px)) calc(16*var(--px)) no-repeat }
+#kilos { display: flex; align-items: center; gap: calc(2*var(--px)) }
+#kilos .sea-pic { width: calc(12*var(--px)); height: calc(12*var(--px)); margin: calc(-1*var(--px)) 0; background-size: calc(72*var(--px)) calc(12*var(--px)) }
+#kilos i:last-child:not(.sea-pic) { font-style: normal; color: var(--sea) }
+#bites { display: flex; align-items: center; gap: calc(2.5*var(--px)) }
+#bites i { width: calc(6*var(--px)); height: calc(6*var(--px)); background: #c39a66; outline: calc(.7*var(--px)) solid var(--ink) }
+#bites .filled { background: var(--mint) }
+#bites .missed { background: linear-gradient(45deg,#7a4a40 44%,#e8d2a0 44% 56%,#7a4a40 56%) }
+#kilos[hidden], #bites[hidden], #chart[hidden], #weigh[hidden], #maren[hidden], #onward[hidden] { display: none }
+#home.stays { visibility: hidden }
+#maren { position: absolute; z-index: 1; left: calc((258 + var(--beside))*var(--px)); top: calc((8 + var(--above))*var(--px)); width: calc(196*var(--px)); display: flex; padding: calc(2*var(--px)) calc(4*var(--px)); font-size: calc(8.6*var(--px)); line-height: 1.28; pointer-events: none; animation: says .18s steps(3) }
+#maren span:first-child { flex: 1 }
+#maren b { color: var(--sea); align-self: end; animation: onward .8s steps(2) infinite }
+#weigh { position: absolute; z-index: 1; left: calc((352 + var(--beside))*var(--px)); top: calc((3 + var(--above))*var(--px)); translate: -50% 0; display: grid; justify-items: center; pointer-events: none; font-weight: 700; color: var(--paper); text-shadow: 0 0 calc(1.5*var(--px)) var(--ink), 0 calc(1*var(--px)) 0 var(--ink), calc(1*var(--px)) 0 0 var(--ink), calc(-1*var(--px)) 0 0 var(--ink), 0 calc(-1*var(--px)) 0 var(--ink) }
+#weigh small { font-size: calc(10*var(--px)) }
+#weigh strong { font-size: calc(26*var(--px)); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums }
+#weigh em { font-style: normal; font-size: calc(12*var(--px)); line-height: 1.15; color: var(--mint) }
+#weigh em i { display: inline-block; font-style: normal; animation: hop .7s ease-in-out calc(var(--n)*40ms) infinite }
+#weigh span { font-size: calc(9*var(--px)) }
+@keyframes hop { 40% { translate: 0 calc(-2*var(--px)) } }
+#chart { position: absolute; z-index: 1; left: calc((262 + var(--beside))*var(--px)); top: calc((14 + var(--above))*var(--px)); width: calc(212*var(--px)); height: calc(230*var(--px)); image-rendering: pixelated; background: url(assets/ocean-chart.png) 0 0/100% 100%; color: #4a2e2c; animation: unrolls .34s steps(6); filter: drop-shadow(0 calc(2*var(--px)) 0 #14223b66) }
+@keyframes unrolls { from { clip-path: inset(0 0 92% 0); translate: 0 calc(-6*var(--px)) } to { clip-path: inset(0) } }
+#chart > * { position: absolute; margin: 0 }
+#chart h2 { left: calc(60*var(--px)); top: calc(7*var(--px)); font-size: calc(10*var(--px)); line-height: 1 }
+.drawn { left: calc(9*var(--px)); top: calc((33 + 34*var(--i))*var(--px)); width: calc(96*var(--px)); height: calc(34*var(--px)) }
+.drawn i { position: absolute; inset: 0; background: url(assets/ocean-log.png) 0 calc(-34*var(--i)*var(--px))/calc(192*var(--px)) auto no-repeat }
+.drawn.landed i { background-position-x: calc(-96*var(--px)) }
+.drawn.far i { opacity: .42 }
+.drawn span { position: absolute; left: calc(7*var(--px)); bottom: calc(-2*var(--px)); font-size: calc(7*var(--px)); line-height: 1; white-space: nowrap; text-shadow: 0 0 calc(1*var(--px)) #fcecc8, 0 0 calc(1*var(--px)) #fcecc8, 0 0 calc(2*var(--px)) #fcecc8 }
+.drawn b { color: #b93c3a }
+/* The line that was let down so far, with a hook on its end */
+.sounding { left: calc(107*var(--px)); top: calc(29*var(--px)); width: calc(1*var(--px)); height: calc((34*var(--reach) - 10)*var(--px)); background: #b93c3a; transition: height .8s cubic-bezier(.4,0,.2,1.3) }
+.sounding::after { content: ''; position: absolute; left: calc(-4*var(--px)); bottom: calc(-5*var(--px)); width: calc(3*var(--px)); height: calc(4*var(--px)); border: calc(1*var(--px)) solid #b93c3a; border-top: 0 }
+.sea-ware { left: calc(114*var(--px)); top: calc((36 + 33*var(--i))*var(--px)); width: calc(92*var(--px)); height: calc(31*var(--px)); display: grid; grid-template: "p n n" auto "p w w" auto "r r c" 1fr/calc(18*var(--px)) auto 1fr; align-items: center; column-gap: calc(1*var(--px)); padding: calc(2*var(--px)) calc(4*var(--px)) calc(2*var(--px)) calc(2*var(--px)); text-align: left; color: #4a2e2c; font: 700 calc(7*var(--px))/1.1 Minnow,monospace; background: #fff6d8; border: 0; box-shadow: 0 0 0 calc(1*var(--px)) #7a5238, calc(1*var(--px)) calc(2*var(--px)) 0 calc(1*var(--px)) #a87c5055; cursor: pointer }
+.sea-ware:nth-of-type(odd) { rotate: -.4deg } .sea-ware:nth-of-type(even) { rotate: .5deg }
+.sea-ware .sea-pic { grid-area: p }
+.sea-ware b { grid-area: n; font-size: calc(8*var(--px)) }
+.sea-ware > span:not(.ranks) { grid-area: w; font-weight: 400; white-space: nowrap }
+.sea-ware .ranks { grid-area: r; padding-left: calc(2*var(--px)) }
+.sea-ware em { grid-area: c; justify-self: end; font-style: normal; font-size: calc(8.5*var(--px)); color: #1f6d64 }
+.sea-ware:enabled { box-shadow: 0 0 0 calc(1*var(--px)) #7a5238, 0 0 0 calc(2*var(--px)) var(--gold), calc(1*var(--px)) calc(3*var(--px)) 0 calc(1*var(--px)) #a87c5055 }
+.sea-ware:enabled:hover { filter: brightness(1.05); translate: 0 calc(-1*var(--px)) }
+.sea-ware:disabled { cursor: default; background: #f3dfb2; color: #7a5a4c }
+.sea-ware:disabled em { color: #9a7058 }
+.deep { left: calc((-11 + 64*var(--i) + 3*var(--i)*(var(--i) - 1))*var(--px)); top: calc((187 + 4*(var(--i) - 1)*(var(--i) - 1))*var(--px)); width: calc(96*var(--px)); height: calc(34*var(--px)); background: url(assets/ocean-log.png) 0 calc(-34*(4 + var(--i))*var(--px))/calc(192*var(--px)) auto no-repeat; opacity: .75 }
+#chart p { left: 0; right: 0; top: calc(177*var(--px)); text-align: center; font-size: calc(7.5*var(--px)); line-height: 1; color: #a8ccd4 }
+#chart p.soon { color: #ffd98a }
+#chart p.soon::after { content: ''; position: absolute; left: 50%; top: calc(26*var(--px)); width: calc(60*var(--px)); height: calc(26*var(--px)); translate: -50% 0; background: radial-gradient(closest-side,#ffd98a99,transparent); animation: warms 2.6s ease-in-out infinite }
+@keyframes warms { 50% { opacity: .45 } }
+#onward { position: absolute; z-index: 2; translate: -50% -50% }
+#onward .btn { min-height: calc(22*var(--px)); padding: 0 calc(14*var(--px)); font-size: calc(9*var(--px)) }
+
+#buffs,#award,#version,#log,#metres,#load,#side,#gear,#perks,#abilities,#run,#tackle,#collect,#spots,#route,#hold,#goal,#wallet{display:none!important}
