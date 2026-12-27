@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fen and Maren, drawn by hand</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Minnow;src:url(keepers/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,calc(100vw - 16px));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;align-items:center}
+nav div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+canvas{display:block;margin:auto;image-rendering:pixelated}
+p{margin:10px 0 0;color:#b7d7e0;max-width:110ch}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who"><button data-who="fen">Fen</button><button data-who="maren">Maren</button></div>
+<div role="group" aria-label="What they do" id="moments"></div>
+<div role="group" aria-label="Time"><button id="slow">Half speed</button><button id="pause">Pause</button></div></nav>
+<canvas aria-label="Today’s version, two new ones and Otis, side by side"></canvas>
+<p>All four stand in the same place and do the same thing at the same moment. A and B share their movements, 8 drawings a second like Otis, and differ in hair, hats and colors, which can be mixed.</p>
+</main>
+<script type="module">
+const canvas=document.querySelector('canvas'),$=id=>document.getElementById(id),ready=new Promise(r=>addEventListener('study',r,{once:true}))
+await import('./keepers/main.js');await Promise.race([ready,0])
+const {study}=globalThis,hash=location.hash.slice(1).split('-'),now={who:study.moments[hash[0]]?hash[0]:'fen',move:hash[1]||'all'}
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/study.size[0]));canvas.width=study.size[0]*k;canvas.height=study.size[1]*k;canvas.style.width=canvas.width/dpr+'px'}
+function show(){
+  const list=[['all','Everything in turn'],...study.moments[now.who]];if(!list.some(([m])=>m===now.move))now.move='all'
+  $('moments').innerHTML=list.map(([m,name])=>`<button data-move="${m}">${name}</button>`).join('')
+  study.set(now);history.replaceState(null,'','#'+now.who+'-'+now.move);press()
+}
+function press(){const s=study.state();document.querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===s.who));document.querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.move===now.move));$('slow').setAttribute('aria-pressed',s.slow<1);$('pause').setAttribute('aria-pressed',s.paused)}
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
+  if(b.dataset.who){now.who=b.dataset.who;show()}else if(b.dataset.move){now.move=b.dataset.move;show()}
+  else if(b.id==='slow')study.set({slow:study.state().slow<1?1:.5});else if(b.id==='pause')study.set({paused:!study.state().paused})
+  press()})
+addEventListener('resize',fit);fit();show()
+let last=performance.now();if(!globalThis.held)requestAnimationFrame(function go(t){study.tick(Math.min(100,t-last));last=t;requestAnimationFrame(go)})
+</script>
+</body>
+</html>
