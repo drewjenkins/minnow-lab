@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manny, season 3's boss</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Minnow;src:url(manny/MinnowSans-Bold.ttf);font-weight:700}
+@font-face{font-family:Minnow;src:url(manny/MinnowSans-Medium.ttf);font-weight:500}
+body{margin:0;background:#0d2738;color:#ffefc3;font:500 16px/1.4 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 130px)*1.882)));margin:auto;padding:10px 0 40px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav span{color:#b7d7e0;margin-right:4px}
+button{font:700 16px/1.35 Minnow,monospace;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+canvas{display:block;margin:10px auto;background:#174f72;touch-action:none;cursor:crosshair;user-select:none}
+p{color:#b7d7e0;max-width:110ch;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Who plays"><button data-is="watch:0">I play</button><button data-is="watch:1">Watch</button></div>
+<div role="group" aria-label="Gaps closed"><span>Gaps closed</span><button data-is="part:0">0</button><button data-is="part:1">1</button><button data-is="part:2">2</button><button data-is="part:3">3</button></div>
+<div role="group" aria-label="Pace"><span>Pace</span><button data-is="pace:slow">Slow</button><button data-is="pace:fair">Fair</button><button data-is="pace:fast">Fast</button></div>
+<div><button id="again">Start again</button><button id="pause" aria-pressed="false">Pause</button><button id="sound" aria-pressed="true">Sound</button></div></nav>
+<canvas id="fight" width="960" height="510" aria-label="The fight"></canvas>
+<p>Hold the mouse or Space to rise, let go to sink, and point or use the arrow keys to steer. A lost try keeps the gaps you closed. Escape skips the ending. The sounds are first tries, and nothing here is in the game yet or touches a save.</p>
+</main>
+<script type="module" src="manny/manny.js"></script>
+</body>
+</html>
