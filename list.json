@@ -1,4 +1,5 @@
 [
+{"id":"keepers","state":"look","when":"2026-12-27T15:04:21.206Z","title":"Fen and Maren, drawn by hand","line":"A or B for Fen, and A or B for Maren? Hats, hair and colors can be mixed.","page":"play/keepers.html","cover":"clips/keepers.jpg","video":"clips/keepers.mp4"},
 {"id":"mumbles","state":"decided","when":"2026-12-27T15:02:00.731Z","title":"Old Mumbles, painted like the fish","line":"Every boss is painted like the game's fish now, and all of them move smoothly.","page":"play/mumbles.html","cover":"clips/mumbles.jpg","video":"clips/mumbles.mp4"},
 {"id":"ocean","state":"look","when":"2026-12-27T14:36:10.138Z","title":"The open sea","line":"The river, Maren's lightship and whole trips are in now. After a few trips, do you want to go out again?","page":"play/ocean.html","video":"clips/ocean.mp4","cover":"clips/ocean.jpg"},
 {"id":"domino","state":"look","when":"2026-12-27T06:20:20.058Z","title":"Domino, season 6's boss","line":"Should season 6's boss be this orca who wants to play ball, and is the fight fun?","page":"play/domino.html","cover":"clips/domino.jpg","video":"clips/domino.mp4"},
