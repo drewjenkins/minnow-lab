@@ -25,12 +25,12 @@ a{color:#83ecc3}
 <main>
 <nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
 <div role="group" aria-label="When in the season"><button data-day="first">First trip</button><button data-day="early">Early days</button><button data-day="middle">Halfway</button><button data-day="late">Last days</button></div>
-<div role="group" aria-label="Practice with one fish"><button data-fish="mahi">Mahi-Mahi</button><button data-fish="yellowfin">Yellowfin</button><button data-fish="bluefin">Bluefin</button><button data-fish="marlin">Marlin</button></div>
+<div role="group" aria-label="Practice with one fish"><button data-fish="lesson">The first one, step by step</button><button data-fish="mahi">Mahi-Mahi</button><button data-fish="yellowfin">Yellowfin</button><button data-fish="bluefin">Bluefin</button><button data-fish="marlin">Marlin</button></div>
 <div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Evening</button><button data-light="night">Night</button></div>
 <div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
 <div id="view"><iframe title="The open sea" src="ocean/game.html"></iframe></div>
 <p id="how"></p>
-<p>Click to go on when Maren talks. Weights and prices are first tries, the sounds are borrowed from the lake, and Otis buys the fish by himself here. The Out to sea button stands in for a third sign on the dock. Nothing here is in the game or touches a save.</p>
+<p>Click to go on when Maren talks. Every big fish has swallowed a chest, and a trip’s chests open once Maren has weighed the haul. Weights and prices are first tries, the sounds are borrowed from the lake, and Otis buys the fish by himself here. The Out to sea button stands in for a third sign on the dock. Nothing here is in the game or touches a save.</p>
 <p>After this comes the deep, season 7. Three pieces of it can be tried already: <a href="long.html">the way down</a>, <a href="squid.html">the squid</a> and <a href="ending.html">the ending</a>.</p>
 </main>
 <script type="module">
@@ -38,10 +38,11 @@ const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),s
 const days={
   first:'The first trip: from the dock down the river to Maren’s lightship, then out to fish with the new ocean rod. It’s the only trip that sails the whole way.',
   early:'The second trip. From now on you come out right beside the lightship. The line holds only a Mahi-Mahi until you buy a stronger one.',
-  middle:'About trip seven. Yellowfin and bluefin bite now, and there is room for five.',
-  late:'About trip thirteen. The line holds a marlin, and Maren has something to tell once you’ve landed one.'
+  middle:'About trip five. Yellowfin and bluefin bite now, and there is room for five.',
+  late:'About trip eight. The line holds a marlin, and Maren has something to tell once you’ve landed one.'
 }
 const fish={
+  lesson:'The very first big fish. It waits at every step until you’ve done what the words say, and it can’t get away.',
   mahi:'Only Mahi-Mahi: quick darts, this way and that. Flying fish run from them.',
   yellowfin:'Only yellowfin: one dive, and then round and round under the boat. Gulls find them first.',
   bluefin:'Only bluefin: the heaviest. They go straight down, more than once, and rest for a while in between.',
