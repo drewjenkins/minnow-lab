@@ -13,6 +13,9 @@ Approved 29 December
 
 A catch flashes, pops and thunks. The line snaps on the way up, a big fish freezes the picture for a moment, and the haul spills out and piles up on the boat. This is a first pass, to be refined once it has been played.
 
+- Right: [The first pass: a flash, a splash, a short stop, then it tumbles into the boat](feel/layers-right.mp4)
+- Wrong: [The same sturgeon as it used to be: it comes up like any small fish](feel/layers-wrong.mp4)
+
 ### Follow The Art of Screenshake
 Approved 29 December
 
@@ -82,14 +85,18 @@ Proposal
 
 One number from 0 to 1 says how heavy a catch is. The splash, the sound, the pause and the boat all go by it, and nothing else keeps a scale of its own.
 
+- Right: [A small fish: a splash and a short knock](feel/weight-right.mp4)
+- Wrong: [The same small fish, treated like the heaviest there is](feel/weight-wrong.mp4)
 - Right: [A tap for a small fish, a thump for a big one](feel/try.html#weight)
 - Wrong: [Both get everything](feel/try.html#same)
 
 ### Save the big effects
 Proposal
 
-Late in the game every net is heavy. The pause and the push are for a catch that beats the last few, and the others keep a softer thunk.
+Late in the game every net is heavy. The pause and the push are for a catch that stands out from the last four, and the others keep a softer thunk.
 
+- Right: [Two fish like the ones before them pass without a stop, then a sturgeon gets one](feel/earned-right.mp4)
+- Wrong: [A stop and a push every time, cut together to show it](feel/earned-wrong.mp4)
 - Right: [Two ordinary nets, then one that stands out](feel/try.html#earned)
 - Wrong: [The same thump three times](feel/try.html#always)
 
@@ -144,9 +151,11 @@ Skill comes from the timing of one pull. A second pull was tried and taken out, 
 ## What a catch earns, still a proposal
 
 - One small fish: no pause, the view stays still, a short dry knock.
-- A few fish or a middling one: a pause of up to 30 ms, and the boat dips a little.
-- A big fish or a full net: 30 to 50 ms, the boat dips more and the view moves by a pixel.
-- A record or the event of a trip: 50 to 70 ms, one push of the view, and the music steps back.
+- A few fish or a middling one: no pause yet, and the boat dips a little.
+- A big fish or a full net: a pause that grows from 15 to about 50 ms, a deeper dip, and the view moves by a pixel.
+- A record or the event of a trip: 50 to 70 ms, one push of the view by 2 pixels at most, and the music steps back.
+- At the surface: the catch is white for 34 ms, and the pause holds it. It lands on the boards 270 ms after that, and the thunk lands with it.
+- Standing out: a pause and a push only if fewer than two of the last four catches were about as heavy.
 
 ## The Art of Screenshake, one by one
 
