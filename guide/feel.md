@@ -32,10 +32,10 @@ A splash opens to the sides and falls apart into drops. It never stands up in ba
 - Right: [A splash that opens like a crown, at half speed](feel/splash-right.mp4)
 - Wrong: [Upright bars, as it used to be, at half speed](feel/splash-wrong.mp4)
 
-### Bring in one new thing at a time
+### Start a new voyage slowly
 Approved 24 December
 
-The first trips stay slow, and each adds a single new thing.
+The first trips stay calm, and each brings one new thing at most. This is about the first season only. Later seasons hold nothing back.
 
 - Right: "Trip 2: a perk. Trip 3: gear. Trip 5: a chest."
 - Wrong: "Trip 1: a perk, gear, a chest and a tour of the house."
