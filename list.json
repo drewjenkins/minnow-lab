@@ -1,6 +1,6 @@
 [
+{"id":"guide-look","state":"look","when":"2026-12-29T21:45:11.354Z","title":"The look guide","line":"Which of these rules are right? Eight are still proposals. The 32 colors are settled.","page":"index.html#guide/look"},
 {"id":"look","state":"decided","when":"2026-12-29T21:45:08.322Z","title":"One look for the whole game","line":"32 colors, with light on top. The game is being repainted in them now, and a video comes before anything changes.","page":"play/look.html","cover":"clips/look.jpg","video":"clips/look.mp4"},
-{"id":"guide-look","state":"look","when":"2026-12-29T21:05:42.765Z","title":"The look guide","line":"Which of these rules are right? Eight are still proposals. The size of the palette is its own question, above.","page":"index.html#guide/look"},
 {"id":"music-layers","state":"look","when":"2026-12-29T21:01:30.407Z","title":"New music, three directions","line":"Which one feels most like In the Hold? Press a name while it plays and the music changes on the spot.","page":"play/newmusic.html"},
 {"id":"guide-dialogue","state":"look","when":"2026-12-29T19:49:09.439Z","title":"The dialogue guide","line":"Talk to Otis and Fen. Does this sound like the people in your game?","page":"index.html#guide/dialogue"},
 {"id":"guide-feel","state":"look","when":"2026-12-29T19:29:18.390Z","title":"The feel guide","line":"Which of the nine proposals should become rules? Press or play the right and wrong examples.","page":"index.html#guide/feel"},
