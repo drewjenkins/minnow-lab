@@ -1,4 +1,5 @@
 [
+{"id":"guide-sound","state":"look","when":"2026-12-29T19:20:04.547Z","title":"The sound guide","line":"Do these rules and examples say how the game should sound? What would you change?","page":"index.html#guide/sound"},
 {"id":"thunks","state":"look","when":"2026-12-29T19:19:00.493Z","title":"Thunks: deeper sounds for the catch","line":"Which sound do you like for the cast, the bite, the reel-up and the catch: Deck, Drum or Crunch?","page":"play/thunks.html"},
 {"id":"intro","state":"look","when":"2026-12-28T03:54:56.126Z","title":"The new-game intro","line":"The broken tower now stays on screen for a moment, with the lamp on it, before it falls into the lake. Is that long enough to catch?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"gumbo","state":"decided","when":"2026-12-27T22:53:30.638Z","title":"Gumbo, season 5's boss","line":"You picked the bib without the silverware. He leans on both hands like a real frog now, slaps his stump, and comes with the next version.","page":"play/gumbo.html","cover":"clips/gumbo.jpg","video":"clips/gumbo.mp4"},
