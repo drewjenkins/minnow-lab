@@ -1,5 +1,5 @@
 [
-{"id":"music-layers","state":"look","when":"2026-12-29T20:57:02.165Z","title":"New music, three directions","line":"Which one feels most like In the Hold? Press a name while it plays and the music changes on the spot.","page":"play/music.html"},
+{"id":"music-layers","state":"look","when":"2026-12-29T21:01:30.407Z","title":"New music, three directions","line":"Which one feels most like In the Hold? Press a name while it plays and the music changes on the spot.","page":"play/newmusic.html"},
 {"id":"guide-dialogue","state":"look","when":"2026-12-29T19:49:09.439Z","title":"The dialogue guide","line":"Talk to Otis and Fen. Does this sound like the people in your game?","page":"index.html#guide/dialogue"},
 {"id":"guide-look","state":"look","when":"2026-12-29T19:40:46.599Z","title":"The look guide","line":"Which of these rules are right? Nine are still proposals, and so are the 16 colors.","page":"index.html#guide/look"},
 {"id":"look","state":"look","when":"2026-12-29T19:38:15.516Z","title":"One look for the whole game","line":"Should every dot be one of the 16 colors, or should light tint them? Press L to flip between today and the new look.","page":"play/look.html","cover":"clips/look.jpg","video":"clips/look.mp4"},
