@@ -4,14 +4,14 @@
 
 Approved 29 December
 
-The size of the palette is still open. 24 and 32 colors can be tried in the study One look for the whole game. Either one starts with the 16 below, so signs and signals look the same in both.
+The palette has 32 colors, chosen over 16 and 24 on 29 December because the smaller ones lose the shading on faces, the lighthouse and fish. Light falls on top of them and may be any color.
 
 ## Rules
 
 ### Take every color from one palette
 Approved 29 December
 
-Every picture, menu and effect uses the same small set of colors, and a new picture never brings its own. Until the size is chosen, start from the 16 below.
+Every picture, menu and effect uses the same small set of colors, and a new picture never brings its own. There are 32, and they are listed below.
 
 - Right: [The stall in 14 colors of the palette](look/colors-right.png)
 - Wrong: [The same stall in 80 colors](look/colors-wrong.png)
@@ -165,11 +165,22 @@ It all starts on one line, with the season bar in the middle.
 - #2c6652 Pine: trees, and the dark side of leaves
 - #8f8794 Stone: rock, slate and far hills
 - #9a63d8 Violet: rare things
-
-## What the bigger sets add
-
-- 24 colors: the 16, and tan, denim, rust, moss, sprout, plum, fair skin and rock.
-- 32 colors: the 24, and blush, slate, tanned skin, bark, umber, linen, crimson and mist.
+- #c8a88e Tan: rope, dry planks and paths
+- #44587d Denim: work clothes and shaded blues
+- #b46340 Rust: brick, planks and red hair in the light
+- #5f8f62 Moss: leaves in the shade
+- #b3cb88 Sprout: the lightest leaves and bellies of fish
+- #482b40 Plum: the deepest shade of anything warm
+- #fdb887 Skin: fair skin
+- #665060 Rock: stone in the shade
+- #ee7f84 Blush: cheeks, pink fish and flowers
+- #5b86a3 Slate: roofs and blues in the haze
+- #e6985c Amber: tanned skin and wood in the sun
+- #986c62 Bark: trunks and dark skin in the light
+- #7a3a36 Umber: brick and red paint in the shade
+- #e4d0b4 Linen: cream in the shade, sails and sand
+- #ab3746 Crimson: coral in the shade
+- #92afc4 Mist: far things and cool stone in the light
 
 ## The palette in every season
 
