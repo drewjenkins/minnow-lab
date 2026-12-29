@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thunks</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/listen.css">
+<link rel="stylesheet" href="thunks/thunks.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Thunks: the cast, bite, reel-up and catch</h1>
+  <p>Press a version to listen. Press another while it plays and it switches on the spot, in step. ★ marks my recommendation. All four play as loud as they are beside each other in the game.</p>
+  <p class="soft">Every sound here comes out of the game’s own code. Nobody has listened to the three new ones yet, only measured them, so trust your ears over my star. Use headphones or good speakers first, then tick “Like a laptop speaker” to hear what is left without the low end.</p>
+</header>
+<section><h2>Three characters</h2><dl id="styles"></dl></section>
+<section><h2>Pick one for each</h2><div id="picks" class="rows"></div></section>
+<section><h2>The catch when it’s big</h2><div id="big" class="rows"></div></section>
+<section><h2>On a real trip</h2><p class="soft">Trips by a simulated player, with the music on.</p><div id="trips" class="rows"></div></section>
+<section><h2>What I measured</h2>
+<table><thead><tr><th></th><th>Before</th><th>Deck</th><th>Drum</th><th>Crunch</th></tr></thead><tbody id="measured"></tbody></table>
+<p class="soft">The low end is the share of the sound below 150 Hz, which is where a thump lives. Louder is how far the loudest moment is above how it was before.</p></section>
+<div class="picks"><button id="copy">Copy my picks</button><output id="said"></output></div>
+<details><summary>Where the sounds come from</summary>
+<p>Drums, a wooden box and a slapstick from the Versilian Community Sample Library, which is free for any use (CC0 1.0), over the knock, splashes, boards and reel the game already credits. The rest is made from scratch. The reel is by Omiranda14 on freesound (CC BY 4.0).</p></details>
+</main>
+<aside id="bar" hidden>
+  <div class="now"><b id="title"></b><span id="doing"></span></div>
+  <div id="track" aria-hidden="true"><i id="head"></i></div>
+  <div class="group"><span id="versions" class="group"></span><button id="stop">Stop</button>
+  <label><input id="small" type="checkbox"> Like a laptop speaker</label>
+  <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label></div>
+</aside>
+<script type="module" src="thunks/thunks.js"></script>
+</body>
+</html>
