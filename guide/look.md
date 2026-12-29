@@ -36,7 +36,10 @@ The farther away something is, the more it takes on the color of the sky and the
 ### Draw with one outline, one font family and one light
 Approved 29 December
 
-Every screen is checked against the same three. The next three rules say which.
+Every screen is checked against the same three. The rules for the outline, the light and the font say which they are.
+
+- Right: [The stall, its keeper and the signs share all three](look/scene-right.png)
+- Wrong: A sign with a soft gray outline, the next one in another font, and a sail that is bright on the left
 
 ### Outline in ink, one pixel thick
 Proposal
@@ -92,8 +95,8 @@ Proposal
 
 At rest, edges cover at most a fifth of the screen, one dot in a hundred changes from one frame to the next, and there are at most eight groups of hues. A catch or a celebration may break this for a moment, one at a time.
 
-- Right: [A third of the ripples, and a plain sun](look/quiet-right.mp4)
-- Wrong: [Ripples everywhere and a glow by day](look/quiet-wrong.mp4)
+- Right: [A third of the ripples](look/quiet-right.mp4)
+- Wrong: [Ripples everywhere](look/quiet-wrong.mp4)
 - Check: python3 lab/look/measure.py
 
 ### Use two kinds of plate
@@ -109,7 +112,7 @@ Approved 23 December
 
 A paper calendar, a brass plaque and a ticket box are better than panels.
 
-- Right: [The upgrades hang on a board beside the stall](look/scene-right.png)
+- Right: [The upgrades hang on a board beside the stall](look/board-right.png)
 - Wrong: A gray panel that floats over the stall and says SHOP
 
 ### Move people in held drawings
