@@ -24,25 +24,26 @@ p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
 </head>
 <body>
 <main>
-<nav><div role="group" aria-label="Look"><button data-look="today">Today</button><button data-look="paint">16 colors, with light</button><button data-look="strict">Strict 16</button></div>
+<nav><div role="group" aria-label="Look"><button data-look="today">The game now</button><button data-look="fixes">Today’s colors, calmer</button><button data-look="32">32 colors</button><button data-look="24">24 colors</button></div>
 <div role="group" aria-label="Place"><button data-place="dock">Dock</button><button data-place="lake">Lake</button><button data-place="town">Town</button></div>
 <div role="group" aria-label="Season"><button data-year="0">Spring</button><button data-year="1">Summer</button><button data-year="2">Autumn</button><button data-year="3">Winter</button></div>
 <div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button><button data-light="rain">Rain</button></div></nav>
-<div id="view"><iframe title="The game in three looks" src="look/game.html"></iframe></div>
+<div id="view"><iframe title="The game in four looks" src="look/game.html"></iframe></div>
 <div id="tones" aria-hidden="true"></div>
 <p id="how"></p>
-<p>Press L to flip between today and the new look at the same moment. This is the whole game, playable, on a made-up voyage. A script repainted the art, so faces and small signs would still get a pass by hand. Menus look as they do today. Nothing here is in the game or touches a save.</p>
+<p>Press L to flip between today’s colors and the smaller palette at the same moment. This is the whole game, playable, on a made-up voyage. A script repainted the art, so faces and small signs would still get a pass by hand. Menus look as they do today. Nothing here is in the game or touches a save.</p>
 </main>
 <script type="module">
 const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
 const how={
   today:'As the game is now. The art holds about 5,000 colors, and the town across the water is drawn as strongly as the dock in front of it.',
-  paint:'Everything is painted in the same 16 colors. The hour and the weather then light all 16 at once, far things take on the color of the air, and each season tints its own land.',
-  strict:'Every dot on the screen is one of the 16, whatever the light. Clean by day. At dusk, at night and in the rain it has to borrow colors that mean something else.'
+  fixes:'The same colors as now. Far things take on the color of the air, the water is calmer, and every pixel at the dock has one size.',
+  32:'The same, and everything is painted in 32 colors. The hour, the weather and the lamps then light all of them at once, and each season tints its own land.',
+  24:'The same with 24 colors. These are the first 24 of the 32, so what goes missing here is what the last eight are for: reds in the shade, pinks, gray blues and the middle tones of skin.'
 }
 const lights={day:['day','sun'],dusk:['dusk','fair'],night:['night','sun'],rain:['day','rain']}
-const [a,b,c,d]=location.hash.slice(1).split('-'),now={look:how[a]?a:'paint',place:['dock','lake','town'].includes(b)?b:'dock',year:+(c||1),light:lights[d]?d:'day'}
-let before='today'
+const [a,b,c,d]=location.hash.slice(1).split('-'),now={look:how[a]?a:'32',place:['dock','lake','town'].includes(b)?b:'dock',year:+(c||1),light:lights[d]?d:'day'}
+let before='fixes'
 const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
 function show(again){
   for(const key of ['look','place','year','light'])press(`[data-${key}]`,e=>e.dataset[key]===String(now[key]))
@@ -50,10 +51,10 @@ function show(again){
   history.replaceState(null,'','#'+[now.look,now.place,now.year,now.light].join('-'))
   if(again){const [hour,sky]=lights[now.light];study().set({place:now.place,year:now.year,hour,sky})}
   study().look(now.look)
-  $('tones').innerHTML=now.look==='today'?'':study().colors(now.look).map(c=>`<i style="background:${c}"></i>`).join('')
+  $('tones').innerHTML=study().colors(now.look).map(c=>`<i style="background:${c}"></i>`).join('')
   frame.contentWindow.focus()
 }
-const flip=e=>{if(e.key!=='l'&&e.key!=='L')return;const to=now.look==='today'?before==='today'?'paint':before:'today';before=now.look;now.look=to;show(false)}
+const flip=e=>{if(e.key!=='l'&&e.key!=='L')return;const to=now.look==='fixes'?before==='fixes'?'32':before:'fixes';before=now.look;now.look=to;show(false)}
 // The game draws in whole pixels, so its frame is a whole number of them too.
 function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
 addEventListener('resize',fit);fit()

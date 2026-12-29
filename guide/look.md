@@ -1,29 +1,29 @@
 # Look
 
-> One world from fish to menus: 16 colors, one outline, one font family and one light.
+> One world from fish to menus: one palette, one outline, one font family and one light.
 
 Approved 29 December
 
-The 16 colors below are a first proposal. Both ways to use them can be tried in the study One look for the whole game.
+The size of the palette is still open. 24 and 32 colors can be tried in the study One look for the whole game. Either one starts with the 16 below, so signs and signals look the same in both.
 
 ## Rules
 
-### Use 16 colors
+### Take every color from one palette
 Approved 29 December
 
-Every picture, menu and effect takes its colors from the one palette below.
+Every picture, menu and effect uses the same small set of colors, and a new picture never brings its own. Until the size is chosen, start from the 16 below.
 
-- Right: [The stall in 14 of the 16](look/colors-right.png)
+- Right: [The stall in 14 colors of the palette](look/colors-right.png)
 - Wrong: [The same stall in 80 colors](look/colors-wrong.png)
 - Check: node lab/scripts/palette.mjs
 
 ### Paint once, then let light do the rest
-Proposal
+Approved 29 December
 
-Art is painted in the 16. The hour, the weather and the season then tint all of it together, so night brings no paint of its own. Only the sky and the water may stop halfway between two neighbors in the palette.
+Art is painted in the palette. The hour, the weather and the lamps then light all of it together, so night brings no paint of its own and a glow may be any color. The sky is light too. Only the water and the far hills may stop halfway between two neighbors in the palette.
 
 - Right: [Night falls on the painted dock and the lamp glows](look/night-right.mp4)
-- Wrong: [Every dot is forced back into the 16 and the glow turns gray](look/night-wrong.mp4)
+- Wrong: Every dot forced back into the palette after the light has fallen on it, which turned the glow gray. It was tried and turned down on 29 December
 
 ### Let far things fade into the air
 Proposal
@@ -126,7 +126,7 @@ A walk has 8 drawings a stride and shows 12 a second. A grown-up moves 3 pixels 
 ### Paint creatures in seven plain tones
 Approved 27 December
 
-From a dark back to a pale belly, with crisp blots and strokes of light. Nothing is smoothly shaded. The seven come out of the 16.
+From a dark back to a pale belly, with crisp blots and strokes of light. Nothing is smoothly shaded. The seven come out of the palette.
 
 - Right: [Plain tones with hard edges](look/tones-right.png)
 - Wrong: [The same catfish, airbrushed](look/tones-wrong.png)
@@ -166,7 +166,12 @@ It all starts on one line, with the season bar in the middle.
 - #8f8794 Stone: rock, slate and far hills
 - #9a63d8 Violet: rare things
 
-## The 16 in every season
+## What the bigger sets add
+
+- 24 colors: the 16, and tan, denim, rust, moss, sprout, plum, fair skin and rock.
+- 32 colors: the 24, and blush, slate, tanned skin, bark, umber, linen, crimson and mist.
+
+## The palette in every season
 
 - What stays: people, fish and the boat always use the palette above, and ink, foam, gold and coral hardly move in any season.
 - Spring: fresher greens, a lighter lake, and violet turns into blossom pink on the land.
