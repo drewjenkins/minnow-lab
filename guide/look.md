@@ -4,19 +4,63 @@
 
 Approved 29 December
 
-The 16 colors themselves are still being chosen.
+The 16 colors below are a first proposal. Both ways to use them can be tried in the study One look for the whole game.
 
 ## Rules
 
 ### Use 16 colors
 Approved 29 December
 
-Every picture, menu and effect takes its colors from the one palette. How the 16 behave at night and in each season is still open.
+Every picture, menu and effect takes its colors from the one palette below.
+
+- Right: [The stall in 14 of the 16](look/colors-right.png)
+- Wrong: [The same stall in 80 colors](look/colors-wrong.png)
+- Check: node lab/scripts/palette.mjs
+
+### Paint once, then let light do the rest
+Proposal
+
+Art is painted in the 16. The hour, the weather and the season then tint all of it together, so night brings no paint of its own. Only the sky and the water may stop halfway between two neighbors in the palette.
+
+- Right: [Night falls on the painted dock and the lamp glows](look/night-right.mp4)
+- Wrong: [Every dot is forced back into the 16 and the glow turns gray](look/night-wrong.mp4)
+
+### Let far things fade into the air
+Proposal
+
+The farther away something is, the more it takes on the color of the sky and the weaker its dark lines get. What the player can use is always the clearest thing on the screen.
+
+- Right: [The town across the bay sits behind the dock](look/air-right.mp4)
+- Wrong: [The town is as strong as the dock](look/air-wrong.mp4)
 
 ### Draw with one outline, one font family and one light
 Approved 29 December
 
-Every screen is checked against the same three. The exact outline and the direction of the light are still being worked out.
+Every screen is checked against the same three. The next three rules say which.
+
+### Outline in ink, one pixel thick
+Proposal
+
+The outline is always the ink of the palette, never black and never a second dark color. People, animals, the boat and anything the player can click have one. Things far away do not.
+
+- Right: [Three fish, one outline](look/outline-right.png)
+- Wrong: [Thick and black, none at all, and pale](look/outline-wrong.png)
+
+### Light everything from the upper right
+Proposal
+
+The sun stands on the right, so the right side of a thing is bright and the left side lies in the shade. Lamps add to that at night and never replace it.
+
+- Right: [The sun and the bright side agree](look/light-right.png)
+- Wrong: [The bright side faces away from the sun](look/light-wrong.png)
+
+### Write in one font, in four sizes
+Proposal
+
+Minnow Sans on every menu and every sign, with the small f, the 7 and the 9 drawn again. The sizes are 0.85, 1, 1.3 and 1.5 times the text size.
+
+- Right: [The new f, 7 and 9](look/letters-right.png)
+- Wrong: [An f that looks like a capital, a 7 like a 1 and a 9 like a 3](look/letters-wrong.png)
 
 ### Keep pixels crisp
 Approved 22 December
@@ -26,38 +70,115 @@ Draw art at its own size or a whole multiple of it, on whole pixels. Never shrin
 - Right: [A fish at twelve times its size](look/crisp-right.png)
 - Wrong: [The same fish, shrunk and blown up again](look/crisp-wrong.png)
 
+### Give a scene one pixel size
+Proposal
+
+Everything in a scene shares one size of pixel, so nothing is zoomed by an odd amount. The fish are the one exception. They are finer on purpose.
+
+- Right: [Every pixel of the shopkeeper is the same square](look/grid-right.png)
+- Wrong: [Some rows and columns are wider than others](look/grid-wrong.png)
+- Check: python3 lab/look/measure.py
+
+### Give each signal color one job
+Proposal
+
+Gold is money and good news, coral is danger or a loss, violet is rare and mint means go. Leaf green is for plants and never a signal, because many players cannot tell it from red. Always add a shape, a sign or a word to the color.
+
+- Right: [A plus in gold and a minus in coral, as a color blind player sees them](look/signal-right.png)
+- Wrong: [Green and red alone, seen the same way](look/signal-wrong.png)
+
+### Keep most of the screen quiet
+Proposal
+
+At rest, edges cover at most a fifth of the screen, one dot in a hundred changes from one frame to the next, and there are at most eight groups of hues. A catch or a celebration may break this for a moment, one at a time.
+
+- Right: [A third of the ripples, and a plain sun](look/quiet-right.mp4)
+- Wrong: [Ripples everywhere and a glow by day](look/quiet-wrong.mp4)
+- Check: python3 lab/look/measure.py
+
+### Use two kinds of plate
+Proposal
+
+Cream paper holds what belongs to the player: gold, the hold, the level and perks. Dark ink holds what the lake is doing: the weather, requests and depth. A page is one sheet, without boxes inside boxes.
+
+- Right: [Paper and ink](look/plates-right.png)
+- Wrong: [White tiles make a third kind](look/plates-wrong.png)
+
 ### Put things in the scene, not on cards
 Approved 23 December
 
 A paper calendar, a brass plaque and a ticket box are better than panels.
+
+- Right: [The upgrades hang on a board beside the stall](look/scene-right.png)
+- Wrong: A gray panel that floats over the stall and says SHOP
 
 ### Move people in held drawings
 Approved 23 December
 
 A walk has 8 drawings a stride and shows 12 a second. A grown-up moves 3 pixels between two, a child 2. Standing and turning run at 8 a second. A foot on the floor never slides.
 
+- Right: [Eight drawings, 3 pixels apart](look/walk-right.mp4)
+- Wrong: [One drawing that glides](look/walk-wrong.mp4)
+
 ### Paint creatures in seven plain tones
 Approved 27 December
 
-From a dark back to a pale belly, with crisp blots and strokes of light. Nothing is smoothly shaded.
+From a dark back to a pale belly, with crisp blots and strokes of light. Nothing is smoothly shaded. The seven come out of the 16.
+
+- Right: [Plain tones with hard edges](look/tones-right.png)
+- Wrong: [The same catfish, airbrushed](look/tones-wrong.png)
 
 ### Let animals sit and move like animals
 Approved 27 December
 
 Whatever they are a joke about, their feet stay where they put them and they sit the way they do in nature.
 
+- Right: [The cat gets up, stretches and lies down again](look/animal-right.mp4)
+- Wrong: A cat that stands on two legs and waves
+
 ### Keep everything along the top the same height
 Approved 27 December
 
 It all starts on one line, with the season bar in the middle.
 
+- Right: [One line](look/bar-right.png)
+- Wrong: [Every plate at its own height](look/bar-wrong.png)
+
+## Palette
+
+- #2a2138 Ink: every outline, and the darkest dark
+- #1c3a5e Deep: deep water, night and dark plates
+- #24708c Lake: open water and people's blues
+- #3fb0aa Sea: shallow water, roofs, and mint for go
+- #93d3e8 Sky: the sky, glass and wet light
+- #fff6dd Foam: paper, clouds, bellies and the brightest light
+- #f7d08a Sand: plates, rope, skin and warm stone
+- #ffbe3d Gold: money, lamplight and good news
+- #d9803a Orange: wood in the light, coats and leaves in autumn
+- #9c4a34 Wood: signs, planks and brick
+- #643a48 Shade: the dark side of anything warm
+- #e0503f Coral: red paint, danger and a loss
+- #6aa84a Leaf: grass and leaves, never a signal
+- #2c6652 Pine: trees, and the dark side of leaves
+- #8f8794 Stone: rock, slate and far hills
+- #9a63d8 Violet: rare things
+
+## The 16 in every season
+
+- What stays: people, fish and the boat always use the palette above, and ink, foam, gold and coral hardly move in any season.
+- Spring: fresher greens, a lighter lake, and violet turns into blossom pink on the land.
+- Summer: the strongest blues and greens.
+- Autumn: leaves turn olive and orange, and the air turns to peach.
+- Winter: pale blues and a cooler shade. Bright, never dark.
+- Under water: one set for all seasons.
+
 ## References
 
-- Hollow Knight: a few colors, and depth from layers.
-- Animal Well: light does the work in the dark.
-- Celeste: its lesson is still being picked.
-- Hyper Light Drifter: a bold palette.
-- Gris: color that shifts with the mood.
-- Sea of Stars: its lesson is still being picked.
-- Eastward: rich, warm pixel art.
-- Ridiculous Fishing: a tiny palette, flat shapes and one line weight, from fish to menus.
+- Hollow Knight: far layers dissolve into the air.
+- Animal Well: light is the only bright thing in the dark.
+- Celeste: where you stand has the crispest edge on the screen.
+- Hyper Light Drifter: the hottest color is saved for what matters.
+- Gris: empty space is part of the picture.
+- Sea of Stars: one set of art, and light gives it the hour.
+- Eastward: a dense scene holds together when one haze covers all of it.
+- Ridiculous Fishing: flat shapes and one line weight, from fish to menus.

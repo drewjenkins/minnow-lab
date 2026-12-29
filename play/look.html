@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One look for the whole game</title>
+<link rel="icon" href="look/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(look/assets/MinnowNew-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 190px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button:hover{filter:brightness(1.15)}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+#tones{display:flex;height:22px;margin:0 0 8px}
+#tones i{flex:1}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Look"><button data-look="today">Today</button><button data-look="paint">16 colors, with light</button><button data-look="strict">Strict 16</button></div>
+<div role="group" aria-label="Place"><button data-place="dock">Dock</button><button data-place="lake">Lake</button><button data-place="town">Town</button></div>
+<div role="group" aria-label="Season"><button data-year="0">Spring</button><button data-year="1">Summer</button><button data-year="2">Autumn</button><button data-year="3">Winter</button></div>
+<div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button><button data-light="rain">Rain</button></div></nav>
+<div id="view"><iframe title="The game in three looks" src="look/game.html"></iframe></div>
+<div id="tones" aria-hidden="true"></div>
+<p id="how"></p>
+<p>Press L to flip between today and the new look at the same moment. This is the whole game, playable, on a made-up voyage. A script repainted the art, so faces and small signs would still get a pass by hand. Menus look as they do today. Nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow.study
+const how={
+  today:'As the game is now. The art holds about 5,000 colors, and the town across the water is drawn as strongly as the dock in front of it.',
+  paint:'Everything is painted in the same 16 colors. The hour and the weather then light all 16 at once, far things take on the color of the air, and each season tints its own land.',
+  strict:'Every dot on the screen is one of the 16, whatever the light. Clean by day. At dusk, at night and in the rain it has to borrow colors that mean something else.'
+}
+const lights={day:['day','sun'],dusk:['dusk','fair'],night:['night','sun'],rain:['day','rain']}
+const [a,b,c,d]=location.hash.slice(1).split('-'),now={look:how[a]?a:'paint',place:['dock','lake','town'].includes(b)?b:'dock',year:+(c||1),light:lights[d]?d:'day'}
+let before='today'
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(again){
+  for(const key of ['look','place','year','light'])press(`[data-${key}]`,e=>e.dataset[key]===String(now[key]))
+  $('how').textContent=how[now.look]
+  history.replaceState(null,'','#'+[now.look,now.place,now.year,now.light].join('-'))
+  if(again){const [hour,sky]=lights[now.light];study().set({place:now.place,year:now.year,hour,sky})}
+  study().look(now.look)
+  $('tones').innerHTML=now.look==='today'?'':study().colors(now.look).map(c=>`<i style="background:${c}"></i>`).join('')
+  frame.contentWindow.focus()
+}
+const flip=e=>{if(e.key!=='l'&&e.key!=='L')return;const to=now.look==='today'?before==='today'?'paint':before:'today';before=now.look;now.look=to;show(false)}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const data=e.target.closest('button')?.dataset;if(!data)return
+    const [key,value]=Object.entries(data)[0]
+    if(key==='look')before=now.look
+    now[key]=key==='year'?+value:value
+    show(key!=='look')
+  })
+  addEventListener('keydown',flip);frame.contentWindow.addEventListener('keydown',flip)
+  show(true)
+},50)
+</script>
+</body>
+</html>
