@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Talk to Otis and Fen</title>
+<style>
+@font-face{font-family:Minnow;src:url(MinnowSans-Medium.ttf)}
+:root{--px:2px;--ink:#2b2436;--sea:#147668}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#173954 url(dock.png) 50% 100%/calc(280*var(--px)) auto no-repeat;image-rendering:pixelated;overflow:hidden;cursor:pointer;font-family:Minnow,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
+body[data-who=fen]{background-image:url(porch.png);background-size:calc(240*var(--px)) auto}
+[hidden]{display:none!important}
+#box{position:fixed;left:50%;bottom:calc(4*var(--px));translate:-50% 0;width:calc(204*var(--px));min-height:calc(50*var(--px));padding:calc(1*var(--px)) calc(3*var(--px)) calc(1*var(--px)) calc(1*var(--px));display:flex;gap:calc(6*var(--px));background:#ffdd8c;border:calc(1*var(--px)) solid var(--ink);border-radius:calc(1*var(--px));box-shadow:inset 0 calc(-1*var(--px)) #d9a35c;font-size:calc(9*var(--px));line-height:1.25}
+#box>div{flex:1;display:flex;flex-direction:column}
+#face{flex:none;width:calc(48*var(--px));height:calc(48*var(--px));background:url(talk-otis.png) 0 0/calc(144*var(--px)) auto no-repeat #8cc3cc;outline:calc(1*var(--px)) solid var(--ink)}
+[data-who=fen] #face{background-image:url(talk-fen.png);background-color:#b7cf9a}
+.aback #face{animation:hop .26s steps(4)}
+@keyframes hop{40%{translate:0 calc(-3*var(--px))}}
+#face[hidden]+div{padding-left:calc(5*var(--px))}
+#name{font-size:calc(8*var(--px));color:var(--sea);line-height:1.2}
+#box p{margin:0;flex:1}
+#rest{visibility:hidden}
+#aloud{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#says{display:flex;gap:calc(3*var(--px));visibility:hidden;padding-bottom:calc(2*var(--px))}
+.said #says{visibility:visible}
+#on{align-self:end;visibility:hidden;color:var(--sea);line-height:1;height:calc(9*var(--px));animation:on .8s steps(2) infinite}
+.said #on{visibility:visible}
+@keyframes on{50%{translate:calc(1*var(--px)) 0}}
+button{font:calc(8*var(--px))/1.1 Minnow,sans-serif;color:var(--ink);background:#ffc24a;border:calc(1*var(--px)) solid var(--ink);border-radius:calc(1*var(--px));padding:calc(2*var(--px));white-space:nowrap;cursor:pointer}
+button:is(:hover,:focus-visible){background:#ffe07f;outline:0}
+#sound{position:fixed;right:calc(3*var(--px));top:calc(3*var(--px));font-size:max(12px,calc(6*var(--px)))}
+#wants{position:fixed;left:50%;bottom:calc(20*var(--px));translate:-50% 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<body>
+<div id="box" hidden><i id="face" aria-hidden="true"></i><div><span id="name"></span><p aria-hidden="true"><span id="now"></span><span id="rest"></span></p><span id="aloud" aria-live="polite"></span><span id="says"></span><b id="on">▸</b></div></div>
+<button id="wants">Click to talk</button>
+<button id="sound" aria-pressed="true">Sound on</button>
+<script type="module" src="talk.js"></script>
