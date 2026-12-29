@@ -1,4 +1,5 @@
 [
+{"id":"guide-look","state":"look","when":"2026-12-29T19:39:23.442Z","title":"The look guide","line":"Which of these rules are right? Ten are still proposals, and so are the 16 colors.","page":"index.html#guide/look"},
 {"id":"look","state":"look","when":"2026-12-29T19:38:15.516Z","title":"One look for the whole game","line":"Should every dot be one of the 16 colors, or should light tint them? Press L to flip between today and the new look.","page":"play/look.html","cover":"clips/look.jpg","video":"clips/look.mp4"},
 {"id":"guide-feel","state":"look","when":"2026-12-29T19:29:18.390Z","title":"The feel guide","line":"Which of the nine proposals should become rules? Press or play the right and wrong examples.","page":"index.html#guide/feel"},
 {"id":"guide-sound","state":"look","when":"2026-12-29T19:20:04.547Z","title":"The sound guide","line":"Do these rules and examples say how the game should sound? What would you change?","page":"index.html#guide/sound"},
