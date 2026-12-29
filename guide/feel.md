@@ -4,6 +4,8 @@
 
 Approved 29 December
 
+A quiet way down, then a loud finish. The examples you can press are small sketches with the game's own pictures. The clips are the game itself, before and after a change.
+
 ## Rules
 
 ### Answer every action in layers
@@ -14,24 +16,150 @@ A catch flashes, pops and thunks. The line snaps on the way up, a big fish freez
 ### Follow The Art of Screenshake
 Approved 29 December
 
-Stay close to the talk. Go through it one technique at a time and try each one here.
+Stay close to the talk. Go through it one technique at a time and try each one here. The list below says where each of the 30 stands.
+
+- Right: "Add the pale flash alone, film it, then decide."
+- Wrong: "Add ten effects at once and see if it feels better."
+
+### Throw water outward
+Approved 26 December
+
+A splash opens to the sides and falls apart into drops. It never stands up in bars.
+
+- Right: [A splash that opens like a crown, at half speed](feel/splash-right.mp4)
+- Wrong: [Upright bars, as it used to be, at half speed](feel/splash-wrong.mp4)
+
+### Bring in one new thing at a time
+Approved 24 December
+
+The first trips stay slow, and each adds a single new thing.
+
+- Right: "Trip 2: a perk. Trip 3: gear. Trip 5: a chest."
+- Wrong: "Trip 1: a perk, gear, a chest and a tour of the house."
+
+### Keep the marker steady
+Approved 23 December
+
+The marker takes the same time at any depth. An upgrade may speed up what comes after the click, never the marker.
+
+- Right: [Two depths, one speed](feel/try.html#steady)
+- Wrong: [The deeper line rushes past](feel/try.html#rushed)
+
+### Let a reward wait for a click
+Approved 23 December
+
+What you found stays open until you pick it up. Nothing you earned leaves by itself.
+
+- Right: [The chest waits until you take it all, with the wait cut short](feel/reward-right.mp4)
+- Wrong: [It all flies off before you could look, cut together to show it](feel/reward-wrong.mp4)
 
 ### Celebrate once, then let go
 Approved 22 December
 
 One celebration for a whole net. The next cast is ready at once.
 
+- Right: [One splash and one price for twelve fish](feel/try.html#one)
+- Wrong: [Every fish celebrates for itself](feel/try.html#each)
+
+### Move the view in one glide
+Approved 22 December
+
+The water stays under the boat all the way from the dock to the lake and back. No cut, no empty water and no long turn.
+
+- Right: [The view opens as the boat leaves](feel/glide-right.mp4)
+- Wrong: [A cut from the dock to the lake, made to show it](feel/glide-wrong.mp4)
+
+### Move on the very next frame
+Proposal
+
+Something changes in the first frame after a press, even if the rest takes its time. That is 17 ms at 60 frames a second.
+
+- Right: [The fish answers at once](feel/try.html#now)
+- Wrong: [The same answer, 150 ms late](feel/try.html#late)
+
+### Let the weight decide
+Proposal
+
+One number from 0 to 1 says how heavy a catch is. The splash, the sound, the pause and the boat all go by it, and nothing else keeps a scale of its own.
+
+- Right: [A tap for a small fish, a thump for a big one](feel/try.html#weight)
+- Wrong: [Both get everything](feel/try.html#same)
+
+### Save the big effects
+Proposal
+
+Late in the game every net is heavy. The pause and the push are for a catch that beats the last few, and the others keep a softer thunk.
+
+- Right: [Two ordinary nets, then one that stands out](feel/try.html#earned)
+- Wrong: [The same thump three times](feel/try.html#always)
+
 ### Keep it gentle
 Proposal
 
-The talk was made for loud action games, and this is a cozy one. No screen shake on every catch. Where the two pull apart, a gentle and a strong version are compared side by side.
+The talk was made for loud action games, and this is a cozy one. One small push of the view does more than a shake. Where the two pull apart, a gentle and a strong version are compared side by side. Reduced motion in Settings turns the flash, the pause and the push off.
+
+- Right: [One push, then still](feel/try.html#push)
+- Wrong: [A shake on every catch](feel/try.html#shake)
+
+### Never pause while the marker moves
+Proposal
+
+A pause belongs after the click. It never touches the timing of a lift and never delays the next cast.
+
+- Right: [The marker runs through](feel/try.html#smooth)
+- Wrong: [Two short stops on the way up](feel/try.html#stuck)
+
+### Show one big message at a time
+Proposal
+
+The next one waits its turn. Small numbers have one place beside the line, and the next lift replaces them.
+
+- Right: [A first trip: one price, then the next cast](feel/message-right.mp4)
+- Wrong: [Late in the first season: eight messages for one lift](feel/message-wrong.mp4)
+
+### Let money travel
+Proposal
+
+Gold counts up or down and never jumps. Coins fly to what you bought, it reacts when they land, and the next trip shows what changed.
+
+- Right: [Coins fly over and the island jumps](feel/try.html#count)
+- Wrong: [Today: the number is simply another one](feel/buy-wrong.mp4)
+
+### Stay quiet on the way down
+Proposal
+
+Nothing pops or celebrates while the line sinks. The quiet is what makes the catch loud.
+
+- Right: [Only the line and the water](feel/quiet-right.mp4)
+- Wrong: [The last lift is still cheering while the line sinks](feel/quiet-wrong.mp4)
 
 ### Keep the single pull
 Proposal
 
 Skill comes from the timing of one pull. A second pull was tried and taken out, because it didn't say what was happening.
 
+- Right: [One pull, one catch](feel/pull-right.mp4)
+- Wrong: [The fish digs in and has to be hooked again](feel/pull-wrong.mp4)
+
+## What a catch earns, still a proposal
+
+- One small fish: no pause, the view stays still, a short dry knock.
+- A few fish or a middling one: a pause of up to 30 ms, and the boat dips a little.
+- A big fish or a full net: 30 to 50 ms, the boat dips more and the view moves by a pixel.
+- A record or the event of a trip: 50 to 70 ms, one push of the view, and the music steps back.
+
+## The Art of Screenshake, one by one
+
+- Already here: one pull for each catch, a quick next cast, a lake full of fish, a view that glides, a tiny pause on impact, and Feeding Frenzy as the big gun.
+- To add at the bite: a pale fish for one or two frames, a jerk on the line, neighbors that scatter, a rod that lags and springs back.
+- To add at the surface: one bright frame, a catch drawn a little larger, a splash by weight, a view that leans the way the hook is going.
+- To add on deck: drops, a haul that piles up, planks that stay wet, foam and scales that fade over 2 or 3 seconds.
+- To add everywhere: a sound for every moment, more bass, small differences in pitch and arc, a rare surprise, bigger effects for records only, and a sale that changes something you can see in town.
+- To compare, gentle and strong: the shake, the push of the view and the dip of the boat.
+- Not for this game: sideways steps, faster fish and still more fish. They would change the controls or the difficulty.
+
 ## References
 
 - Ridiculous Fishing: animation, sound and art that feel satisfying and responsive. The big moment is when the catch leaves the water.
+- Ridiculous Fishing, timed: the fish turns white in the first frame of a bite and bursts in the second. The boat slides into view a second before the surface, and foam stands for half a second.
 - The Art of Screenshake, a talk by Jan Willem Nijman of Vlambeer: start from something flat and add one small answer at a time.

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try it by hand</title>
+<style>
+@font-face{font-family:Minnow;font-weight:700;src:url(MinnowSans-Bold.ttf)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#173954;overflow:hidden}
+body{display:grid;place-items:center;font:700 18px/1 Minnow,sans-serif;font-variant-ligatures:none}
+main{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9}
+canvas{display:block;width:100%;height:100%}
+nav{position:absolute;right:3%;bottom:4%;display:flex;gap:8px}
+button{font:inherit;color:#30243c;background:#fcd98a;border:3px solid #30243c;border-bottom-width:6px;border-radius:7px;padding:9px 14px 8px;cursor:pointer}
+button:active{border-bottom-width:3px;margin-top:3px}
+button:focus-visible{outline:3px solid #fff0c9}
+button:disabled{opacity:.45;cursor:default}
+</style>
+<main><canvas width="640" height="360" aria-hidden="true"></canvas><nav></nav></main>
+<script type="module" src="try.mjs"></script>
+</html>
