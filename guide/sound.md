@@ -4,7 +4,7 @@
 
 Approved 29 December
 
-A starting direction, which can still change once it has been heard in the game.
+A starting direction, which can still change once it has been heard in the game. The core of a trip comes first: the cast, the bite, the reel-up and the catch. Menus, upgrades and bosses follow in the same character.
 
 ## Rules
 
@@ -13,20 +13,40 @@ Approved 29 December
 
 An impact should be felt as well as heard. Nothing that lands may sound tinny.
 
+- Right: [A huge fish lands with weight](sound/thump-right.m4a)
+- Wrong: [The same fish before, a knock with no low end](sound/thump-wrong.m4a)
+- Check: python lab/listen/weigh.py
+
 ### Build a hit from three layers
 Approved 29 December
 
 A deep thump, a crisp top and a touch of saturation.
 
+- Right: [The thump, the body and the top, then all together](sound/layers-right.m4a)
+- Wrong: [Only the top](sound/layers-wrong.m4a)
+
 ### Land the sound with the picture
 Approved 29 December
 
-The sound, the flash and the short freeze all fall on the same frame.
+The sound, the flash and the short freeze belong to one moment. The thunk falls as the fish hits the boards.
+
+- Check: node --test game/tests/impact.test.ts
+
+### Never play the same sound twice in a row
+Approved 29 December
+
+A little randomness, so nothing repeats exactly.
+
+- Right: [Five bites](sound/repeat-right.m4a)
+- Wrong: [One bite five times](sound/repeat-wrong.m4a)
 
 ### Let single catches pop over one quiet reel
 Approved 22 December
 
 Check a fast net haul with the music on.
+
+- Right: [Full nets, one after another](sound/busy-right.m4a)
+- Wrong: [Every fish of a net at full weight](sound/busy-wrong.m4a)
 
 ### Make the purse a soft bag of coins
 Approved 22 December
@@ -38,7 +58,62 @@ Approved 24 December
 
 The deeper the hook, the duller the world above it sounds.
 
+### Let the weight decide
+Proposal
+
+A small fish is a short dry knock, a middling one has some body, and a huge one or a full net gets everything. Sound and picture go by the same number.
+
+- Right: [A small, a middling and a huge catch](sound/weight-right.m4a)
+- Wrong: [Any catch, as it was before](sound/weight-wrong.m4a)
+
+### Save the deepest thump for a catch that stands out
+Proposal
+
+Late in a season every net is full. Only a catch heavier than most of the last few gets the whole deep layer, and the music steps back for a moment. The rest keep the thunk, softer.
+
+- Check: node --test game/tests/sound.test.ts
+
+### Keep the bass on small speakers
+Proposal
+
+A laptop plays little below 200 Hz, so a hit needs overtones and a body above that. No hit may lose more than 6 decibels there.
+
+- Right: [A thunk, then the same on a laptop speaker](sound/laptop-right.m4a)
+- Wrong: [A bare low tone, then the same on a laptop speaker](sound/laptop-wrong.m4a)
+- Check: python lab/listen/weigh.py
+
+### Make it from wood, rope, water, skin and coins
+Proposal
+
+It all happens on an old boat. Low tones may sit under a hit, but nothing should sound like a synthesizer, a laser or a film trailer.
+
+- Right: "A boot on a plank, a hand drum, a rope pulled tight"
+- Wrong: "A zap, a riser, a cinematic boom"
+
+### Never make sound the only way to know
+Proposal
+
+Everything heard can also be seen, so the game plays as well with the sound off.
+
+## Characters
+
+- Deck: boots on a wooden deck, dry, woody and short. Recommended, and what the examples above use.
+- Drum: a ship's drum, round and deep, with a longer tail.
+- Crunch: a drop into the deep with a gritty edge.
+- Still open: one of them is picked for the cast, the bite, the reel-up and the catch, on the page called Thunks.
+
+## Measures, all proposed
+
+- A hit: at least 38 percent of it below 150 Hz, and there within 8 thousandths of a second.
+- Takes: two to five of every sound that repeats, each a little higher, lower, louder or softer than the last.
+- The surface: only a wet burst there, so the weight comes once, on the boards.
+- A small catch: about as loud as the music around it.
+- A huge catch: 5 decibels above a small one.
+- Fast fishing: up to 4 decibels softer as catches pile up, and five thuds at most for one lift.
+- The music: at most 3 decibels softer under a heavy catch, for a fifth of a second.
+
 ## References
 
-- Ridiculous Fishing: punchy, bassy sound for every action.
+- Ridiculous Fishing: a quiet way down, then a loud finish, and a bassy sound for every action.
 - Hades: hits with a little crunch, on the same frame as a tiny freeze.
+- The Art of Screenshake: more bass, and a little randomness so nothing repeats exactly.
