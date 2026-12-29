@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New music, same trip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="listen/listen.css">
+<style>
+video{display:block;width:100%;aspect-ratio:1440/862;background:#07182e;margin:12px 0}
+main{padding-bottom:40px}#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+</style>
+</head>
+<body>
+<main>
+<h1>New music, same trip</h1>
+<p>Press a name while it plays and the music changes on the spot. The trip and its sound effects are the same in all four.</p>
+<video id="film" controls playsinline preload="auto" src="music/boots.mp4"></video>
+<div id="pick" class="group">
+<button data-film="today">Today</button>
+<button data-film="boots" aria-pressed="true">Boots on the Boards</button>
+<button data-film="tide">Harbor Slow</button>
+<button data-film="lamp">What the Lamp Sees</button>
+</div>
+<p id="about" aria-live="polite" style="margin-top:12px"></p>
+<h2>What to listen for</h2>
+<p>The boxes under the picture light up as parts of the song join in: more as the hook sinks, the last ones near the bottom, and the most after a big catch. The song also strikes its own chord at the moment a fish hits the boards.</p>
+<p class="soft">Samples only, by a simulated player. Nobody has listened to them yet, only measured them. All of the music, today’s included, is 8 decibels lower against the effects than in version 0.2.22.</p>
+<details><summary>Where the sounds come from</summary>
+<p>Written for this game and played by Walzer with recorded instruments: the Versilian Community Sample Library (CC0 1.0), FluidR3 GM (MIT) and Walzer’s own set (MIT).</p></details>
+</main>
+<script type="module">
+const film=document.querySelector('#film'),about=document.querySelector('#about'),buttons=[...document.querySelectorAll('[data-film]')]
+const said={today:'First Cast, the song the lake has now. It is one song all the way through.',boots:'Boots, a hand drum and a gritty guitar, like a shanty on deck. Low voices hum at the bottom, and accordion, claps and a crew join in on a big catch.',tide:'A lazy bass and off-beat guitar, with echoes. Thumb piano on the way down, and harmonica and trombones on a big catch.',lamp:'A quiet harp and long low notes, closest to the story. A slow heartbeat and a choir wait at the bottom, and a horn and bells answer a big catch.'}
+let on='boots';about.textContent=said[on]
+for(const b of buttons)b.onclick=()=>{
+  if(b.dataset.film===on)return void film.play()
+  const at=film.ended?0:film.currentTime
+  on=b.dataset.film;for(const x of buttons)x.setAttribute('aria-pressed',x===b)
+  about.textContent=said[on];film.src='music/'+on+'.mp4'
+  film.addEventListener('loadedmetadata',()=>{film.currentTime=at},{once:true})
+  film.play().catch(()=>{}) // a browser may want another press
+}
+</script>
+</body>
+</html>
