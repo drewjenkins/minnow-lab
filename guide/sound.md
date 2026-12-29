@@ -48,6 +48,15 @@ Check a fast net haul with the music on.
 - Right: [Full nets, one after another](sound/busy-right.m4a)
 - Wrong: [Every fish of a net at full weight](sound/busy-wrong.m4a)
 
+### Keep the music under the effects
+Approved 29 December
+
+What the player does is always heard over the song.
+
+- Right: [A trip with the music under it](sound/music-right.m4a)
+- Wrong: [The same trip with the music over it](sound/music-wrong.m4a)
+- Check: lab/listen/balance.py
+
 ### Make the purse a soft bag of coins
 Approved 22 December
 
@@ -107,10 +116,10 @@ Everything heard can also be seen, so the game plays as well with the sound off.
 - A hit: at least 38 percent of it below 150 Hz, and there within 8 thousandths of a second.
 - Takes: two to five of every sound that repeats, each a little higher, lower, louder or softer than the last.
 - The surface: only a wet burst there, so the weight comes once, on the boards.
-- A small catch: about as loud as the music around it.
+- The music: 5 to 7 decibels under everything else on average, so a hit stands about 10 above it.
 - A huge catch: 5 decibels above a small one.
 - Fast fishing: up to 4 decibels softer as catches pile up, and five thuds at most for one lift.
-- The music: at most 3 decibels softer under a heavy catch, for a fifth of a second.
+- Under a heavy catch: the music steps back 3 decibels more, for a fifth of a second.
 
 ## References
 
