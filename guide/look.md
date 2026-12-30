@@ -34,6 +34,23 @@ Weather does not turn from one moment to the next. A scene that ends in a storm 
 - Right: [It rains from the start, and the storm closes in on the way home](look/build-right.mp4)
 - Wrong: [A sunset that is a stormy night two seconds later](look/build-wrong.mp4)
 
+### Light every place the way the storm is lit
+Approved 30 December
+
+Five things do it, in every hour, weather and season. The sun, the moon and each lamp lie on the tops of the swells. Their light falls on planks, stones, people, boats and fish, and draws a thin line along the edges that look at it. Every weather has a sky of its own. Mist and rays hang in the air and under water. One wind moves the water, the trees, the rain and the boat. A glow that only lies on top of the picture does none of this.
+
+- Right: [The town at night: each lamp lights the wall, the street and the people under it](look/lit-right.mp4)
+- Wrong: [The same street with a round glow laid over each lamp](look/lit-wrong.mp4)
+- Check: npm run bench in game, with a full lake
+
+### Keep days bright, down to the bed of the lake
+Proposal
+
+By day the water is blue all the way down and fish keep nearly all of their color. The dark belongs to the night and to deep water.
+
+- Right: [Shafts of light in blue water, and an orange fish that is still orange](look/lake-right.png)
+- Wrong: [The same moment with the lake almost navy: the orange fish has gone brown](look/lake-wrong.png)
+
 ### Take every color from one palette
 Approved 29 December
 
