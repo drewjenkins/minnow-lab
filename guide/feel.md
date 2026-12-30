@@ -8,6 +8,16 @@ A quiet way down, then a loud finish. The examples you can press are small sketc
 
 ## Rules
 
+### Keep it gentle
+Approved 30 December
+
+The talk was made for loud action games, and this is a cozy one. A big catch stops the picture for 70 ms at most and pushes the view once, by 2 pixels at most. The boat dips by a few pixels, and nothing shakes. A stronger version was built and turned down.
+
+- Right: [Gentle: a short stop, one small push, then still](feel/layers-right.mp4)
+- Wrong: [Too strong: a stop of 110 ms, a push of 6 pixels and twice the water](feel/strong-wrong.mp4)
+- Right: [One push, then still](feel/try.html#push)
+- Wrong: [A shake on every catch](feel/try.html#shake)
+
 ### Answer every action in layers
 Approved 29 December
 
@@ -100,14 +110,6 @@ Late in the game every net is heavy. The pause and the push are for a catch that
 - Right: [Two ordinary nets, then one that stands out](feel/try.html#earned)
 - Wrong: [The same thump three times](feel/try.html#always)
 
-### Keep it gentle
-Proposal
-
-The talk was made for loud action games, and this is a cozy one. One small push of the view does more than a shake. Where the two pull apart, a gentle and a strong version are compared side by side. Reduced motion in Settings turns the flash, the pause and the push off.
-
-- Right: [One push, then still](feel/try.html#push)
-- Wrong: [A shake on every catch](feel/try.html#shake)
-
 ### Never pause while the marker moves
 Proposal
 
@@ -148,7 +150,7 @@ Skill comes from the timing of one pull. A second pull was tried and taken out, 
 - Right: [One pull, one catch](feel/pull-right.mp4)
 - Wrong: [The fish digs in and has to be hooked again](feel/pull-wrong.mp4)
 
-## What a catch earns, still a proposal
+## What a catch earns, approved 30 December
 
 - One small fish: no pause, the view stays still, a short dry knock.
 - A few fish or a middling one: no pause yet, and the boat dips a little.
@@ -160,11 +162,12 @@ Skill comes from the timing of one pull. A second pull was tried and taken out, 
 ## The Art of Screenshake, one by one
 
 - Already here: one pull for each catch, a quick next cast, a lake full of fish, a view that glides, a tiny pause on impact, and Feeding Frenzy as the big gun.
-- To add at the bite: a pale fish for one or two frames, a jerk on the line, neighbors that scatter, a rod that lags and springs back.
-- To add at the surface: one bright frame, a catch drawn a little larger, a splash by weight, a view that leans the way the hook is going.
-- To add on deck: drops, a haul that piles up, planks that stay wet, foam and scales that fade over 2 or 3 seconds.
+- Added at the bite on 29 December: a white fish for two frames, a line that snaps straight, neighbors that start back, a rod that kicks.
+- Added at the surface: two white frames, a catch drawn a little larger, a splash by weight, a view that leans after a big fish.
+- Added on deck: drops, a haul that piles up at the bow, a rail that stays wet, and foam that fades over a few seconds.
 - To add everywhere: a sound for every moment, more bass, small differences in pitch and arc, a rare surprise, bigger effects for records only, and a sale that changes something you can see in town.
-- To compare, gentle and strong: the shake, the push of the view and the dip of the boat.
+- Compared and settled: a gentle push, dip and pause, and no shake.
+- For players who want less: Reduced motion in Settings turns the flash, the pause and the push off.
 - Not for this game: sideways steps, faster fish and still more fish. They would change the controls or the difficulty.
 
 ## References
