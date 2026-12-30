@@ -4,7 +4,7 @@
 
 Approved 29 December
 
-Otis and Fen are the first two written this way, and they are what everybody else is measured by. Click a page below to talk to them.
+Otis and Fen are the first two written this way, and they are what everybody else is measured by. Click a picture below to talk to them, and open one to meet the crew, the town and Maren.
 
 ## Rules
 
@@ -57,6 +57,12 @@ You should know who is talking with the name covered. The list below says how ea
 
 - Right: "Keep your gold! It only melts into more gold."
 - Wrong: "Sorry, I don’t accept gold here. Please bring me shells."
+- Right: [Pip has a name for every fish](dialogue/talk.html#pip-gary)
+- Wrong: "I like to give the fish names."
+- Right: [Bea makes a list](dialogue/talk.html#bea-list)
+- Wrong: "I have a lot to do today, and a seagull annoyed me."
+- Right: [Finn has a story](dialogue/talk.html#finn-inside)
+- Wrong: "I once caught a very big fish, but it got away."
 
 ### Show kindness by what somebody noticed
 Proposal
@@ -116,11 +122,11 @@ People who live by the water don’t talk about it all day.
 
 - Otis, the merchant: Few words, short sentences, never an exclamation mark. He counts everything and gives exact change. People take him for a captain, but the hat came with the stall. His voice is a knuckle on wood.
 - Fen, the glassmaker: Hasn’t had a visitor in a while, so it all comes out at once, and then the manners. Nothing is ever broken, it is only in more pieces. The voice is a tap on a bottle.
-- Pip, on the crew: Asks one question too many, and answers it herself. Has a name for every fish, and it is usually Gary.
-- Bea, on the crew: Makes lists out loud. The third thing on the list is never like the first two.
-- Finn, on the crew: Tells the story of a very big fish. It grows by a hand each time, and he stops when somebody mentions lunch.
-- Maren, on the lightship: Talks as if over a radio, one message at a time, and says “over” when nobody is there.
-- People in town: Each wants one small thing, and is sure that everybody else wants it too.
+- Pip, on the crew: Asks one question too many, and answers it herself. Has a name for every fish, and it is usually Gary. The voice is a plucked comb.
+- Bea, on the crew: Makes lists out loud. The third thing on the list is never like the first two. Never an exclamation mark. The voice is a pencil dropped on the planks.
+- Finn, on the crew: Tells the story of a very big fish. It grows by a hand each time, and he stops when somebody mentions lunch. The voice is a knock on the lid of a chest.
+- Maren, on the lightship: Talks as if over a radio, one message at a time, and says “over” when nobody is there. The voice is a foghorn that has got very small.
+- People in town: Each wants one small thing, and is sure that everybody else wants it too. Nobody has told us their names, so the box says what they are up to. They share a spoon on a mug, higher or lower.
 - The cat: Says nothing. Other people tell you what it meant.
 
 ## References
