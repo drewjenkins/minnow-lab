@@ -4,7 +4,7 @@
 
 Approved 29 December
 
-A starting direction, which can still change once it has been heard in the game. The core of a trip comes first: the cast, the bite, the reel-up and the catch. Menus, upgrades and bosses follow in the same character.
+The core of a trip came first: the cast, the bite, the reel-up and the catch. Everything else follows in the same character, which is called Deck.
 
 ## Rules
 
@@ -16,6 +16,14 @@ An impact should be felt as well as heard. Nothing that lands may sound tinny.
 - Right: [A huge fish lands with weight](sound/thump-right.m4a)
 - Wrong: [The same fish before, a knock with no low end](sound/thump-wrong.m4a)
 - Check: python lab/listen/weigh.py
+
+### Make it sound like boots on a wooden deck
+Approved 30 December
+
+Dry, woody and short. It was picked for the cast, the bite, the reel-up and the catch, over a round ship's drum and a gritty drop into the deep.
+
+- Right: [A small, a middling and a huge catch](sound/weight-right.m4a)
+- Wrong: "A long boom, or a buzz that hides the wood"
 
 ### Build a hit from three layers
 Approved 29 December
@@ -56,14 +64,6 @@ What the player does is always heard over the song.
 - Right: [A trip with the music under it](sound/music-right.m4a)
 - Wrong: [The same trip with the music over it](sound/music-wrong.m4a)
 - Check: lab/listen/balance.py
-
-### Let the song follow the trip
-Approved 30 December
-
-Songs come in layers, and the layers belong to what happens. More of the song joins in as the hook sinks, and the fullest part comes with a big catch. The song strikes the chord it is on just as a catch hits the boards.
-
-- Right: "Boots on the Boards, the lake's song in the first season"
-- Wrong: "One recording that plays the same whatever you do"
 
 ### Make the purse a soft bag of coins
 Approved 22 December
@@ -112,12 +112,13 @@ Proposal
 
 Everything heard can also be seen, so the game plays as well with the sound off.
 
-## Characters
+## What things sound like, all proposed
 
-- Deck: boots on a wooden deck, dry, woody and short. Recommended, and what the examples above use.
-- Drum: a ship's drum, round and deep, with a longer tail.
-- Crunch: a drop into the deep with a gritty edge.
-- Still open: one of them is picked for the cast, the bite, the reel-up and the catch, on the page called Thunks.
+- A boot on the boards: the heel first, then the toe. On the path it is higher and softer.
+- A coin: a small knock on wood that rings for a moment. Several in a row climb a little.
+- A purse: a soft bag of coins, with a thunk under it as it comes down.
+- What can't be had: two dull knocks on a lid that stays shut, while the button shakes its head.
+- A fish handed over: the thunk of a catch, small and higher.
 
 ## Measures, all proposed
 
