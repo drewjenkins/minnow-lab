@@ -1,8 +1,8 @@
 [
+{"id":"guide-dialogue","state":"decided","when":"2026-12-30T14:47:31.374Z","title":"The dialogue guide","line":"Otis and Fen set the tone for everybody who talks","page":"index.html#guide/dialogue"},
 {"id":"guide-look","state":"look","when":"2026-12-29T21:45:11.354Z","title":"The look guide","line":"Which of these rules are right? Eight are still proposals. The 32 colors are settled.","page":"index.html#guide/look"},
 {"id":"look","state":"decided","when":"2026-12-29T21:45:08.322Z","title":"One look for the whole game","line":"32 colors, with light on top. The game is being repainted in them now, and a video comes before anything changes.","page":"play/look.html","cover":"clips/look.jpg","video":"clips/look.mp4"},
 {"id":"music-layers","state":"look","when":"2026-12-29T21:01:30.407Z","title":"New music, three directions","line":"Which one feels most like In the Hold? Press a name while it plays and the music changes on the spot.","page":"play/newmusic.html"},
-{"id":"guide-dialogue","state":"look","when":"2026-12-29T19:49:09.439Z","title":"The dialogue guide","line":"Talk to Otis and Fen. Does this sound like the people in your game?","page":"index.html#guide/dialogue"},
 {"id":"guide-feel","state":"look","when":"2026-12-29T19:29:18.390Z","title":"The feel guide","line":"Which of the nine proposals should become rules? Press or play the right and wrong examples.","page":"index.html#guide/feel"},
 {"id":"guide-sound","state":"look","when":"2026-12-29T19:20:04.547Z","title":"The sound guide","line":"Do these rules and examples say how the game should sound? What would you change?","page":"index.html#guide/sound"},
 {"id":"thunks","state":"look","when":"2026-12-29T19:19:00.493Z","title":"Thunks: deeper sounds for the catch","line":"Which sound do you like for the cast, the bite, the reel-up and the catch: Deck, Drum or Crunch?","page":"play/thunks.html"},
