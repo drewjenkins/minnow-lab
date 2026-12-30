@@ -1,9 +1,9 @@
 [
+{"id":"music-layers","state":"decided","when":"2026-12-30T15:00:52.312Z","title":"New music, three directions","line":"Andrew picked Boots on the Boards. It is a full song now, for the first season's lake.","page":"play/newmusic.html"},
 {"id":"guide-sound","state":"look","when":"2026-12-30T14:52:57.823Z","title":"The sound guide","line":"Deck is settled. Which of the five proposals should become rules?","page":"index.html#guide/sound"},
 {"id":"thunks","state":"decided","when":"2026-12-30T14:52:28.883Z","title":"Thunks: deeper sounds for the catch","line":"Deck, boots on a wooden deck, is the sound of the cast, the bite, the reel-up and the catch.","page":"play/thunks.html"},
 {"id":"look","state":"decided","when":"2026-12-30T14:49:55.614Z","title":"One look for the whole game","line":"32 colors, with light on top. You said yes after the video, so they go into the game next.","page":"play/look.html","cover":"clips/look.jpg","video":"clips/look.mp4"},
 {"id":"big-catch","state":"decided","when":"2026-12-30T14:49:50.956Z","title":"How strong a big catch feels","line":"Gentle: a short stop, one small push of the view, then still. The first two clips in the feel guide show it beside the strong one.","page":"index.html#guide/feel"},
-{"id":"music-layers","state":"decided","when":"2026-12-30T14:49:40.961Z","title":"New music, three directions","line":"Boots on the Boards is the one to start from. It is being written out into a full song for the game.","page":"play/newmusic.html"},
 {"id":"guide-feel","state":"look","when":"2026-12-30T14:49:36.359Z","title":"The feel guide","line":"Which of the eight proposals should become rules? Press or play the right and wrong examples.","page":"index.html#guide/feel"},
 {"id":"guide-dialogue","state":"decided","when":"2026-12-30T14:47:31.374Z","title":"The dialogue guide","line":"Otis and Fen set the tone for everybody who talks","page":"index.html#guide/dialogue"},
 {"id":"guide-look","state":"look","when":"2026-12-29T21:45:11.354Z","title":"The look guide","line":"Which of these rules are right? Eight are still proposals. The 32 colors are settled.","page":"index.html#guide/look"},
