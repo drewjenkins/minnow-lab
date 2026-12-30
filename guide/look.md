@@ -26,6 +26,14 @@ Clouds, mist, fog, light in the air, waves and ripples fade from one tone to the
 - Right: [Waves with lit tops that fade into the dark in dots](look/dither-right.mp4)
 - Wrong: [Flat water with loose dashes on it](look/dither-wrong.mp4)
 
+### Let the weather build
+Proposal
+
+Weather does not turn from one moment to the next. A scene that ends in a storm already starts in the rain, and the rest comes up over several seconds while something else happens. This began with a note on the opening: "Maybe we just start the game and it's doing this hard raining and you go out and catch your first fish. That way it's not so just harsh of a weather swap."
+
+- Right: [It rains from the start, and the storm closes in on the way home](look/build-right.mp4)
+- Wrong: [A sunset that is a stormy night two seconds later](look/build-wrong.mp4)
+
 ### Take every color from one palette
 Approved 29 December
 
