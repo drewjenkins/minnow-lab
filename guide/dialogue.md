@@ -4,14 +4,14 @@
 
 Approved 29 December
 
-Otis and Fen are the first two written this way, and they are what everybody else is measured by. Click a picture below to talk to them, and open one to meet the crew, the town and Maren.
+Otis, Fen, the crew and the people in town are written this way, and they are what everybody new is measured by. Click a picture below to talk to them, and open one to meet the crew, the town and Maren.
 
 ## Rules
 
 ### Write the way people talk
 Approved 29 December
 
-It should sound like a conversation with somebody a bit odd, not like instructions.
+It should sound like a conversation with somebody a bit odd, not like instructions. A tidbit of playful sarcasm belongs in it.
 
 - Right: "One fish. I’ll get the small bag."
 - Wrong: "Sell your fish to earn gold!"
@@ -23,6 +23,20 @@ Their words, their pace, their portraits and their replies are the tone for the 
 
 - Right: [Otis and his hat](dialogue/talk.html#otis-hat)
 - Wrong: "Greetings, traveler! Welcome to my humble shop!"
+
+### Give each character a voice of their own
+Approved 30 December
+
+You should know who is talking with the name covered. The list below says how each of them talks.
+
+- Right: "Keep your gold! It only melts into more gold."
+- Wrong: "Sorry, I don’t accept gold here. Please bring me shells."
+- Right: [Pip has a name for every fish](dialogue/talk.html#pip-gary)
+- Wrong: "I like to give the fish names."
+- Right: [Bea makes a list](dialogue/talk.html#bea-list)
+- Wrong: "I have a lot to do today, and a seagull annoyed me."
+- Right: [Finn has a story](dialogue/talk.html#finn-inside)
+- Wrong: "I once caught a very big fish, but it got away."
 
 ### No voice acting
 Approved 22 December
@@ -49,20 +63,6 @@ Stop one line earlier than feels safe. Whoever talks is serious about it.
 
 - Right: "That cat isn’t mine." and then "It has a tab."
 - Wrong: "That cat isn’t mine, but it eats here so often that I had to open a tab for it, ha ha!"
-
-### Give each character a voice of their own
-Proposal
-
-You should know who is talking with the name covered. The list below says how each of them talks.
-
-- Right: "Keep your gold! It only melts into more gold."
-- Wrong: "Sorry, I don’t accept gold here. Please bring me shells."
-- Right: [Pip has a name for every fish](dialogue/talk.html#pip-gary)
-- Wrong: "I like to give the fish names."
-- Right: [Bea makes a list](dialogue/talk.html#bea-list)
-- Wrong: "I have a lot to do today, and a seagull annoyed me."
-- Right: [Finn has a story](dialogue/talk.html#finn-inside)
-- Wrong: "I once caught a very big fish, but it got away."
 
 ### Show kindness by what somebody noticed
 Proposal
@@ -115,8 +115,8 @@ People who live by the water don’t talk about it all day.
 
 ## Whose voice is approved
 
-- Approved 30 December: Otis and Fen.
-- Still proposals: Everybody else.
+- Approved 30 December: Otis, Fen, Pip, Bea, Finn and the people in town.
+- Still a proposal: Maren, who comes with the ocean.
 
 ## How everybody talks
 
