@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A storm night</title>
+<link rel="icon" href="storm/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(storm/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 170px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button#roll{color:#3a2410;background:#ffcf65;border-color:#ffe6a6;box-shadow:inset 0 -3px #b9822f}
+button:hover{filter:brightness(1.15)}
+button:focus-visible{outline:3px solid #ffefc3;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><button id="roll">Let the storm roll in</button>
+<div role="group" aria-label="Weather"><button data-storm="1">The storm</button><button data-storm="">A rainy night today</button></div>
+<div role="group" aria-label="Place"><button data-place="dock">Dock</button><button data-place="lake">Out on the lake</button></div>
+<div role="group" aria-label="How much color is left"><button data-drain="ours">Most color left</button><button data-drain="half">Half</button><button data-drain="one">Almost none</button></div>
+<button data-bare="" aria-pressed="false">Show the menus</button></nav>
+<div id="view"><iframe title="The dock on a storm night" allow="autoplay" src="storm/game.html"></iframe></div>
+<p id="how" aria-live="polite"></p>
+<p>This is the whole game, playable, on a made-up voyage with the great lamp lit. The sound starts with your first click. Nothing here is in the game or touches a save.</p>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow?.study
+const how={
+  ours:'The storm is dark, but the red of the tower and the green roof stay. Closest to the game as it is.',
+  half:'Half of the color is gone, so the lamp is the one bright, warm thing. The fish keep their colors, because you need to tell them apart.',
+  one:'Nearly everything is one cold blue, and only light has color. The strongest picture, and the furthest from the rest of the game.',
+  off:'A rainy night with the great lamp, as the game has it now.'
+}
+const [a,b]=location.hash.slice(1).split('-'),now={drain:how[a]&&a!=='off'?a:'half',place:b==='lake'?'lake':'dock',storm:true,bare:true}
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(){
+  press('[data-drain]',e=>now.storm&&e.dataset.drain===now.drain);press('[data-place]',e=>e.dataset.place===now.place);press('[data-storm]',e=>!!e.dataset.storm===now.storm);press('[data-bare]',()=>!now.bare)
+  document.querySelectorAll('[data-drain]').forEach(e=>e.disabled=!now.storm)
+  $('how').textContent=how[now.storm?now.drain:'off']
+  history.replaceState(null,'','#'+now.drain+'-'+now.place)
+}
+function roll(){Object.assign(now,{storm:true,place:'dock'});study().set({...now,hour:'dusk'},true);show()}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button');if(!button)return
+    study().sound()
+    const {drain,place,storm,bare}=button.dataset
+    if(button.id==='roll')roll()
+    else if(place){now.place=place;study().go(place)}
+    else if(storm!==undefined){now.storm=!!storm;study().set({...now,hour:'night'})}
+    else{if(drain)now.drain=drain;if(bare!==undefined)now.bare=!now.bare;study().look(now)}
+    show();frame.contentWindow.focus()
+  })
+  if(now.place==='lake')study().set({...now,hour:'night'});else roll()
+  show()
+},50)
+</script>
+</body>
+</html>
