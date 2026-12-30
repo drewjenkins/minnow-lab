@@ -1,5 +1,5 @@
 [
-{"id":"intro","state":"look","when":"2026-12-30T19:49:23.248Z","title":"The new-game intro","line":"It now rains hard from the start and the storm builds on the way home. Does the weather still change too suddenly anywhere?","page":"play/intro.html","cover":"clips/intro.jpg","video":"clips/intro.mp4"},
+{"id":"intro","state":"look","when":"2026-12-30T20:10:34.218Z","title":"The new-game intro","line":"It now rains hard from the start and the storm builds on the way home. Does the weather still change too suddenly anywhere?","page":"play/intro.html","cover":"clips/intro.jpg","video":"clips/intro.mp4"},
 {"id":"calm","state":"look","when":"2026-12-30T19:42:04.157Z","title":"Calm music trials","line":"Three calm, nostalgic trial tracks: which is closest to what you had in mind?","video":"clips/calm.mp4"},
 {"id":"gear","state":"decided","when":"2026-12-30T19:34:53.061Z","title":"Three ways to look through gear","line":"The lantern-lit wall becomes the gear page, and each piece gets one number that grows.","page":"play/gear.html","cover":"clips/gear.png","video":"clips/gear.mp4"},
 {"id":"moments","state":"decided","when":"2026-12-30T17:36:02.474Z","title":"Deck for the rest of the game","line":"The new sounds are better. The mix came next: waves in the background, nothing muffled where the view is under water.","page":"play/moments.html"},
