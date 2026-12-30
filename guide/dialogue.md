@@ -4,7 +4,7 @@
 
 Approved 29 December
 
-Otis and Fen are the first two written this way. Click a page below to talk to them.
+Otis and Fen are the first two written this way, and they are what everybody else is measured by. Click a page below to talk to them.
 
 ## Rules
 
@@ -15,6 +15,14 @@ It should sound like a conversation with somebody a bit odd, not like instructio
 
 - Right: "One fish. I’ll get the small bag."
 - Wrong: "Sell your fish to earn gold!"
+
+### Sound like Otis and Fen
+Approved 30 December
+
+Their words, their pace, their portraits and their replies are the tone for the whole game. Before a new character goes in, talk to these two and then read the new lines aloud.
+
+- Right: [Otis and his hat](dialogue/talk.html#otis-hat)
+- Wrong: "Greetings, traveler! Welcome to my humble shop!"
 
 ### No voice acting
 Approved 22 December
@@ -99,7 +107,12 @@ People who live by the water don’t talk about it all day.
 - Right: "The ice is free today."
 - Wrong: "Ahoy, matey! Fair winds to ye!"
 
-## How everybody talks, all still proposals
+## Whose voice is approved
+
+- Approved 30 December: Otis and Fen.
+- Still proposals: Everybody else.
+
+## How everybody talks
 
 - Otis, the merchant: Few words, short sentences, never an exclamation mark. He counts everything and gives exact change. People take him for a captain, but the hat came with the stall. His voice is a knuckle on wood.
 - Fen, the glassmaker: Hasn’t had a visitor in a while, so it all comes out at once, and then the manners. Nothing is ever broken, it is only in more pieces. The voice is a tap on a bottle.
