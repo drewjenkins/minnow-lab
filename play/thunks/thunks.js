@@ -1,6 +1,5 @@
 import {rows,styles,measured} from './rows.mjs'
-const $=id=>document.getElementById(id),key='minnow-lab-thunk-picks',best='deck',nameOf=id=>styles.find(s=>s.id===id).name
-let picks={};try{picks=JSON.parse(localStorage.getItem(key))??{}}catch{/* start with none */}
+const $=id=>document.getElementById(id),best='deck',nameOf=id=>styles.find(s=>s.id===id).name
 let audio=null,filters=null,show=null
 const make=(tag,props={},...inside)=>{const e=Object.assign(document.createElement(tag),props);e.append(...inside);return e}
 
@@ -12,22 +11,14 @@ for(const row of rows){
   row.film.onerror=()=>{if(show?.row===row)$('doing').textContent='Could not load. Press again.'}
   row.buttons=styles.map(s=>{const b=make('button',{textContent:s.name+(s.id===best?' ★':''),onclick:()=>press(row,s.id)});b.setAttribute('aria-label',`${row.title}: ${s.name}`);return b})
   const group=make('div',{className:'group'},...row.buttons)
-  if(row.pick){row.choose=make('button',{className:'pick',onclick(){const v=row.heard;if(!v)return;if(picks[row.pick]===v)delete picks[row.pick];else picks[row.pick]=v;try{localStorage.setItem(key,JSON.stringify(picks))}catch{/* lasts until the page closes */}paint()}});group.append(row.choose)}
-  $(row.pick?'picks':row.trip?'trips':'big').append(make('div',{className:'row film'},row.film,make('h3',{textContent:row.title}),make('p',{textContent:row.text}),group))
+  $(row.at).append(make('div',{className:'row film'},row.film,make('h3',{textContent:row.title}),make('p',{textContent:row.text}),group))
 }
 for(const [name,...cells] of measured)$('measured').append(make('tr',{},make('th',{textContent:name}),...cells.map(c=>make('td',{textContent:c}))))
 const switches=styles.map(s=>make('button',{textContent:s.name,onclick:()=>show&&begin(show.row,s.id,show.row.film.currentTime)}))
 $('versions').append(...switches)
 
 function paint(){
-  for(const row of rows){
-    row.buttons.forEach((b,i)=>b.setAttribute('aria-pressed',show?.row===row&&show.style===styles[i].id))
-    if(!row.pick)continue
-    const picked=picks[row.pick],b=row.choose
-    b.disabled=!row.heard&&!picked;b.classList.toggle('set',!!picked)
-    b.textContent=picked&&(!row.heard||row.heard===picked)?'✓ '+nameOf(picked):'Pick'+(row.heard?' '+nameOf(row.heard):'')
-    b.setAttribute('aria-label',row.title+': '+b.textContent)
-  }
+  for(const row of rows)row.buttons.forEach((b,i)=>b.setAttribute('aria-pressed',show?.row===row&&show.style===styles[i].id))
   $('bar').hidden=!show
   switches.forEach((b,i)=>b.setAttribute('aria-pressed',show?.style===styles[i].id))
 }
@@ -66,9 +57,4 @@ function small(){
   for(const f of filters)f.frequency.value=on?200:10
 }
 $('volume').oninput=volume;$('small').onchange=small;$('stop').onclick=stop
-$('copy').onclick=async()=>{
-  const lines=rows.filter(r=>r.pick&&picks[r.pick]).map(r=>`${r.title}: ${nameOf(picks[r.pick])}`)
-  if(!lines.length){$('said').textContent='No picks yet. Listen to a row, then press Pick.';return}
-  try{await navigator.clipboard.writeText('Thunk picks\n'+lines.join('\n'));$('said').textContent=lines.length===1?'1 pick copied':lines.length+' picks copied'}catch{$('said').textContent=lines.join(' · ')}
-}
 paint()

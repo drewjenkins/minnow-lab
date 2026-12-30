@@ -7,12 +7,12 @@ export const styles=[
 ]
 // Each is a short film of the real game, made by lab/listen/actions.py, once with every character's sound.
 export const rows=[
-  {id:'cast',pick:'cast',title:'The cast',text:'He throws, and the hook hits the water.'},
-  {id:'bite',pick:'bite',title:'A bite',text:'A fish turns pale as it takes the hook. A sturgeon, a small one, and another sturgeon.'},
-  {id:'pull',pick:'reel',title:'The reel-up',text:'The line goes taut, and a Perfect shoots the fish up. First a small one, then a sturgeon.'},
-  {id:'small',pick:'catch',title:'A small catch',text:'It breaks the water, then lands on the boards.'},
-  {id:'heavy',title:'A heavy catch',text:'A sturgeon does the same, and the boat dips.'},
-  {id:'trip',title:'A short trip',text:'All of it together, with the music turned far down.',trip:true}
+  {id:'cast',at:'single',title:'The cast',text:'He throws, and the hook hits the water.'},
+  {id:'bite',at:'single',title:'A bite',text:'A fish turns pale as it takes the hook. A sturgeon, a small one, and another sturgeon.'},
+  {id:'pull',at:'single',title:'The reel-up',text:'The line goes taut, and a Perfect shoots the fish up. First a small one, then a sturgeon.'},
+  {id:'small',at:'single',title:'A small catch',text:'It breaks the water, then lands on the boards.'},
+  {id:'heavy',at:'big',title:'A heavy catch',text:'A sturgeon does the same, and the boat dips.'},
+  {id:'trip',at:'trips',title:'A short trip',text:'All of it together, with the music turned far down.',trip:true}
 ]
 // Written down from what lab/listen/thunks.mjs renders: how much of each lies below 150 Hz, and its loudest twentieth of a second against how it was before.
 export const measured=[
