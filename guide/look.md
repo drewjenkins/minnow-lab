@@ -8,6 +8,24 @@ The palette has 32 colors, chosen over 16 and 24 on 29 December because the smal
 
 ## Rules
 
+### Hold every scene up against the storm night
+Approved 30 December
+
+The storm night is the reference for quality and art direction. "That storm is such a good quality and art direction… we should def keep it as a reference." It works for four reasons. Light is a thing in the scene that touches what it passes: rain, mist, stone and the tops of waves. The mood limits the colors to dark blues and one warm light. Everything moves together, because one wind moves it. And there is one clear thing to look at. The whole night can be played in the Lab under A storm night.
+
+A calm scene follows the same four reasons, just quietly.
+
+- Right: [The storm night](look/storm-right.mp4)
+- Wrong: [A rainy night in the game before it: the light lies on top like a stain, the water is flat, and nothing moves together](look/storm-wrong.mp4)
+
+### Draw weather, water and light in dots
+Approved 30 December
+
+Clouds, mist, fog, light in the air, waves and ripples fade from one tone to the next in a fine, even grid of dots, in a few steps. "The dithered waves/ripples look beautiful. I love the dithered effect for weather." The grid stays still while the light moves through it, and every dot is one pixel of the scene.
+
+- Right: [Waves with lit tops that fade into the dark in dots](look/dither-right.mp4)
+- Wrong: [Flat water with loose dashes on it](look/dither-wrong.mp4)
+
 ### Take every color from one palette
 Approved 29 December
 
@@ -157,7 +175,7 @@ It all starts on one line, with the season bar in the middle.
 - #fff6dd Foam: paper, clouds, bellies and the brightest light
 - #f7d08a Sand: plates, rope, skin and warm stone
 - #ffbe3d Gold: money, lamplight and good news
-- #d9803a Orange: wood in the light, coats and leaves in autumn
+- #de7432 Orange: wood in the light, coats and leaves in autumn
 - #9c4a34 Wood: signs, planks and brick
 - #643a48 Shade: the dark side of anything warm
 - #e0503f Coral: red paint, danger and a loss
@@ -175,7 +193,7 @@ It all starts on one line, with the season bar in the middle.
 - #665060 Rock: stone in the shade
 - #ee7f84 Blush: cheeks, pink fish and flowers
 - #5b86a3 Slate: roofs and blues in the haze
-- #e6985c Amber: tanned skin and wood in the sun
+- #f69c4c Amber: tanned skin and wood in the sun
 - #986c62 Bark: trunks and dark skin in the light
 - #7a3a36 Umber: brick and red paint in the shade
 - #e4d0b4 Linen: cream in the shade, sails and sand
