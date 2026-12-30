@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to look through gear</title>
+<link rel="stylesheet" href="gear/style.css">
+</head>
+<body>
+<main>
+<nav>
+<div role="group" aria-label="Screen"><button data-screen="wall">Boathouse wall</button><button data-screen="outfits">Outfits</button><button data-screen="fire">Round the fire</button></div>
+<div role="group" aria-label="Stats"><button data-mode="grow">One number that grows</button><button data-mode="today">Today’s rules</button><button data-mode="random">Random finds</button></div>
+<button id="find">Find something</button>
+</nav>
+<div id="view"></div>
+<p data-about="wall" hidden>Everything you own hangs on one wall, by set, and your pointer is the lantern. A chalk outline marks each piece still missing. Click a piece to wear it, or a sign at the top for a whole set. Best for comparing, and for seeing what is missing.</p>
+<p data-about="outfits" hidden>One whole look at a time, tried on in a little world of its own. Flip through with the arrows. Best for falling for an outfit, and slower for mixing single pieces.</p>
+<p data-about="fire" hidden>The whole crew at once. Click someone to hang what they wear on the line, then a piece to see what else could hang there. Best for caring about the crew, but it shows one kind of gear at a time.</p>
+<p data-about="grow" hidden>Each piece has one number. It always works, and it grows with something you do. The numbers are placeholders.</p>
+<p data-about="today" hidden>The game as it is: one rule for each piece, and many of them work only some of the time.</p>
+<p data-about="random" hidden>Every find rolls three lines, so a better copy can turn up at any time. This goes against the earlier choice of a collection without random stats: you compare rolls and give up copies. Press Find something twice to see it.</p>
+<p>This is a study with made-up finds. Nothing here is in the game or touches a save.</p>
+<script type="module" src="gear/main.js"></script>
+</main>
+</body>
+</html>
