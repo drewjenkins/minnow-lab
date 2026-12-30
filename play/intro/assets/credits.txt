@@ -1,6 +1,7 @@
 In the Hold
 
 Music
+Boots on the Boards
 First Cast
 Otis, Keep the Change
 Fireflies on Cypress Reach
@@ -17,6 +18,8 @@ https://github.com/DominikScholz/walzer
 Piano, harp, vibraphone, marimba and kalimba from the
 Versilian Community Sample Library, CC0 1.0
 https://github.com/sgossner/VCSL
+Wooden box, log drum, slapstick and finger cymbal in the cast, bite, reel-up, catch, steps and coins
+from the same library, edited
 Soft kick by tripjazz, CC0 1.0
 https://freesound.org/people/tripjazz/sounds/511139/
 Strings, flute, clarinet, choir, guitars, accordion, celesta, music box
