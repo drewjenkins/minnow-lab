@@ -13,6 +13,7 @@ Full Sail
 Last Light Home
 The Garden Below
 The Lamp Stays Lit
+Old Mumbles' Complaint
 Original arrangements rendered with Walzer 0.2.0 by Dominik Scholz
 https://github.com/DominikScholz/walzer
 Piano, harp, vibraphone, marimba and kalimba from the
@@ -20,6 +21,7 @@ Versilian Community Sample Library, CC0 1.0
 https://github.com/sgossner/VCSL
 Wooden box, log drum, slapstick and finger cymbal in the cast, bite, reel-up, catch, steps and coins
 from the same library, edited
+Bass drum, ocean drum and log drum in the big fights from there too
 Soft kick by tripjazz, CC0 1.0
 https://freesound.org/people/tripjazz/sounds/511139/
 Strings, flute, clarinet, choir, guitars, accordion, celesta, music box
@@ -29,15 +31,13 @@ https://github.com/felixroos/webaudiofontdata
 Sounds
 Splashes, boards, bumps and coin purse from Earshot by Leon Lin, edited
 https://github.com/Leonxlnx/earshot
-Planks in the upgrade click from PlinkFX 0.3.0, CC0 1.0
-https://github.com/maximilianfeix/plinkfx
 
 Fishing reel: FieldRecording_FishingReelMechanism_3 by Omiranda14
 https://freesound.org/people/Omiranda14/sounds/789553/
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Edited: excerpted, slowed to half speed, filtered, faded and mixed with nylon line.
 
-Catch pop and menu taps: Knocking on wood.wav by Elandre01, CC0 1.0, edited
+The knock in catches and menus: Knocking on wood.wav by Elandre01, CC0 1.0, edited
 https://freesound.org/people/Elandre01/sounds/594389/
 
 Cat: Cat Purr & Meow by Kerzoven, CC0 1.0, edited
