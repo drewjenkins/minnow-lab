@@ -65,6 +65,14 @@ What the player does is always heard over the song.
 - Wrong: [The same trip with the music over it](sound/music-wrong.m4a)
 - Check: lab/listen/balance.py
 
+### Let the song follow the trip
+Approved 30 December
+
+Songs come in layers, and the layers belong to what happens. More of the song joins in as the hook sinks, and the fullest part comes with a big catch. The song strikes the chord it is on just as a catch hits the boards.
+
+- Right: "Boots on the Boards, the lake's song in the first season"
+- Wrong: "One recording that plays the same whatever you do"
+
 ### Make the purse a soft bag of coins
 Approved 22 December
 
@@ -82,6 +90,15 @@ A small fish is a short dry knock, a middling one has some body, and a huge one 
 
 - Right: [A small, a middling and a huge catch](sound/weight-right.m4a)
 - Wrong: [Any catch, as it was before](sound/weight-wrong.m4a)
+
+### Land on a note of the song
+Proposal
+
+A thunk, a bite and the line going taut move to the closest root or fifth of the chord that plays. Heavier is still lower, and a small knock never climbs so far that it sounds thin.
+
+- Right: [A trip in tune with its song](sound/tune-right.m4a)
+- Wrong: [The same trip at any pitch](sound/tune-wrong.m4a)
+- Check: node --test game/tests/sound.test.ts
 
 ### Save the deepest thump for a catch that stands out
 Proposal
@@ -119,11 +136,16 @@ Everything heard can also be seen, so the game plays as well with the sound off.
 - A purse: a soft bag of coins, with a thunk under it as it comes down.
 - What can't be had: two dull knocks on a lid that stays shut, while the button shakes its head.
 - A fish handed over: the thunk of a catch, small and higher.
+- A sale: fish set down on wood one by one, and the purse comes down with a thunk that is deeper for more gold.
+- An upgrade: a nail goes in with two blows, one to set it and one to drive it home.
+- A button or a page: a fingertip on a thick plank, quiet, because it happens all the time.
+- A new level: a slam as the star goes into the badge.
+- Something huge: a hit is the deepest wood there is, with water around it, and a charge pushes a low drop ahead of it.
 
 ## Measures, all proposed
 
 - A hit: at least 38 percent of it below 150 Hz, and there within 8 thousandths of a second.
-- Takes: two to five of every sound that repeats, each a little higher, lower, louder or softer than the last.
+- Takes: two to five of every sound that repeats, each a little different, louder or softer than the last. What lands gets another note of the chord.
 - The surface: only a wet burst there, so the weight comes once, on the boards.
 - The music: 5 to 7 decibels under everything else on average, so a hit stands about 10 above it.
 - A huge catch: 5 decibels above a small one.
