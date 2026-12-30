@@ -1,7 +1,7 @@
 [
+{"id":"moments","state":"look","when":"2026-12-30T16:05:40.177Z","title":"Deck for the rest of the game","line":"Do these sounds fit what happens on screen?","page":"play/moments.html"},
 {"id":"storm","state":"look","when":"2026-12-30T15:46:27.346Z","title":"A storm night","line":"Is this the storm you pictured, and should it come to the game as a rare night once the great lamp is lit? If so, how much color should stay?","page":"play/storm.html","cover":"clips/storm.jpg","video":"clips/storm.mp4"},
 {"id":"guide-dialogue","state":"look","when":"2026-12-30T15:39:00.837Z","title":"The dialogue guide","line":"Talk to the crew, the town and Maren. Do they sound right too? A yes also approves the nine rules they follow.","page":"index.html#guide/dialogue"},
-{"id":"moments","state":"look","when":"2026-12-30T15:19:33.278Z","title":"Six quiet moments","line":"Do these six new sounds fit what happens on screen?","page":"play/moments.html"},
 {"id":"music-layers","state":"decided","when":"2026-12-30T15:00:52.312Z","title":"New music, three directions","line":"Andrew picked Boots on the Boards. It is a full song now, for the first season's lake.","page":"play/newmusic.html"},
 {"id":"guide-sound","state":"look","when":"2026-12-30T14:52:57.823Z","title":"The sound guide","line":"Deck is settled. Which of the five proposals should become rules?","page":"index.html#guide/sound"},
 {"id":"thunks","state":"decided","when":"2026-12-30T14:52:28.883Z","title":"Thunks: deeper sounds for the catch","line":"Deck, boots on a wooden deck, is the sound of the cast, the bite, the reel-up and the catch.","page":"play/thunks.html"},
