@@ -1,4 +1,5 @@
 [
+{"id":"glow","state":"look","when":"2026-12-30T16:59:00.287Z","title":"Light that touches things","line":"Should ordinary days get the storm's light?","page":"play/glow.html","cover":"clips/glow.jpg","video":"clips/glow.mp4"},
 {"id":"intro","state":"look","when":"2026-12-30T16:55:10.855Z","title":"The new-game intro","line":"The storm night now leads into the lightning. Does the storm linger long enough, and does the tower break the way you pictured it?","page":"play/intro.html","cover":"play/intro/Intro.jpg","video":"clips/intro.mp4"},
 {"id":"ocean","state":"look","when":"2026-12-30T16:43:31.516Z","title":"The open sea","line":"Does Maren sound right out there? And is there still a moment in a fight where you don't know whether to hold or let go?","page":"play/ocean.html","video":"clips/ocean.mp4","cover":"clips/ocean.jpg"},
 {"id":"guide-dialogue","state":"look","when":"2026-12-30T16:23:50.763Z","title":"The dialogue guide","line":"The voices are approved. Eight rules that these lines follow are still open. Are they right?","page":"index.html#guide/dialogue"},
