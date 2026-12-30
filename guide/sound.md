@@ -65,6 +65,31 @@ What the player does is always heard over the song.
 - Wrong: [The same trip with the music over it](sound/music-wrong.m4a)
 - Check: lab/listen/balance.py
 
+### Measure the balance
+Approved 30 December
+
+Everything together should play like a band, not like a pile of sounds. Every sound belongs to a kind, every kind has a loudness, and a check weighs them all, one by one and in whole scenes. A new sound is done when it passes.
+
+- Right: [A trip in balance](sound/balance-right.m4a)
+- Wrong: [The same trip with waves as loud as what you do](sound/balance-wrong.m4a)
+- Check: python lab/listen/mix.py
+
+### Leave the waves at the surface
+Approved 30 December
+
+Waves, rain, wind and birds are above the water. They fade as the hook sinks, they are gone where the whole view is below, and through the wall of a room little is left of them. Above, they lap in the background and never crash.
+
+- Right: [Deep down, with the waves left behind](sound/surface-right.m4a)
+- Wrong: [Waves right beside a hook far below](sound/surface-wrong.m4a)
+- Check: node --test game/tests/sound.test.ts
+
+### Make a big fight clear and cinematic
+Approved 30 December
+
+When the view itself is under water, nothing is muffled. Every hit has weight below, an edge above that says when, and water that goes on ringing for a moment. The fight has its own music, and that music leads whenever nothing hits.
+
+- Check: python lab/listen/mix.py
+
 ### Let the song follow the trip
 Approved 30 December
 
@@ -81,7 +106,7 @@ Coins in cloth, when Otis pays.
 ### Muffle the sound in deep water
 Approved 24 December
 
-The deeper the hook, the duller the world above it sounds.
+The deeper the hook, the duller the world above it sounds. What happens down there, right in front of you, stays clear.
 
 ### Let the weight decide
 Proposal
@@ -99,6 +124,13 @@ A thunk, a bite and the line going taut move to the closest root or fifth of the
 - Right: [A trip in tune with its song](sound/tune-right.m4a)
 - Wrong: [The same trip at any pitch](sound/tune-wrong.m4a)
 - Check: node --test game/tests/sound.test.ts
+
+### Let one thing lead at a time
+Proposal
+
+What the player does comes first, then whoever talks, then the song, and the lake last. Whatever comes behind steps back for a moment when something big lands or somebody speaks.
+
+- Check: python lab/listen/mix.py
 
 ### Save the deepest thump for a catch that stands out
 Proposal
@@ -119,10 +151,10 @@ A laptop plays little below 200 Hz, so a hit needs overtones and a body above th
 ### Make it from wood, rope, water, skin and coins
 Proposal
 
-It all happens on an old boat. Low tones may sit under a hit, but nothing should sound like a synthesizer, a laser or a film trailer.
+It all happens on an old boat. Low tones may sit under a hit, but nothing should sound like a synthesizer or a laser. A fight may be larger than life, as long as it is still made of drums, water and breath.
 
 - Right: "A boot on a plank, a hand drum, a rope pulled tight"
-- Wrong: "A zap, a riser, a cinematic boom"
+- Wrong: "A laser, a riser, a synthesizer drop"
 
 ### Never make sound the only way to know
 Proposal
@@ -140,14 +172,17 @@ Everything heard can also be seen, so the game plays as well with the sound off.
 - An upgrade: a nail goes in with two blows, one to set it and one to drive it home.
 - A button or a page: a fingertip on a thick plank, quiet, because it happens all the time.
 - A new level: a slam as the star goes into the badge.
-- Something huge: a hit is the deepest wood there is, with water around it, and a charge pushes a low drop ahead of it.
+- Something huge: a hit is an orchestra's bass drum with a crack of wood and a burst of water in it, and bubbles after. A charge is a wall of water that comes past. A voice is a log drum rolled as fast as a purr.
 
 ## Measures, all proposed
 
 - A hit: at least 38 percent of it below 150 Hz, and there within 8 thousandths of a second.
 - Takes: two to five of every sound that repeats, each a little different, louder or softer than the last. What lands gets another note of the chord.
 - The surface: only a wet burst there, so the weight comes once, on the boards.
-- The music: 5 to 7 decibels under everything else on average, so a hit stands about 10 above it.
+- The whole game: about 24 LUFS under full, as consoles ask, and never outside 21 to 31 for a scene. LUFS says how loud something seems to an ear.
+- What you do: a heavy catch at 17 to 23 LUFS under full, a small one at 22 to 28, a voice at 24 to 28, a button at 31 to 38.
+- The music: at least 2 decibels under what happens on average, usually 5, so a hit stands about 10 above it. In a fight and in a room it may be level.
+- The lake: at least 8 decibels under what happens.
 - A huge catch: 5 decibels above a small one.
 - Fast fishing: up to 4 decibels softer as catches pile up, and five thuds at most for one lift.
 - Under a heavy catch: the music steps back 3 decibels more, for a fifth of a second.
