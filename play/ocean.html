@@ -26,7 +26,7 @@ a{color:#83ecc3}
 <nav><div role="group" aria-label="Who plays"><button data-watch="0">I play</button><button data-watch="1">Watch</button></div>
 <div role="group" aria-label="When in the season"><button data-day="first">First trip</button><button data-day="early">Early days</button><button data-day="middle">Halfway</button><button data-day="late">Last days</button></div>
 <div role="group" aria-label="Practice with one fish"><button data-fish="lesson">The first one, step by step</button><button data-fish="mahi">Mahi-Mahi</button><button data-fish="yellowfin">Yellowfin</button><button data-fish="bluefin">Bluefin</button><button data-fish="marlin">Marlin</button></div>
-<div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Evening</button><button data-light="night">Night</button></div>
+<div role="group" aria-label="Light"><button data-light="day">Day</button><button data-light="dusk">Evening</button><button data-light="night">Night</button><button data-light="rain">Rain</button></div>
 <div role="group" aria-label="Time"><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></nav>
 <div id="view"><iframe title="The open sea" src="ocean/game.html"></iframe></div>
 <p id="how"></p>
@@ -48,7 +48,7 @@ const fish={
   bluefin:'Only bluefin: the heaviest. They go straight down, more than once, and rest for a while in between.',
   marlin:'Only marlin: they leap. A line that is loose while they’re in the air will hold.'
 }
-const [a,b,c]=location.hash.slice(1).split('-'),now={day:days[a]?a:'first',fish:fish[a]?a:'',light:['dusk','night'].includes(b)?b:'day',watch:c==='watch',paused:false}
+const [a,b,c]=location.hash.slice(1).split('-'),now={day:days[a]?a:'first',fish:fish[a]?a:'',light:['dusk','night','rain'].includes(b)?b:'day',watch:c==='watch',paused:false}
 const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
 function show(again=true){
   press('[data-day]',e=>!now.fish&&e.dataset.day===now.day);press('[data-fish]',e=>e.dataset.fish===now.fish);press('[data-light]',e=>e.dataset.light===now.light)
