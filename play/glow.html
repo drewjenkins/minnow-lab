@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light that touches things</title>
+<link rel="icon" href="glow/assets/dock-crest.png">
+<style>
+@font-face{font-family:Minnow;src:url(glow/assets/MinnowSans-Bold.ttf)}
+body{margin:0;background:#0d2738;color:#ffefc3;font:700 16px/1.35 Minnow,monospace;font-variant-ligatures:none}
+main{width:min(1440px,97vw,max(480px,calc((100svh - 170px)*1.882)));margin:auto;padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;align-items:center}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#ffefc3;min-height:37px;background:#19445d;border:2px solid #47708c;border-radius:4px;box-shadow:inset 0 -3px #102239;padding:3px 12px 6px;cursor:pointer}
+button[aria-pressed=true]{color:#112d3b;background:#83ecc3;border-color:#b8ffe1;box-shadow:inset 0 -3px #379887}
+button#new{color:#3a2410;background:#ffcf65;border-color:#ffe6a6;box-shadow:inset 0 -3px #b9822f;min-width:15ch}
+button#new[aria-pressed=false]{color:#ffefc3;background:#19445d;border-color:#47708c;box-shadow:inset 0 -3px #102239}
+ol{margin:6px 0 0;padding:0 0 0 1.6em;color:#b7d7e0;max-width:110ch}
+ol b{color:#ffefc3}
+li{margin-bottom:4px}
+button:hover{filter:brightness(1.15)}
+button:focus-visible{outline:3px solid #ffefc3;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+#view{margin:10px auto;background:#07182e;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0}
+p{margin:0 0 6px;color:#b7d7e0;max-width:110ch}
+#how{color:#ffefc3}
+</style>
+</head>
+<body>
+<main>
+<nav><div role="group" aria-label="Moment"><button data-moment="sunset">Sunset</button><button data-moment="night">Clear night</button><button data-moment="rain">Rainy day</button><button data-moment="deep">Down the line</button></div>
+<button id="new" aria-pressed="true">The new light</button>
+<div role="group" aria-label="Parts of it"><button data-part="light">Light on things</button><button data-part="water">Water</button><button data-part="air">Mist and rays</button><button data-part="sky">Sky</button><button data-part="wind">One wind</button></div>
+<button data-bare="" aria-pressed="false">Show the menus</button></nav>
+<div id="view"><iframe title="The dock at an ordinary moment" allow="autoplay" src="glow/game.html"></iframe></div>
+<p id="how" aria-live="polite"></p>
+<p>This is the whole game, playable, on a made-up voyage. The space bar or the yellow button switches between today's game and the new light at the same instant. Nothing here is in the game or touches a save.</p>
+<p>What gives the most for the least, best first:</p>
+<ol>
+<li><b>Water.</b> Half of the picture, and the biggest change by far: slow swells, and the sun, moon and lamps lying on them in dots.</li>
+<li><b>Light on things.</b> Lamps and the sun really reach the people, the boat and the stones. It takes the place of the round orange glows.</li>
+<li><b>Sky.</b> Clouds with a lit side. At the dock it takes less work to draw than today’s sky.</li>
+<li><b>Mist and rays.</b> Lit haze, fog in the rain and the shafts under water. It makes near and far, and it is the most work for the graphics card.</li>
+<li><b>One wind.</b> Trees, smoke, flags and ripples lean in the same gust. Nearly free, but you feel it more than you see it.</li>
+</ol>
+</main>
+<script type="module">
+const frame=document.querySelector('iframe'),$=id=>document.getElementById(id),study=()=>frame.contentWindow?.study
+const every=['light','water','air','sky','wind'],how={
+  sunset:'The low sun lays a road on the water and turns every edge that looks at it to gold. What it does not reach goes violet.',
+  night:'Each lamp lights the mist and whoever sits near it, and lies mirrored in the water.',
+  rain:'An ordinary wet day. Drops burst on every roof and hat, rings open on the lake and fog comes over the hills.',
+  deep:'Set off with a long line. The light comes down in shafts that lean, slide over the fish and thin out on the way down.'
+}
+const [a,b]=location.hash.slice(1).split('-'),now={moment:how[a]?a:'sunset',parts:b==='today'?[]:every,bare:true};let kept=every
+const press=(all,on)=>document.querySelectorAll(all).forEach(e=>e.setAttribute('aria-pressed',on(e)))
+function show(){
+  press('[data-moment]',e=>e.dataset.moment===now.moment);press('[data-part]',e=>now.parts.includes(e.dataset.part));press('[data-bare]',()=>!now.bare)
+  $('new').setAttribute('aria-pressed',!!now.parts.length);$('new').textContent=now.parts.length?'The new light':'Today’s game'
+  $('how').textContent=now.parts.length?how[now.moment]:'The game as it is today.'
+  history.replaceState(null,'','#'+now.moment+(now.parts.length?'':'-today'))
+}
+function flip(){if(now.parts.length){kept=now.parts;now.parts=[]}else now.parts=kept.length?kept:every;study().look(now);show()}
+// The game draws in whole pixels, so its frame is a whole number of them too.
+function fit(){const dpr=devicePixelRatio,k=Math.max(1,Math.floor(document.querySelector('main').clientWidth*dpr/480));$('view').style.width=480*k/dpr+'px';$('view').style.height=255*k/dpr+'px'}
+addEventListener('resize',fit);fit()
+const wait=setInterval(()=>{
+  if(!study())return;clearInterval(wait)
+  addEventListener('click',e=>{
+    const button=e.target.closest('button');if(!button)return
+    study().sound()
+    const {moment,part,bare}=button.dataset
+    if(button.id==='new')flip()
+    else{
+      if(moment){now.moment=moment;study().set(now)}
+      if(part){now.parts=now.parts.includes(part)?now.parts.filter(p=>p!==part):[...now.parts,part];if(now.parts.length)kept=now.parts}
+      if(bare!==undefined)now.bare=!now.bare
+      study().look(now);show()
+    }
+    frame.contentWindow.focus()
+  })
+  for(const w of [window,frame.contentWindow])w.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();flip()}},true)
+  study().set(now);show()
+},50)
+</script>
+</body>
+</html>
