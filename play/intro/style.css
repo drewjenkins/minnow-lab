@@ -87,7 +87,7 @@ img { image-rendering: pixelated; object-fit: contain }
 .btn:disabled { filter: grayscale(.8); opacity: .65 }
 
 /* Around the lake */
-/* Everything along the top is 18 high. What there is no room for before the goal bar, in the middle, goes underneath. */
+/* Everything along the top is 18 high. What there is no room for before the plate in the middle goes underneath, and the buffs always do. */
 #top {
   position: absolute;
   left: calc(5*var(--px));
@@ -124,12 +124,15 @@ u {
   width: 0;
 }
 #hold u { background: linear-gradient(90deg,#3fb0aa var(--fit,100%),var(--brick) 0) }
-#buffs { display: contents; pointer-events: auto } /* each goes where there is room */
+/* One row of their own, all the same size. They keep their place however long the gold beside the hold gets, and all eight there can be end at the angler's back. */
+#buffs { width: 100%; display: flex; gap: calc(1*var(--px)) }
 .chip {
+  flex: none;
   width: calc(10*var(--px));
   height: calc(10*var(--px));
   display: grid;
-  place-items: center;
+  place-content: center;
+  pointer-events: auto;
   position: relative;
 }
 .chip img { width: calc(12*var(--px)); height: calc(12*var(--px)) }
@@ -151,11 +154,12 @@ u {
   image-rendering: pixelated;
   filter: drop-shadow(var(--px) 0 var(--ink)) drop-shadow(calc(-1*var(--px)) 0 var(--ink)) drop-shadow(0 var(--px) var(--ink)) drop-shadow(0 calc(-1*var(--px)) var(--ink));
 }
-#buffs .food { width: calc(26*var(--px)) }
+/* A fish looks out of it, with what it is there for in the corner */
+.food .fish { width: calc(14*var(--px)); margin-bottom: calc(2*var(--px)) }
 .food img {
   position: absolute;
-  right: calc(-3*var(--px));
-  bottom: calc(-3*var(--px));
+  right: calc(-4*var(--px));
+  bottom: calc(-5*var(--px));
   width: calc(8*var(--px));
   height: calc(8*var(--px));
 }
@@ -271,13 +275,13 @@ u {
   display: inline-block;
   width: calc(24*var(--px));
   height: calc(10*var(--px));
-  background-size: calc(192*var(--px)) calc(500*var(--px));
+  background-size: calc(192*var(--px)) calc(560*var(--px));
   vertical-align: middle;
 }
 .fish.big {
   width: calc(48*var(--px));
   height: calc(20*var(--px));
-  background-size: calc(384*var(--px)) calc(1000*var(--px));
+  background-size: calc(384*var(--px)) calc(1120*var(--px));
 }
 .fish.unseen { filter: brightness(0) opacity(.45) }
 #abilities {
@@ -360,8 +364,6 @@ u {
 .lifted .gold:first-child { font-size: calc(13*var(--px)) }
 .lifted .good { color: var(--mint); font-size: calc(9*var(--px)) }
 .lifted .plain { color: var(--paper); font-size: calc(7*var(--px)) }
-.lifted .brim { color: #fdb887; font-size: calc(14*var(--px)) }
-.lifted .brim i { display: inline-block; font-style: normal; animation: wave .8s calc(var(--n)*85ms - 1.6s) ease-in-out infinite }
 .lifted.back { translate: -100% 0; justify-items: end }
 .lifted.back p { transform-origin: right }
 .lifted img { height: 1em; width: auto; vertical-align: -.1em }
@@ -369,10 +371,6 @@ u {
   0% { opacity: 0; transform: scale(.4) }
   45% { opacity: 1; transform: scale(1.3) }
   to { opacity: 1; transform: none }
-}
-@keyframes wave {
-  0%, 100% { translate: 0 calc(2*var(--px)) }
-  50% { translate: 0 calc(-3*var(--px)) }
 }
 @keyframes gone {
   0% { opacity: 1 }
@@ -392,39 +390,13 @@ u {
   gap: calc(3*var(--px));
 }
 
-/* A legendary has the screen until it is sent away */
-#legend {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  padding-top: calc((126 + var(--above))*var(--px));
-  gap: calc(8*var(--px));
-  box-sizing: border-box;
-}
+/* A legendary has the screen until it is sent away. What is written there is in wall.css */
+#legend { position: absolute; inset: 0; z-index: 4; font-size: calc(7*var(--px)) }
 #legend[hidden], #haul[hidden] { display: none }
-#legend>[data-find] {
-  all: unset;
-  display: grid;
-  justify-items: center;
-  gap: calc(2*var(--px));
-  width: calc(260*var(--px));
-  text-align: center;
-  font-weight: 700;
-  font-size: calc(8*var(--px));
-  word-spacing: .25em;
-  color: #fff6dd;
-  text-shadow: 0 var(--px) var(--ink),var(--px) 0 var(--ink),0 calc(-1*var(--px)) var(--ink),calc(-1*var(--px)) 0 var(--ink);
-  animation: marvel .7s .7s ease-out both;
-}
-#legend small { color: #fdb887 }
-#legend b { color: #ffbe3d; font-size: 1.7em }
-#legend [data-find]:is(:hover,:focus-visible) b { color: #fff6dd }
+#legend canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
 #legend .btn { visibility: hidden }
 #legend.ready .btn { visibility: visible; animation: marvel .25s ease-out }
-#game:has(>#legend:not([hidden])) :is(.pop,.lifted,#run,#log,#hint,#abilities,#perks,#home,#load,#haul,#collect,#metres,#route) {
+#game:has(>#legend:not([hidden])) :is(.pop,.lifted,#run,#log,#hint,#abilities,#perks,#home,#load,#brim,#haul,#collect,#metres,#route) {
   visibility: hidden;
 }
 @keyframes dawn { 0% { opacity: 0 } }
@@ -488,13 +460,11 @@ u {
 }
 #log [data-find]:hover, .pop[data-find]:hover { opacity: 1!important }
 #tip small { display: block; opacity: .75 }
-.gives { display: block; color: var(--mint) }
+.lasting { display: block; color: var(--mint) }
 #tip p { margin: 0 0 calc(2*var(--px)) }
 .pop.good { color: var(--mint); font-size: calc(8*var(--px)) }
 .pop.plain { color: var(--paper); font-size: calc(7*var(--px)) }
 .pop.slow { animation-duration: 2.2s }
-.pop.day { display: grid; grid-auto-flow: row; justify-items: center; animation-duration: 3s }
-.pop.day .told { font-size: .75em; color: var(--paper) }
 .pop.filled {
   display: grid;
   justify-items: center;
@@ -524,15 +494,8 @@ u {
 }
 /* The counter turns over the first time the hold fills. */
 #hold.over b { color: var(--brick) }
-#hold.turn b { animation: turn .45s steps(6) }
-#hold.turn { animation: nod .45s ease-out }
 @keyframes nod {
   35% { scale: 1.1; filter: brightness(1.25) }
-}
-@keyframes turn {
-  0% { transform: scaleY(1) }
-  45% { transform: scaleY(0) }
-  to { transform: scaleY(1) }
 }
 #route.hit { animation: nod .4s ease-out; transform-origin: left }
 #hint {
@@ -572,7 +535,6 @@ u {
   padding: calc(1*var(--px)) calc(2*var(--px));
 }
 #tackle img { width: 100% }
-#tackle .sign { font-size: calc(7*var(--px)) }
 #tackle .pips { margin: 0 }
 #tackle button {
   width: calc(12*var(--px));
@@ -624,6 +586,7 @@ u {
   box-shadow: 0 0 0 var(--px) var(--ink),0 calc(2*var(--px)) 0 var(--px) #c8a88e,0 calc(2*var(--px)) 0 calc(2*var(--px)) var(--ink);
   animation: key 1.2s steps(1) infinite;
 }
+#hint .press.right { scale: -1 1 } /* the other button of the mouse */
 @keyframes press { 0% { background-position-x: 0 } 25% { background-position-x: 100% } }
 @keyframes key {
   0% { translate: 0 0 }
@@ -646,7 +609,7 @@ u {
 
 /* On the way to town everything on the dock slides out of sight, and what is in the corners stays. */
 .spot { translate: var(--walk,0) }
-#hint:not(.beside,[data-of=goal]) { margin-left: var(--walk,0) } /* the bar stays where it is */
+:is(#hint:not(.beside),#wants) { margin-left: var(--walk,0) }
 :is(#spot-book,#spot-sky) {
   translate: none;
   background: var(--paper) center/70% no-repeat;
@@ -751,6 +714,53 @@ u {
 @media(prefers-reduced-motion:reduce) {
   .rose b i, #pick.ding, #badge.ding { animation: none!important }
 }
+/* The hold is full: words that stamp themselves under the boat with a wave through them, the hold's plate, and the sign that stays by the line */
+.pop.brims { z-index: 3; line-height: 1; animation: brims 1.75s linear both }
+.pop.brims b {
+  display: block;
+  color: var(--paper);
+  font-size: calc(26*var(--px));
+  word-spacing: .15em;
+  -webkit-text-stroke: calc(4*var(--px)) var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 calc(3*var(--px)) 0 var(--ink);
+  animation: slams .34s ease-out both;
+}
+.pop.brims i { display: inline-block; animation: wave .8s calc(var(--n)*85ms - 1.6s) ease-in-out infinite }
+@keyframes brims {
+  0%, 88% { opacity: 1; transform: translate(-50%,0) }
+  to { opacity: 0; transform: translate(-50%,calc(6*var(--px))) }
+}
+@keyframes slams {
+  0% { opacity: 0; transform: scale(1.7) }
+  38% { opacity: 1; transform: scale(.92) }
+  68% { transform: scale(1.05) }
+  to { transform: none }
+}
+@keyframes wave {
+  0%, 100% { translate: 0 calc(2*var(--px)) }
+  50% { translate: 0 calc(-3*var(--px)) }
+}
+/* The count of Perfects in a row is right under them, and stands beside the gold of the lift as well. */
+#run { transition: opacity .15s }
+#game:has(>.pop.brims) #run { opacity: 0 }
+#hold.filled { animation: badge-lit .9s ease-out; transform-origin: left }
+#brim {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(2*var(--px));
+  padding: calc(1*var(--px)) calc(4*var(--px)) calc(1*var(--px)) calc(3*var(--px));
+  border: var(--px) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: max(calc(7*var(--px)),var(--least));
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: stamp .3s ease-out;
+}
+#brim img { width: calc(10*var(--px)); height: calc(9*var(--px)) }
 /* The dock */
 .spot { position: absolute; border-radius: calc(2*var(--px)) }
 .spot:focus-visible { outline: 0 } /* it lights up where it is drawn instead, in drawing/lit.ts */
@@ -884,7 +894,7 @@ u {
   40% { filter: brightness(2) }
 }
 @media(prefers-reduced-motion:reduce) {
-  #hint, #hint *, .brim i, .pop.season i, .below, #pick, #home.call, .ability img { animation: none!important }
+  #hint, #hint *, .pop.brims i, #brim, .pop.season i, .below, #pick, #home.call, .ability img { animation: none!important }
 }
 /* Pictures of achievements, cut from one sheet */
 .won {
@@ -896,7 +906,7 @@ u {
   image-rendering: pixelated;
 }
 /* A sign on two ropes. It comes down when one is earned. achieved.ts says when it leaves, and nothing here may hold it up.
-   Whatever is above its own top edge is cut off, so it never lies over the goal bar, not even on its way */
+   Whatever is above its own top edge is cut off, so it never lies over the plate in the middle, not even on its way */
 #award {
   position: absolute;
   z-index: 3;
@@ -924,9 +934,10 @@ u {
 #award small { color: #f7d08a; font-size: .86em }
 #award b { font-size: 1.2em; color: #fff6dd }
 #award em { font-style: normal }
-/* It hangs under the goal bar where there is one */
-#goal:not([hidden])~#award { top: calc(23*var(--px)); padding-top: calc(4*var(--px)) }
-#goal:not([hidden])~#award>i { height: calc(26*var(--px)) }
+/* It hangs under the plate at the dock, and under the one above the boat */
+:is(#onward,#meet):not([hidden])~#award { top: calc(23*var(--px)); padding-top: calc(4*var(--px)) }
+#meet:not([hidden])~#award { top: calc((24 + var(--above))*var(--px)) }
+:is(#onward,#meet):not([hidden])~#award>i { height: calc(26*var(--px)) }
 /* Ropes, light on one side */
 #award>i {
   position: absolute;
@@ -954,6 +965,7 @@ u {
 }
 /* The perks you own, in a row under your gold and buffs */
 #perks { width: 100%; padding-left: calc(1*var(--px)); display: flex; gap: calc(3*var(--px)); pointer-events: auto }
+#perks.off { visibility: hidden }
 .own {
   display: grid;
   place-items: center;
@@ -1001,6 +1013,12 @@ u {
 /* The cat's luck */
 #buffs.landing .luck { visibility: hidden }
 #buffs.refill .luck { animation: swell .5s ease-out }
+#buffs.brim .luck img { animation: brim .8s ease-out }
+#buffs.brim .luck small { color: var(--gold, #ffbe3d) }
+@keyframes brim {
+  0%, 15% { clip-path: inset(100% 0 0) }
+  80%, 100% { clip-path: inset(0) }
+}
 @keyframes swell {
   35% { scale: 1.45; filter: brightness(1.35) }
 }
@@ -1110,28 +1128,20 @@ u {
   position: absolute;
   translate: -50% -100%; /* overheard.ts says where */
   padding: calc(1*var(--px)) calc(4*var(--px)) calc(2*var(--px));
+  box-sizing: border-box;
+  line-height: calc(8*var(--px));
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
   animation: speak .35s ease-out;
   pointer-events: none;
 }
-#said:after {
-  content: '';
-  position: absolute;
-  left: calc(50% + var(--tail,0px));
-  top: calc(100% + 1*var(--px));
-  translate: -50% 0;
-  width: calc(7*var(--px));
-  height: calc(4*var(--px));
-  background: var(--paper);
-  clip-path: polygon(0 0,100% 0,50% 100%);
-}
 #said.street { font-weight: 500 }
 @keyframes speak { 0% { opacity: 0; transform: translateY(calc(4*var(--px))) } }
-.story :is(#top,#side,#goal,#gear,#home,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip), .still #hint, .hush #hint, .still #spots { visibility: hidden }
+.entering > :is(#perks,#hint,#tackle,#award,#meet), :is(.story,.entering) :is(#top,#side,#onward,#gear,#home,#log,#metres,#load,#brim,#run,#abilities,#collect,#route,#wants,.pop,#tip), .still #hint, .hush #hint, .still #spots { visibility: hidden }
+.pouring #buffs { visibility: hidden } /* where it rains from the start, the first day's weather has not come yet */
 .story .spot:not(#spot-sail), .story .parcel, .story .prop { display: none }
-.dawned :is(#top,#side,#goal,#gear) { animation: appear .9s ease-out }
+.dawned :is(#top,#side,#onward,#gear) { animation: appear .9s ease-out }
 @keyframes appear { 0% { opacity: 0 } }
 
 #log div:has(.giant-pic) { grid-template-columns: calc(66*var(--px)) calc(88*var(--px)) calc(26*var(--px)) calc(34*var(--px)) }
@@ -1430,7 +1440,6 @@ u {
   background: url(assets/ui/now.png) center/100% 100%;
 }
 .node i img { width: 60%; height: 60% }
-.node .sign { font-size: calc(var(--size)*.36) }
 .node>span, .node small, .node em {
   font-size: calc(max(5.8*var(--px),var(--least))*var(--near));
   font-weight: 700;
@@ -1468,7 +1477,7 @@ u {
 }
 .node.ready small { background: var(--gold); color: var(--ink) }
 .node.short small { color: #e4d0b4 }
-.node.max small { background: #3fb0aa }
+.node.max small { background: #3fb0aa; color: var(--ink) }
 .node.max i { background-image: url(assets/ui/past.png) }
 .node.short i { filter: brightness(.78) }
 .node.chosen i { background-image: url(assets/ui/focus.png); filter: none }
@@ -1516,7 +1525,7 @@ u {
 .chart footer .btn { min-height: calc(20*var(--px)) }
 .all .btn+.btn { margin-left: calc(2*var(--px)) }
 
-/* Crew and gear */
+/* Pictures of people and gear, and what is said about them. The page they have to themselves is in wall.css */
 .figure {
   display: block;
   width: calc(40*var(--px));
@@ -1524,13 +1533,6 @@ u {
   background: no-repeat calc(-4*var(--px)) calc(-3*var(--px))/calc(48*var(--px)) auto;
   image-rendering: pixelated;
 }
-
-/* One person's gear, and the collection */
-.board.closet { gap: calc(5*var(--px)); max-height: calc(240*var(--px)) }
-.who { display: flex; align-items: center; gap: calc(6*var(--px)) }
-.faces { display: flex; gap: calc(3*var(--px)) }
-.faces .cell { width: calc(24*var(--px)); height: calc(22*var(--px)) }
-.faces .away { filter: grayscale(1); opacity: .55 }
 .face {
   display: block;
   width: calc(20*var(--px));
@@ -1538,154 +1540,34 @@ u {
   background: no-repeat calc(-14*var(--px)) calc(-16*var(--px))/calc(48*var(--px)) auto;
   image-rendering: pixelated;
 }
-.work {
-  margin-left: auto;
-  margin-right: calc(10*var(--px));
-  text-align: right;
-  line-height: 1.25;
-}
-.work b { display: block; white-space: nowrap; color: var(--sea); font-size: 1.1em }
-.road {
-  width: calc(128*var(--px));
-  margin-right: calc(12*var(--px));
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: space-between;
-  row-gap: calc(1.5*var(--px));
-  line-height: 1.1;
-}
-.road>b+b, .road>small+small { text-align: right; color: var(--sea) }
-.road img, .gets img { width: calc(7*var(--px)); height: calc(7*var(--px)); margin-right: calc(2*var(--px)); vertical-align: calc(-1*var(--px)) }
-.road .way { grid-column: 1/3; display: flex; gap: calc(1.5*var(--px)) }
-.way .bar { flex: 1 }
-.road u { display: block; height: 100%; background: var(--sea) }
-.work:has(+.road) { margin-right: calc(4*var(--px)) }
-.joining { grid-column: 3/5; margin: 0 calc(6*var(--px)) }
-.joining p { margin: 0 0 calc(5*var(--px)) }
-.joining h2 { margin-bottom: calc(4*var(--px)) }
-.joining .gets { display: grid; grid-template-columns: auto calc(34*var(--px)) 1fr; margin: 0; padding: calc(2.5*var(--px)) calc(4*var(--px)); background: #fff6dd; box-shadow: inset 0 0 0 calc(1*var(--px)) #f7d08a; align-items: center }
-.joining .gets+p:not(.gets) { margin-top: calc(5*var(--px)) }
-.person {
-  display: grid;
-  grid-template-columns: auto auto auto 1fr;
-  gap: calc(5*var(--px));
-  align-items: start;
-}
-.person h2 { margin: 0 0 calc(3*var(--px)); font-size: 1.15em }
-.person h2 small { font-weight: 400; font-size: .8em }
-.person>p { grid-column: 2/5; margin: calc(4*var(--px)) }
-#stage {
+.piece {
   display: block;
-  width: calc(104*var(--px));
-  height: calc(118*var(--px));
+  background: center/100% auto no-repeat;
+  width: calc(40*var(--px));
+  height: calc(17*var(--px));
   image-rendering: pixelated;
-  outline: calc(1.5*var(--px)) solid var(--ink);
 }
-.slots { display: grid; gap: calc(4*var(--px)) }
-.cells {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(3*var(--px));
-  margin-bottom: calc(4*var(--px));
-}
-/* Five to a row, so two rows leave room for both cards. */
-.cells .cell { width: calc(29*var(--px)); height: calc(20*var(--px)) }
-.cell {
-  position: relative;
-  box-sizing: border-box;
-  width: calc(34*var(--px));
-  height: calc(26*var(--px));
-  display: grid;
-  place-items: center;
-  justify-content: center;
-  background: #f7d08a;
-  box-shadow: inset 0 0 0 calc(1.5*var(--px)) #c8a88e;
-  overflow: hidden;
-}
-.cell.legend { box-shadow: inset 0 0 0 calc(1.5*var(--px)) #de7432; background: #f7d08a }
-.cell.chosen, .cell:hover { outline: calc(1.5*var(--px)) solid var(--ink) }
-/* What is worn, apart from what is being looked at */
-.cell.on { box-shadow: inset 0 0 0 calc(2*var(--px)) var(--sea); background: #b3cb88 }
-/* A check on what is worn */
-.cell.on:before {
-  content: '';
-  position: absolute;
-  left: calc(2*var(--px));
-  bottom: calc(1.5*var(--px));
-  width: calc(9*var(--px));
-  height: calc(7*var(--px));
-  background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 7" shape-rendering="crispEdges"%3E%3Cpath fill="%2330213b" d="M6 0h2v1h1v2h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h2v1h1v-1h1v-1h1z"/%3E%3Cpath fill="%23fff6dd" d="M6 1h2v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v0h1v1h1v-1h1v-1h1z"/%3E%3C/svg%3E') center/100% 100%;
-}
-/* Something has just been put on */
-.cell.put { animation: put .35s ease-out }
-.cell.put .piece { animation: put-on .35s ease-out }
-@keyframes put { 0% { box-shadow: inset 0 0 0 calc(20*var(--px)) #fff6dd } }
-@keyframes put-on { 0% { scale: 1.7 } 60% { scale: .9 } }
-.cell.lit { outline: calc(1.5*var(--px)) solid #ffbe3d }
+.who { display: flex; align-items: center; gap: calc(6*var(--px)) }
+.who .work { margin: 0 calc(10*var(--px)) 0 auto; text-align: right; line-height: 1.25 }
+.who .work b { display: block; white-space: nowrap; color: var(--sea); font-size: 1.1em }
 .patch { display: inline-block; flex: none; width: calc(9*var(--px)); height: calc(9*var(--px)); background-size: 100% 100%; image-rendering: pixelated; vertical-align: calc(-1.5*var(--px)) }
-.cell .patch { position: absolute; left: calc(1.5*var(--px)); top: calc(1.5*var(--px)) }
-.cell:has(.patch) .piece { translate: calc(4*var(--px)) 0 }
 .of { display: inline-flex; align-items: center; gap: calc(2*var(--px)); margin-right: calc(4*var(--px)); font-weight: 700 }
-.sets b, .theme b { display: inline-flex; align-items: center; gap: calc(2*var(--px)) }
-.cell.looked { outline: calc(1.5*var(--px)) solid var(--ink) }
-.titled { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(4*var(--px)) }
-.titled .grade {
-  padding: 0 calc(2.5*var(--px));
-  background: var(--sea);
-  color: #fff6dd;
-}
-.titled .grade.legend { background: #b46340 }
-.cell em { font-style: normal; opacity: .55; font-size: .86em }
-.cell small {
-  position: absolute;
-  right: calc(3*var(--px));
-  bottom: calc(1*var(--px));
-  font-weight: 700;
-  font-size: .78em;
-}
-.cell small.up { color: var(--sea) }
+.naming { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(4*var(--px)) }
+.grade { padding: 0 calc(2.5*var(--px)); background: var(--sea); color: #fff6dd }
+.grade.legend { background: #b46340 }
+b.legend { color: #b46340 }
+.sight { font-size: .86em; font-style: italic; opacity: .72 }
 /* A red diamond on whatever is new, until it is looked at */
-.cell.fresh:after, .cell .new {
-  content: '';
+.diamond {
   position: absolute;
-  right: calc(3.5*var(--px));
-  top: calc(3.5*var(--px));
+  right: calc(2.5*var(--px));
+  top: calc(2.5*var(--px));
   width: calc(4*var(--px));
   height: calc(4*var(--px));
   background: #e0503f;
   box-shadow: 0 0 0 calc(1*var(--px)) #2a2138;
   transform: rotate(45deg);
 }
-.unfound { filter: brightness(0); opacity: .28 }
-b.legend { color: #b46340 }
-.sets {
-  width: calc(104*var(--px));
-  min-height: calc(34*var(--px));
-  margin-top: calc(4*var(--px));
-  display: grid;
-  gap: calc(2*var(--px));
-  align-content: start;
-}
-.sets b { white-space: nowrap }
-.sets b span { display: none }
-.sets p {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: calc(4*var(--px));
-  margin: 0;
-  font-size: .86em;
-}
-.bonus {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(2.5*var(--px));
-  opacity: .6;
-  white-space: nowrap;
-}
-.bonus.lit { opacity: 1; color: var(--sea) }
-.bonus .pips { margin: 0 }
-.bonus.lit .pips u { background: #ffbe3d }
 .worn {
   padding: calc(3*var(--px)) calc(4*var(--px));
   background: #fff6dd;
@@ -1694,76 +1576,9 @@ b.legend { color: #b46340 }
   min-height: calc(40*var(--px));
   box-sizing: border-box;
 }
-.worn.legend { box-shadow: inset 0 0 0 calc(1.5*var(--px)) #de7432 }
-.worn.less { font-size: .8em; min-height: 0 }
-#closet { min-height: calc(86*var(--px)) }
-.worn+.worn { margin-top: calc(4*var(--px)) }
 .worn b { display: block; font-size: 1.12em }
 .worn small { display: block; color: #665060 }
-.worn .of { color: var(--ink) }
-.worn>small:first-child { float: right }
 .worn p { margin: calc(1*var(--px)) 0 }
-.brings img { width: calc(9*var(--px)); height: calc(9*var(--px)); margin-right: calc(2*var(--px)); vertical-align: -.2em }
-.worn .brings strong { color: var(--sea) }
-#tip .brings .change { display: inline }
-.brings img { filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(1px 0 var(--ink)) drop-shadow(-1px 0 var(--ink)) drop-shadow(0 1px var(--ink)) drop-shadow(0 -1px var(--ink)) }
-#found :is(.brings,.sight) { display: inline-block; margin: 0 calc(8*var(--px)) 0 0 }
-.sight { font-size: .86em; font-style: italic; opacity: .72 }
-#found { flex: none; min-height: calc(25*var(--px)); padding-block: calc(2*var(--px)) }
-.themes { gap: calc(3*var(--px)) }
-.theme {
-  line-height: 1.15;
-  display: grid;
-  grid-template-columns: 1fr repeat(5,auto) calc(66*var(--px));
-  gap: calc(3*var(--px));
-  align-items: center;
-  padding: calc(1.5*var(--px));
-}
-.theme.done { background: #f7d08a }
-.theme>div:first-child { padding-left: calc(2*var(--px)) }
-.theme small { display: block; font-size: .8em; opacity: .75 }
-.theme .cell { height: calc(20*var(--px)) }
-.tally {
-  display: grid;
-  gap: calc(2*var(--px));
-  justify-items: end;
-  padding-right: calc(3*var(--px));
-  font-size: .9em;
-}
-.tally>b { display: flex; align-items: center; gap: calc(2.5*var(--px)) }
-.ribbon { height: calc(11*var(--px)) }
-.prize {
-  display: flex;
-  align-items: center;
-  gap: calc(2*var(--px));
-  font-weight: 700;
-  white-space: nowrap;
-}
-.prize>span { display: grid; grid-template-columns: 1fr auto; gap: calc(1.5*var(--px)) calc(5*var(--px)); margin-right: calc(3*var(--px)) }
-.prize .bar { grid-column: 1/3; height: calc(5*var(--px)) }
-.prize u { display: block; height: 100%; background: var(--sea) }
-.prize img { height: calc(9*var(--px)) }
-.trained small {
-  display: block;
-  font-size: .8em;
-  font-weight: 400;
-  color: var(--sea);
-  white-space: nowrap;
-}
-.trained {
-  display: flex;
-  align-items: center;
-  gap: calc(3*var(--px));
-  font-weight: 700;
-}
-.trained .pips { margin: 0 }
-.piece {
-  display: block;
-  background: center/100% auto no-repeat;
-  width: calc(40*var(--px));
-  height: calc(17*var(--px));
-  image-rendering: pixelated;
-}
 label.btn {
   display: inline-grid;
   place-items: center;
@@ -1842,7 +1657,7 @@ label.btn {
   vertical-align: middle;
 }
 .row .caught { display: inline-block; vertical-align: middle }
-.btn.two {
+.btn.pair {
   white-space: normal;
   font-size: .68em;
   line-height: 1;
@@ -2115,8 +1930,9 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 .stair.new::after { right: calc(-6*var(--px)); top: calc(-6*var(--px)) } /* past its border */
 .home .come { animation: settle .18s var(--come,.42s) backwards }
 @keyframes settle { from { opacity: 0 } }
+.home #fishname { padding-block: calc(1*var(--px)) calc(2*var(--px)) }
 .home #fishname small { font-size: .92em; opacity: .8 }
-.home #fishname:has(.gives) :is(b,small) { display: block }
+.home #fishname:has(.lasting) :is(b,small) { display: block }
 #tank {
   position: absolute;
   inset: 0;
@@ -2195,6 +2011,109 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 .worn small .change { color: var(--ink) }
 .card { grid-template-columns: minmax(0,1fr) }
 
+/* The boathouse wall. The picture is a canvas, and everything here lies over it */
+#menu.gearwall { color: #fff6dd; line-height: 1.2 }
+#wall { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
+.hooks[inert] { visibility: hidden }
+.hooks>*, #tag, .gives { position: absolute; box-sizing: border-box }
+.hooks p, #tag p, .gives p { margin: 0 }
+.gearwall .x { right: calc(1*var(--px)); top: 0; height: calc(16*var(--px)); z-index: 2 }
+.banner, .peg, .gearwall .faces .cell { all: unset; position: absolute; box-sizing: border-box }
+.banner { display: flex; align-items: center; justify-content: center; gap: calc(3*var(--px)) }
+.banner:is(:hover,:focus-visible) .patch { translate: 0 calc(-2*var(--px)) }
+.banner .pips, .sums .pips { margin: 0 }
+.gearwall .pips u { background: #482b40; box-shadow: 0 0 0 calc(1*var(--px)) #2a2138 }
+.gearwall .pips u.on { background: #ffbe3d }
+:is(.banner,.peg):focus-visible { outline: 0 }
+/* An arrow on what a copy has made better, until it is looked at */
+.peg .up { position: absolute; right: 0; top: 0; font-style: normal; font-size: .9em; line-height: 1; color: #ffbe3d; text-shadow: var(--dark) }
+.gearwall { --dark: 0 calc(1*var(--px)) #2a2138,calc(1*var(--px)) 0 #2a2138,calc(-1*var(--px)) 0 #2a2138,0 calc(-1*var(--px)) #2a2138 }
+
+.gearwall .faces { display: flex; align-items: center; gap: calc(1*var(--px)); left: calc(5*var(--px)); top: calc(26*var(--px)) }
+.gearwall .faces .cell { position: relative; width: calc(24*var(--px)); height: calc(18*var(--px)); padding: calc(2*var(--px)); background: #643a48; box-shadow: inset 0 0 0 calc(1*var(--px)) #2a2138; overflow: hidden }
+.gearwall .faces .cell.chosen { background: #3fb0aa; box-shadow: inset 0 0 0 calc(1*var(--px)) #fff6dd }
+.gearwall .faces .cell:is(:hover,:focus-visible) { box-shadow: inset 0 0 0 calc(1*var(--px)) #fff6dd }
+.gearwall .faces .away .face { filter: grayscale(1) brightness(.6) }
+
+.sums { display: grid; align-content: center; font-size: .92em; font-weight: 700; line-height: 1.1 }
+.sums p { display: flex; align-items: center; gap: calc(3*var(--px)); white-space: nowrap }
+.sums p span:not(.change) { flex: 1 }
+.sums p:not(:has(span)) { white-space: normal }
+.sums .lit { color: #ffbe3d }
+.sums .change { display: inline }
+.sums .up strong { color: #7ee8c8 } /* light */
+.sums .down strong { color: #ff7a60 } /* light */
+
+/* Selective Hooks, between the window and the angler */
+.picky .btn { width: 100%; min-width: 0; padding: 0 }
+.picky img { margin-right: calc(3*var(--px)) }
+
+/* What one of the crew earns, on a note beside the window */
+.gearwall .note { padding: calc(4*var(--px)); background: #fff6dd; color: var(--ink); font-size: .92em; box-shadow: inset 0 0 0 calc(1*var(--px)) #c8a88e,0 0 0 calc(1*var(--px)) var(--ink),calc(2*var(--px)) calc(3*var(--px)) 0 calc(1*var(--px)) #2a213855 }
+.gearwall .note .earns b { display: block; font-size: 1.7em; line-height: 1; color: var(--sea) }
+.gearwall .note small { display: block; line-height: 1.15 }
+.gearwall .note .road { display: block; margin: calc(4*var(--px)) 0 }
+.gearwall .note .road b { display: block }
+.gearwall .note .road img { width: calc(7*var(--px)); height: calc(7*var(--px)); margin-right: calc(2*var(--px)); vertical-align: calc(-1*var(--px)) }
+.gearwall .note .way { display: flex; gap: calc(1*var(--px)); margin: calc(2*var(--px)) 0 }
+.gearwall .note .way .bar { flex: 1; margin: 0; height: calc(5*var(--px)) }
+.gearwall .note .way u { display: block; height: 100%; background: var(--sea) }
+.gearwall .note .trained { font-weight: 700; display: flex; align-items: center; justify-content: space-between }
+.gearwall .note .trained .pips { margin: 0 }
+.gearwall .note .btn { width: 100%; margin-top: calc(3*var(--px)); padding: 0 }
+.gearwall .offered { padding: calc(8*var(--px)); font-size: 1em }
+.gearwall .offered h2 { margin: 0 0 calc(3*var(--px)) }
+.gearwall .offered .gets { display: grid; grid-template-columns: auto calc(38*var(--px)) 1fr; align-items: center; gap: calc(3*var(--px)); margin: calc(2*var(--px)) 0 }
+.gearwall .offered .gets img { width: calc(7*var(--px)); height: calc(7*var(--px)) }
+.gearwall .offered p:not(.gets) { margin: calc(4*var(--px)) 0 }
+
+/* The tag on whatever is pointed at */
+#tag { z-index: 1; width: max(124*var(--px),19em); max-width: calc(160*var(--px)); padding: calc(4*var(--px)) calc(5*var(--px)); background: #fff6dd; color: var(--ink); font-size: .92em; box-shadow: inset 0 0 0 calc(1*var(--px)) #c8a88e,0 0 0 calc(1*var(--px)) var(--ink); pointer-events: none }
+#tag>b { display: block; font-size: 1.2em; line-height: 1.1 }
+#tag .of { display: flex; margin: calc(1.5*var(--px)) 0; color: #665060; font-size: .92em }
+#tag .grade { margin-left: auto }
+#tag .deals, .gives .deals { display: flex; align-items: baseline; gap: calc(4*var(--px)); font-weight: 700 }
+#tag .deals b { font-size: 1.9em; line-height: 1.05; color: var(--sea) }
+#tag .next { margin-top: calc(2*var(--px)); color: #665060; font-size: .92em }
+/* The bar toward its next number, and what finding it again brings */
+#tag .grows, #tag .again { display: grid; grid-template-columns: 1fr auto; gap: calc(1*var(--px)) calc(5*var(--px)); align-items: center; margin-top: calc(3*var(--px)); font-size: .92em; line-height: 1.1; color: #665060 }
+#tag :is(.grows,.again) b { min-width: calc(24*var(--px)); text-align: right; font-size: 1.09em; color: var(--sea) }
+#tag .grows span+span { text-align: right }
+#tag .bar { margin: 0; height: calc(5*var(--px)) }
+#tag .bar u { display: block; height: 100%; background: #3fb0aa; animation: fills .35s ease-out }
+@keyframes fills { from { width: 0 } }
+#tag .brings { display: flex; align-items: baseline; gap: calc(4*var(--px)); margin-top: calc(2*var(--px)) }
+#tag .brings .pips { margin: 0; flex: none }
+#tag .brings:not(.lit) { color: #665060 }
+#tag .brings.lit { font-weight: 700 }
+#tag .next img { width: calc(8*var(--px)); height: calc(8*var(--px)); margin-right: calc(2*var(--px)); vertical-align: calc(-1.5*var(--px)) }
+#tag .change { display: inline }
+#tag .does { margin-top: calc(2*var(--px)); color: var(--sea); font-weight: 700 }
+#tag .worns { display: inline-block; width: calc(11*var(--px)); height: calc(10*var(--px)); margin-right: calc(3*var(--px)); vertical-align: calc(-2*var(--px)); background: 0 0/100% 100% no-repeat; image-rendering: pixelated }
+#tag .now { margin-top: calc(3*var(--px)); padding-top: calc(2*var(--px)); border-top: calc(1*var(--px)) solid #c8a88e; font-size: .92em; line-height: 1.1 }
+#tag .now small { display: block; color: #665060 }
+#tag .now .deals b { font-size: 1em }
+
+/* What is written beside a find that has just come out of its paper: on the wall, and for a legendary anywhere */
+.gives { width: calc(234*var(--px)); color: #fff6dd; text-align: left; font-size: 1.05em; line-height: 1.2; text-shadow: var(--dark,0 calc(1*var(--px)) #2a2138,calc(1*var(--px)) 0 #2a2138,calc(-1*var(--px)) 0 #2a2138,0 calc(-1*var(--px)) #2a2138); animation: given .3s 1.05s both }
+.gives.last { animation-delay: 1.5s }
+.gives>small { font-weight: 700; font-size: 1em; color: #ffbe3d }
+.gives>b { display: block; font-size: 1.9em; line-height: 1.05 }
+.gives .of { display: flex; margin: calc(2*var(--px)) 0 calc(4*var(--px)) }
+.gives .grade { margin-left: calc(6*var(--px)); text-shadow: none }
+.gives .deals { font-size: 1.15em }
+.gives .deals b { font-size: 2em; line-height: 1.05; color: #ffbe3d }
+.gives.last>p { font-weight: 700; font-size: 1.1em; margin-bottom: calc(5*var(--px)) }
+.gives.last>div { display: flex; gap: calc(6*var(--px)) }
+.gives .btn { text-shadow: none; padding: 0 calc(8*var(--px)) }
+/* What it would replace, while the button that puts it on is pointed at */
+.swaps { position: absolute; left: 0; top: calc(100% + 7*var(--px)); display: none; align-items: center; width: max-content; max-width: calc(270*var(--px)); padding: calc(3*var(--px)) calc(6*var(--px)) calc(3*var(--px)) 0; background: #fff6dd; color: var(--ink); font-size: .84em; line-height: 1.15; text-shadow: none; box-shadow: inset 0 0 0 calc(1*var(--px)) #c8a88e,0 0 0 calc(1*var(--px)) var(--ink); pointer-events: none }
+.gives .btn:first-child:is(:hover,:focus-visible)~.swaps { display: flex }
+.swaps .piece { flex: none; margin: 0 calc(-3*var(--px)) }
+.gives .swaps .deals { font-size: 1em; gap: calc(3*var(--px)) }
+.gives .swaps .deals b { font-size: 1.25em; color: var(--sea) }
+.swaps .lost { color: #ab3746 }
+@keyframes given { from { opacity: 0; visibility: hidden; translate: 0 calc(4*var(--px)) } }
 /* You and Otis */
 .friendly {
   display: flex;
@@ -2250,13 +2169,6 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 #tip .grows strong { color: var(--mint) }
 .spread .row b.long+.rare { font-size: .65em }
 
-/* A day someone's gear has changed */
-.date.brought { background: #f7d08a }
-#note .by { display: block; font-size: .86em }
-:is(#tip,#note,.told) .by b { display: inline; white-space: nowrap }
-.by .patch { margin: 0 calc(1.5*var(--px)) 0 calc(.5*var(--px)); vertical-align: -.25em }
-#note .by b { color: var(--sea) }
-#tip .by { display: block; white-space: nowrap }
 
 .had { display: flex; gap: calc(12*var(--px)); margin: calc(-2*var(--px)) 0 }
 .had span { display: flex; align-items: center; gap: calc(3*var(--px)); font-weight: 700; font-size: .9em }
@@ -2377,15 +2289,18 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 
 /* Achievements: a wall of pictures, and what the one you point at asks for */
 .board.feats { gap: calc(5*var(--px)) }
-.board .wall { justify-content: center; gap: calc(2*var(--px)); margin: 0 }
-.wall button:is(:hover,:focus-visible) { outline: calc(1.5*var(--px)) solid var(--ink); outline-offset: 0; filter: brightness(1.12) }
+.medals { display: grid; grid-template-columns: repeat(10,calc(32*var(--px))); justify-content: center; gap: calc(2*var(--px)) }
+.medals button:is(:hover,:focus-visible) { outline: calc(1.5*var(--px)) solid var(--ink); outline-offset: 0; filter: brightness(1.12) }
 .won.dark { filter: grayscale(1) brightness(.62) }
+/* The same frame as the pictures have on their sheet: ink, an edge lit from the left and above, ink again, and no corners */
 .won.mystery {
+  --b: calc(2*var(--px));
   display: grid;
   place-items: center;
   box-sizing: border-box;
   background: #e4d0b4;
-  box-shadow: inset 0 0 0 var(--px) #986c62;
+  box-shadow: inset 0 0 0 var(--px) #2a2138, inset var(--b) var(--b) #c8a88e, inset calc(-1*var(--b)) calc(-1*var(--b)) #986c62, inset 0 0 0 calc(3*var(--px)) #2a2138;
+  clip-path: polygon(0 var(--px),var(--px) var(--px),var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)));
   color: #7a3a36;
   font-size: calc(14*var(--px));
   font-weight: 700;
@@ -2495,7 +2410,6 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 .line-end { display: none }
 #top:has(>#pots:not([hidden])) { row-gap: calc(3*var(--px)) }
 #top:has(>#pots:not([hidden])) .line-end { display: block; width: 100% }
-#top:has(>#pots:not([hidden])) #buffs { display: flex; gap: calc(3*var(--px)); width: 100% }
 #top:has(>#pots:not([hidden])) #perks:not(:empty) { margin-top: calc(3*var(--px)) }
 #top:has(>#shells:not([hidden])):has(>#pots[hidden]) :is(#wallet,#buffs) { display: none }
 /* The old lens, a piece at a time */
@@ -2595,29 +2509,231 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 /* Somebody has something to say: three dots beside their head, one after the other. chat.ts says where */
 #wants {
   position: absolute;
-  translate: -50% -100%;
+  translate: calc(-5*var(--px)) calc(-100% - 4*var(--px)); /* the tip of its tail is what stands there */
   height: calc(5*var(--px));
   gap: calc(2*var(--px));
   padding: 0 calc(2*var(--px));
   pointer-events: none;
   animation: speak .35s ease-out;
 }
-#wants:after {
+/* The tails open the lower edge of the bubble they hang from: scripts/draw-tail.mjs */
+:is(#wants,#said):after {
   content: '';
   position: absolute;
-  left: calc(1*var(--px));
-  top: calc(100% + 1*var(--px));
-  width: calc(5*var(--px));
-  height: calc(4*var(--px));
-  background: var(--paper);
-  clip-path: polygon(0 0,100% 0,0 100%);
+  top: 100%;
+  width: calc(8*var(--px));
+  height: calc(8*var(--px));
+  background: url(assets/ui/tail.png) 0 0/200% 100% no-repeat;
+  image-rendering: pixelated;
 }
+#wants:after { left: 0; background-position-x: 100% }
+#said:after { left: calc(50% + var(--tail,0px)); translate: -50% 0 }
 #wants i { width: calc(2*var(--px)); height: calc(2*var(--px)); background: var(--ink); animation: dots 1.8s steps(1) infinite }
 #wants i:nth-child(2) { animation-delay: .25s }
 #wants i:nth-child(3) { animation-delay: .5s }
 @keyframes dots { 0% { translate: 0 calc(-1*var(--px)) } 15% { translate: 0 0 } }
 #said s { visibility: hidden; text-decoration: none }
 .talking :is(#hint,#collect) { visibility: hidden }
+/* The open sea: what counts there, the words of a fight, Maren's scale, and the chart, which is laid out in the pixels of its own picture */
+.sails > :is(#side,#log), .sails #top > :is(#wallet,#hold,#buffs) { display: none }
+.sea-pic {
+  flex: none;
+  display: inline-block;
+  width: calc(var(--wide,16)*var(--px));
+  height: calc(var(--wide,16)*var(--px));
+  image-rendering: pixelated;
+  background: url(assets/ocean-icons.png) calc(-1*var(--wide,16)*var(--n)*var(--px)) 0/calc(7*var(--wide,16)*var(--px)) 100% no-repeat;
+}
+#kilos { gap: calc(2*var(--px)) }
+:is(#kilos,.spend) .sea-pic { --wide: 12; margin: calc(-1*var(--px)) 0 }
+#kilos i:last-child:not(.sea-pic) { color: var(--sea) }
+#bites { gap: calc(2.5*var(--px)) }
+#bites i { width: calc(6*var(--px)); height: calc(6*var(--px)); background: #c8a88e; outline: calc(.7*var(--px)) solid var(--ink) }
+#bites .filled { background: #3fb0aa }
+#bites .missed { background: linear-gradient(45deg,#643a48 44%,#fff6dd 44% 56%,#643a48 56%) }
+/* What to do with the line: gold for what to do now, green while you do it, red for what to stop. What to press is shown the way it should be, down or up. */
+#hint.bare { white-space: nowrap }
+#hint:is(.doing,.rest), #hint:is(.doing,.rest) :is(.press,.key,.button) { animation: none }
+#hint:is(.doing,.rest) { color: var(--mint) }
+#hint.doing .press { background-position-x: 100% }
+#hint.doing :is(.key,.button) { translate: 0 var(--px); box-shadow: 0 0 0 var(--px) var(--ink),0 var(--px) 0 var(--px) #c8a88e,0 var(--px) 0 calc(2*var(--px)) var(--ink) }
+#hint.rest .press { background-position-x: 0 }
+#hint.stop { color: #ff6a55; font-size: calc(13*var(--px)); animation: nudge .36s ease-in-out infinite } /* light */
+#hint.stop .press { animation: lift .5s steps(1) infinite }
+#hint.stop :is(.key,.button) { animation: up .5s steps(1) infinite }
+@keyframes lift { 0% { background-position-x: 100% } 40% { background-position-x: 0 } }
+@keyframes up { 0% { translate: 0 var(--px) } 40% { translate: 0 0 } }
+.pop.snapped {
+  display: grid;
+  justify-items: center;
+  gap: calc(2*var(--px));
+  color: #ff6a55; /* light */
+  font-size: calc(14*var(--px));
+  line-height: 1;
+  animation: rise 2.8s ease-out;
+}
+.pop.snapped small { font-size: calc(10*var(--px)); color: var(--paper) }
+/* Why, during the first fight, which waits for whoever is reading */
+#taught {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(9*var(--px));
+  translate: -50% 0;
+  padding: calc(3*var(--px)) calc(8*var(--px));
+  font-size: calc(10*var(--px));
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: says .18s steps(3);
+}
+#taught b { color: #ab3746 }
+/* Maren */
+#speech[data-who=maren] { bottom: auto; width: calc(229*var(--px)) }
+#speech[data-who=maren] .btn { padding-inline: calc(1*var(--px)) }
+#hail { z-index: 1; translate: none; width: calc(34*var(--px)); height: calc(56*var(--px)) }
+#hail:before { visibility: hidden }
+#game:has(>#haul:not([hidden])) :is(#sea-chart,#depart,#weigh) { visibility: hidden } /* what the fish had swallowed comes first */
+#weigh {
+  position: absolute;
+  z-index: 1;
+  left: calc((352 + var(--beside))*var(--px));
+  top: calc((3 + var(--above))*var(--px));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  font-weight: 700;
+  color: var(--paper);
+  text-shadow: 0 0 calc(1.5*var(--px)) var(--ink), 0 var(--px) 0 var(--ink), var(--px) 0 0 var(--ink), calc(-1*var(--px)) 0 0 var(--ink), 0 calc(-1*var(--px)) 0 var(--ink);
+}
+#weigh small { font-size: calc(10*var(--px)) }
+#weigh strong { font-size: calc(26*var(--px)); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums }
+#weigh em { font-style: normal; font-size: calc(12*var(--px)); line-height: 1.15; color: var(--mint) }
+#weigh em i { display: inline-block; animation: bounces .7s ease-in-out calc(var(--n)*40ms) infinite }
+#weigh span { font-size: calc(9*var(--px)) }
+@keyframes bounces { 40% { translate: 0 calc(-2*var(--px)) } }
+#depart { position: absolute; z-index: 2; left: calc((134 + var(--beside))*var(--px)); top: calc((230 + var(--above))*var(--px)); translate: -50% -50% }
+#depart .btn { min-height: calc(22*var(--px)); padding: 0 calc(14*var(--px)); font-size: calc(9*var(--px)) }
+#sea-chart {
+  position: absolute;
+  z-index: 1;
+  left: calc((262 + var(--beside))*var(--px));
+  top: calc((14 + var(--above))*var(--px));
+  width: calc(212*var(--px));
+  height: calc(230*var(--px));
+  image-rendering: pixelated;
+  background: url(assets/ocean-chart.png) 0 0/100% 100%;
+  color: var(--ink);
+  animation: unrolls .34s steps(6);
+}
+@keyframes unrolls { from { clip-path: inset(0 0 92% 0); translate: 0 calc(-6*var(--px)) } to { clip-path: inset(0) } }
+#sea-chart > * { position: absolute }
+#sea-chart h2 { left: calc(60*var(--px)); top: calc(4*var(--px)); font-size: calc(10*var(--px)); line-height: 1 }
+.spend { left: calc(60*var(--px)); top: calc(14*var(--px)); display: flex; align-items: center; gap: calc(2*var(--px)); font-size: calc(8*var(--px)); line-height: 1; white-space: nowrap }
+.spend b { color: var(--sea); font-size: calc(9*var(--px)) }
+.logged { left: calc(9*var(--px)); top: calc((33 + 34*var(--i))*var(--px)); width: calc(96*var(--px)); height: calc(34*var(--px)) }
+.logged i, .deep { position: absolute; inset: 0; background: url(assets/ocean-log.png) 0 calc(-34*var(--i)*var(--px))/calc(192*var(--px)) auto no-repeat }
+.logged.landed i { background-position-x: calc(-96*var(--px)) }
+.logged.far i { opacity: .42 }
+.logged span { position: absolute; left: calc(7*var(--px)); bottom: calc(-2*var(--px)); line-height: 1; white-space: nowrap; text-shadow: 0 0 var(--px) var(--paper), 0 0 var(--px) var(--paper), 0 0 calc(2*var(--px)) var(--paper) }
+.logged b { color: #ab3746 }
+/* The line that was let down so far, with a hook on its end */
+.sounding { left: calc(107*var(--px)); top: calc(29*var(--px)); width: var(--px); height: calc((34*var(--reach) - 10)*var(--px)); background: #ab3746; transition: height .8s cubic-bezier(.4,0,.2,1.3) }
+.sounding:after { content: ''; position: absolute; left: calc(-4*var(--px)); bottom: calc(-5*var(--px)); width: calc(3*var(--px)); height: calc(4*var(--px)); border: var(--px) solid #ab3746; border-top: 0 }
+.sea-ware {
+  left: calc(114*var(--px));
+  top: calc((33 + 28*var(--i))*var(--px));
+  width: calc(92*var(--px));
+  height: calc(26*var(--px));
+  display: grid;
+  grid-template: "p n n" auto "p w w" auto "r r c" 1fr/calc(18*var(--px)) auto 1fr;
+  align-items: center;
+  column-gap: var(--px);
+  padding: calc(1.5*var(--px)) calc(4*var(--px)) calc(1.5*var(--px)) calc(2*var(--px));
+  text-align: left;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--px) #643a48, var(--px) calc(2*var(--px)) 0 var(--px) #c8a88e;
+}
+.sea-ware:nth-of-type(odd) { rotate: -.4deg }
+.sea-ware:nth-of-type(even) { rotate: .5deg }
+.sea-ware .sea-pic { grid-area: p }
+.sea-ware b { grid-area: n; font-size: calc(8*var(--px)) }
+.sea-ware > span:not(.ranks) { grid-area: w; font-weight: 500; white-space: nowrap }
+.sea-ware .ranks { grid-area: r; padding-left: calc(2*var(--px)) }
+.sea-ware>em { grid-area: c; justify-self: end; font-style: normal; font-size: calc(8*var(--px)); color: var(--sea) }
+.sea-ware:enabled { box-shadow: 0 0 0 var(--px) #643a48, 0 0 0 calc(2*var(--px)) var(--gold), var(--px) calc(3*var(--px)) 0 var(--px) #c8a88e }
+.sea-ware:enabled:hover { filter: brightness(1.05); translate: 0 calc(-1*var(--px)) }
+.sea-ware:disabled { background: #e4d0b4; color: #643a48 }
+.sea-ware:disabled :is(em,strong) { color: #643a48 }
+.deep {
+  --at: calc(4 + var(--i));
+  inset: auto;
+  left: calc((-11 + 64*var(--i) + 3*var(--i)*(var(--i) - 1))*var(--px));
+  top: calc((187 + 4*(var(--i) - 1)*(var(--i) - 1))*var(--px));
+  width: calc(96*var(--px));
+  height: calc(34*var(--px));
+  background-position-y: calc(-34*var(--at)*var(--px));
+  opacity: .75;
+}
+#sea-chart p { left: 0; right: 0; top: calc(177*var(--px)); text-align: center; line-height: 1; color: #93d3e8 }
+#sea-chart p.soon { color: #f7d08a }
+#sea-chart p.soon:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(26*var(--px));
+  width: calc(60*var(--px));
+  height: calc(26*var(--px));
+  translate: -50% 0;
+  background: radial-gradient(closest-side,#f7d08a99,transparent);
+  animation: warms 2.6s ease-in-out infinite;
+}
+@keyframes warms { 50% { opacity: .45 } }
+/* What lies under the open sea: the second leaf of Maren's chart, and what a trip with the net counts */
+.sea-pic.low { background: url(assets/below-icons.png) calc(-1*var(--wide,16)*var(--n)*var(--px)) 0/calc(4*var(--wide,16)*var(--px)) 100% no-repeat }
+#sea-chart.under-sea { background-image: url(assets/below-chart.png) }
+#sea-chart .turns {
+  left: 50%;
+  top: calc(196*var(--px));
+  translate: -50% 0;
+  padding: calc(3*var(--px)) calc(8*var(--px));
+  font-size: calc(9*var(--px));
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #643a48;
+  background: #f7d08a;
+  box-shadow: 0 0 0 var(--px) var(--ink), 0 calc(2*var(--px)) 0 var(--px) var(--ink);
+}
+#sea-chart .turns:hover { filter: brightness(1.06); translate: -50% calc(-1*var(--px)) }
+#sea-chart .turns:before { content: ''; display: inline-block; vertical-align: calc(1*var(--px)); margin-right: calc(4*var(--px)); border: calc(3*var(--px)) solid transparent; border-top-color: currentColor; border-bottom-width: 0 }
+#sea-chart .turns.up { left: calc(160*var(--px)); top: calc(184*var(--px)); padding-inline: calc(5*var(--px)); font-size: calc(8*var(--px)) }
+#sea-chart .turns.up:before { border: calc(3*var(--px)) solid transparent; border-bottom-color: currentColor; border-top-width: 0 }
+.met {
+  left: calc(13*var(--px));
+  top: calc((35 + 15.6*var(--i))*var(--px));
+  width: calc(98*var(--px));
+  height: calc(14*var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(3*var(--px));
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff6dd;
+  text-shadow: 0 0 var(--px) #1c3a5e, 0 0 var(--px) #1c3a5e, 0 0 calc(2*var(--px)) #1c3a5e;
+}
+.met .fish { flex: none }
+.met .fish.unseen { filter: brightness(0) opacity(.6) }
+.met.far { opacity: .5 }
+.met b { color: #f7d08a }
+.under-sea .sounding { top: calc(30*var(--px)); height: calc((15.6*var(--reach) + 1)*var(--px)); background: #f7d08a }
+.under-sea .sounding:after { border-color: #f7d08a }
+.under-sea .sea-ware { top: calc((38 + 33*var(--i))*var(--px)) }
+#bites b { margin-left: calc(3*var(--px)); font-variant-numeric: tabular-nums }
+#bites .full { color: var(--sea) }
 /* The title screen. The picture behind it is the game's own. */
 #title {
   position: absolute;
@@ -2657,16 +2773,16 @@ button.date:hover, .date:focus-visible { background: #f7d08a; outline: 0 }
 @keyframes title-bob { 0%, 100% { transform: none } 50% { transform: translateY(1px) } }
 @keyframes title-wink { 0%, 100% { opacity: 1 } 88% { opacity: .35 } 94% { opacity: 0 } }
 
-.titled > :is(#spots,#top,#side,#goal,#gear,#home,#log,#metres,#load,#run,#abilities,#collect,#route,#hint,#tackle,#duel,#shoo,.pop) { visibility: hidden }
+.titled > :is(#spots,#top,#side,#onward,#gear,#home,#log,#metres,#load,#brim,#run,#abilities,#collect,#route,#hint,#tackle,#duel,#shoo,#meet,.pop) { visibility: hidden }
 .titled .spot, .titled .parcel, .titled .prop { visibility: hidden }
 .titled [data-do=title] { display: none }
-.begun > :is(#top,#side,#goal,#gear,#spots,#collect,#hint) { animation: appear .9s ease-out }
+.begun > :is(#top,#side,#onward,#gear,#spots,#collect,#hint) { animation: appear .9s ease-out }
 
 /* From one voyage to another: the picture goes dark, the page starts again, and the other one comes up. */
 #game.fading { opacity: 0; transition: opacity .35s ease-in; pointer-events: none }
 #game.arriving { animation: appear .7s ease-out }
 /* The calendar that hangs over the dock while one season turns into the next */
-.passing :is(#top,#goal,#side,#gear,#home,#perks,#log,#metres,#load,#run,#abilities,#collect,#route,.pop,#tip,#hint,#spots,.reward,.flying) { visibility: hidden }
+.passing :is(#top,#onward,#side,#gear,#home,#perks,#log,#metres,#load,#brim,#run,#abilities,#collect,#route,.pop,#tip,#hint,#spots,.reward,.flying) { visibility: hidden }
 #passing { position: absolute; left: calc(16*var(--px)); top: 0; z-index: 2; pointer-events: none }
 .hung { position: relative; width: calc(98*var(--px)); padding-top: calc(16*var(--px)); animation: lower .4s steps(8) }
 .hung:before, .hung:after {
@@ -3191,96 +3307,66 @@ button.no { animation: no .24s steps(1) }
   :is(#menu,#leaving,#spots,#tip), :is(#menu,#leaving) *, :is(#menu,#leaving) :before, :is(#menu,#leaving) :after { animation: none!important }
   #bird { display: none }
 }
-/* The goal bar, in the middle of the window, as high as everything else along the top. Its words are on the water that fills it.
-   Whoever looks out of the window at its end is cut from eyes-bar.png, and on a page from eyes.png: a row for each step, four pictures in each. */
-#goal {
+/* What there is to do about the seasons, in the middle of the window at the dock, as high as everything else along the top */
+#onward {
   position: absolute;
-  left: calc(50% - 80*var(--px));
+  left: 50%;
   top: calc(5*var(--px));
-  width: calc(160*var(--px));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: calc(4*var(--px));
   height: calc(18*var(--px));
-  color: var(--paper);
+  border-image-source: url(assets/ui/cream.png);
+  white-space: nowrap;
 }
-#goal:disabled { pointer-events: none }
-#goal:enabled:hover { filter: brightness(1.07) }
+#onward[hidden] { display: none }
+#onward.sea { border-image-source: url(assets/ui/sea.png) }
+#onward.gold { border-image-source: url(assets/ui/gold.png) }
+#onward span { display: flex; align-items: center; gap: calc(2*var(--px)); font-variant-numeric: tabular-nums }
+#onward img { width: calc(9*var(--px)); height: calc(9*var(--px)) }
+#onward.calls { animation: beckon 1.9s ease-in-out infinite }
+@keyframes beckon { 50% { transform: translateY(calc(-2*var(--px))) } }
+/* The way down to whoever waits in the lake, over the angler's head */
+#meet {
+  position: absolute;
+  z-index: 1;
+  translate: calc(-26*var(--px)) -100%;
+  display: flex;
+  gap: calc(3*var(--px));
+  white-space: nowrap;
+  animation: pops .42s ease-out;
+}
+#meet[hidden] { display: none }
+@keyframes pops {
+  0% { transform: translateY(calc(9*var(--px))) scale(.6); opacity: 0 }
+  55% { transform: translateY(calc(-3*var(--px))) scale(1.05); opacity: 1 }
+}
+#meet .btn { display: flex; align-items: center; gap: calc(3*var(--px)); height: calc(18*var(--px)); padding: 0 calc(2*var(--px)) }
+#meet .key, #meet .button { margin-left: calc(1*var(--px)) }
+#meet .key { padding: 0 calc(1*var(--px)); border-width: calc(2*var(--px)); border-image-width: calc(3*var(--px)) }
+/* It points down at him */
+#meet .btn:first-child:after {
+  content: '';
+  position: absolute;
+  left: calc(16*var(--px));
+  bottom: calc(-8*var(--px));
+  width: calc(7*var(--px));
+  height: calc(4*var(--px));
+  background: var(--ink);
+  clip-path: polygon(0 0,100% 0,100% 25%,86% 25%,86% 50%,71% 50%,71% 75%,57% 75%,57% 100%,43% 100%,43% 75%,29% 75%,29% 50%,14% 50%,14% 25%,0 25%);
+}
 .eyes {
-  --s: calc(34*var(--px));
+  --s: calc(18*var(--px));
   flex: none;
   width: var(--s);
   height: var(--s);
-  background: url(assets/eyes.png) calc(-1*var(--way,0)*var(--s)) calc(-1*var(--step,4)*var(--s))/calc(4*var(--s)) auto;
+  margin: 0 0 0 calc(-3*var(--px));
+  background: url(assets/eyes.png) calc(-1*var(--way,0)*var(--s)) 0/calc(4*var(--s)) var(--s);
   image-rendering: pixelated;
 }
-#goal-eyes { --s: calc(18*var(--px)); position: absolute; right: 0; top: 0; background-image: url(assets/eyes-bar.png) }
-#goal-body {
-  position: absolute;
-  inset: 0 calc(12*var(--px)) 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 calc(6*var(--px)) 0 calc(3*var(--px));
-  border: calc(4*var(--px)) solid transparent;
-  border-image: url(assets/ui/cream.png) 7 fill/calc(4*var(--px));
-  white-space: nowrap;
-  text-shadow: 0 var(--px) #1c3a5e,var(--px) var(--px) #1c3a5e;
-}
-#goal-says, #goal-count { position: relative }
-#goal-count { font-weight: 700; font-size: .95em; font-variant-numeric: tabular-nums }
-#goal-count em { font-style: normal; color: #93d3e8 }
-#goal-track {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  background: #1c3a5e;
-  outline: var(--px) solid var(--ink);
-  box-shadow: inset 0 var(--px) #1c3a5e;
-}
-/* A mark for each quarter */
-#goal-track:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg,#0000 calc(100% - 1*var(--px)),#fff6dd55 0) 0/25% 100%;
-  clip-path: inset(0 calc(1*var(--px)) 0 0);
-}
-#goal-fill { position: relative; background: linear-gradient(#93d3e8 0 calc(1*var(--px)),#3fb0aa 0 calc(4*var(--px)),#24708c 0 calc(8*var(--px)),#24708c 0) }
-#goal-more { background: repeating-linear-gradient(90deg,#a8f4e466 0 calc(2*var(--px)),#a8f4e422 0 calc(4*var(--px))) } /* aboard, and not sold yet */
-#goal-edge { position: absolute; right: 0; top: 0; width: var(--px); height: 100%; background: #fff6dd } /* thin, or it hides a digit on its way */
-/* Lake Pearls to spend, beside it */
-#goal-pearls { position: absolute; left: calc(100% + 3*var(--px)); top: 0; font-weight: 700 }
-#goal-pearls img { width: calc(10*var(--px)) }
-
-#goal.gulp #goal-track { animation: gulp .22s ease-out }
-@keyframes gulp { 40% { transform: scaleY(1.2); filter: brightness(1.25) } }
-#goal.stirred .eyes { animation: rouse .7s ease-out }
-@keyframes rouse {
-  15% { transform: scale(1.7) rotate(-7deg) }
-  35% { transform: scale(1.45) rotate(6deg) }
-  55% { transform: scale(1.25) rotate(-4deg) }
-  75% { transform: scale(1.05) rotate(2deg) }
-}
-#game.rumble #lake { animation: rumble .55s steps(8) }
-@keyframes rumble {
-  20% { transform: translate(var(--px),0) }
-  40% { transform: translate(calc(-1*var(--px)),var(--px)) }
-  60% { transform: translate(var(--px),0) }
-  80% { transform: translate(0,var(--px)) }
-}
-/* Full: it is a button now, gold while somebody waits and sea green once they are calm, with dark words like any other. It can wait forever. */
-#goal:is(.ready,.done) { color: var(--ink) }
-#goal:is(.ready,.done) #goal-body { text-shadow: none }
-#goal:is(.ready,.done) #goal-track:after { background: none }
-#goal:is(.ready,.done) #goal-edge { display: none }
-#goal.ready #goal-body { border-image-source: url(assets/ui/gold.png) }
-#goal.ready #goal-fill { background: linear-gradient(#fff6dd 0 calc(1*var(--px)),#ffbe3d 0 calc(5*var(--px)),#f69c4c 0 calc(8*var(--px)),#de7432 0) }
-#goal.ready:enabled { animation: beckon 1.9s ease-in-out infinite }
-@keyframes beckon { 50% { transform: translateY(calc(-2*var(--px))) } }
-#goal.ready .eyes { animation: glare 1.9s ease-in-out infinite }
-@keyframes glare { 50% { transform: scale(1.08) } }
-#goal.done #goal-body { border-image-source: url(assets/ui/sea.png) }
-#goal.done #goal-fill { background: linear-gradient(#fff6dd 0 calc(1*var(--px)),#93d3e8 0 calc(5*var(--px)),#3fb0aa 0 calc(8*var(--px)),#3fb0aa 0) }
 @media(prefers-reduced-motion:reduce) {
-  #goal, #goal *, #game.rumble #lake { animation: none!important }
+  #onward, #meet { animation: none!important }
 }
 
 /* The pearls it gives */
@@ -3291,24 +3377,11 @@ button.no { animation: no .24s steps(1) }
   translate: -50% 0;
   z-index: 3;
   font-size: 1.5em;
-  animation: reward 6.4s ease-out both;
+  animation: reward 4.2s ease-out both;
 }
 .reward img { width: calc(14*var(--px)); height: calc(14*var(--px)) }
 .reward.richer b { animation: swell .3s ease-out }
 @keyframes reward { 0% { opacity: 0 } 5%, 94% { opacity: 1 } to { opacity: 0 } }
-
-/* What a full bar opens */
-.meeting { display: flex; align-items: center; gap: calc(8*var(--px)); font-size: 1.15em }
-.meeting .eyes { animation: glare 1.9s ease-in-out infinite }
-.fate.met { margin: calc(4*var(--px)) 0; font-size: 1em }
-.fate.met p { display: grid; grid-template-columns: calc(62*var(--px)) 1fr }
-.fate.met b { width: auto }
-.fate.met p:first-child b { color: var(--sea) }
-.fate.met .costs>b { color: var(--brick) }
-.fate.met .coin { margin-right: calc(3*var(--px)) }
-.fate.met p+p { margin-top: calc(3*var(--px)) }
-.gentler { display: flex; align-items: center; justify-content: space-between; gap: calc(6*var(--px)); margin: calc(3*var(--px)) 0 }
-.fate.met img { width: calc(9*var(--px)); height: calc(9*var(--px)); vertical-align: -.2em }
 
 /* What Lake Pearls buy: three short branches side by side */
 .board:has(.branches) { width: calc(432*var(--px)) }
@@ -3332,12 +3405,13 @@ button.no { animation: no .24s steps(1) }
 .gem>b, .gem>span { grid-column: 2 }
 .gem>span { font-size: .9em; line-height: 1.12 }
 .gem .change { white-space: nowrap }
+.gem.has .change strong { color: var(--ink) }
 .gem footer { grid-column: 3; grid-row: 1/3; display: grid; justify-items: center; gap: calc(1*var(--px)); margin: 0 }
 .gem footer>img { width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain }
 .gem .btn { white-space: nowrap }
 
 /* Out with a season's boss. Only the sign that leads home and the settings stay. */
-.facing > :is(#top,#side,#goal,#perks,#log,#tackle,#collect,#abilities) { visibility: hidden }
+.facing > :is(#top,#side,#perks,#log,#tackle,#collect,#abilities) { visibility: hidden }
 #boss {
   position: absolute;
   left: 50%;
@@ -3355,12 +3429,13 @@ button.no { animation: no .24s steps(1) }
 }
 #boss[hidden] { display: none }
 #boss b { color: #fff6dd }
-#boss span { display: flex; align-items: center; gap: calc(3*var(--px)) }
+#boss>span { display: flex; align-items: center; gap: calc(3*var(--px)) }
 #boss .with { font-style: normal }
 #boss .key { text-shadow: none }
 #boss[data-kind=name] { bottom: calc(26*var(--px)); animation: appear .5s ease-out }
 #boss[data-kind=name] b { font-size: calc(24*var(--px)); line-height: 1 }
 #boss[data-kind=low] { bottom: calc(5*var(--px)) }
+#boss[data-kind=asks] { bottom: calc(14*var(--px)); animation: appear 1.1s ease-out }
 #boss[data-kind=top] { top: calc(14*var(--px)); animation: appear .5s ease-out }
 #boss[data-kind=top] b { font-size: 1.4em }
 #boss[data-kind=lost] { bottom: calc(10*var(--px)); animation: appear .5s ease-out }
@@ -3416,7 +3491,7 @@ button.no { animation: no .24s steps(1) }
 .starts .card>span { font-size: .92em }
 .card .kit { width: 100%; align-self: center }
 .kit li { display: grid; grid-template-columns: calc(10*var(--px)) 1fr auto; align-items: center; gap: calc(2*var(--px)); text-align: left; font-size: .92em }
-.kit li>img, .kit .sign { justify-self: center; width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain; text-align: center }
+.kit li>img { justify-self: center; width: calc(9*var(--px)); height: calc(9*var(--px)); object-fit: contain; text-align: center }
 .kit li>b { font-weight: 500; font-size: 1em }
 .kit .same { opacity: .6 }
 .card .had { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin: 0; gap: calc(3*var(--px)) }
@@ -3425,8 +3500,8 @@ button.no { animation: no .24s steps(1) }
 :root { --hand: var(--hand-rest) }
 * { cursor: var(--hand)!important }
 .drawn * { cursor: none!important }
-:where(button,label.btn,[data-find].ready,#legend [data-find],#tank.two,:is(#tank,#room)[data-hand=point]) { --hand: var(--hand-point) }
-:where(button,label.btn,[data-find].ready,#legend [data-find],#tank.two,#tank[data-hand=point],#room,#lake):active { --hand: var(--hand-press) }
+:where(button,label.btn,[data-find].ready,#tank.two,:is(#tank,#room)[data-hand=point]) { --hand: var(--hand-point) }
+:where(button,label.btn,[data-find].ready,#tank.two,#tank[data-hand=point],#room,#lake):active { --hand: var(--hand-press) }
 button:disabled { --hand: var(--hand-rest) }
 #spot-pet, :is(#tank,#room)[data-hand=pet] { --hand: var(--hand-pet) }
 :where(#sea,input[type=range]) { --hand: var(--hand-open) }
@@ -3462,7 +3537,7 @@ button:disabled { --hand: var(--hand-rest) }
   image-rendering: pixelated;
 }
 .button.wide { border-radius: calc(2*var(--px)) }
-.button.face { width: calc(11*var(--px)); padding: 0 0 calc(1*var(--px)); border-radius: 50%; background: #1c3a5e }
+.button.round { width: calc(11*var(--px)); padding: 0 0 calc(1*var(--px)); border-radius: 50%; background: #1c3a5e }
 .button svg { display: block; margin-top: calc(1*var(--px)) }
 :is(#duel,#tip) .button { background: #44587d } /* these are as dark as a button */
 /* In the colors people know them by */

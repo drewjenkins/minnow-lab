@@ -11,9 +11,15 @@ Wide Water
 Rain on the Boathouse
 Full Sail
 Last Light Home
-The Garden Below
+Nobody on the Water
+The Long Way Home
+Small Lights
 The Lamp Stays Lit
 Old Mumbles' Complaint
+Loopy Lou's Tango
+Manny's Waltz
+Sir Percy's March
+Gumbo's Shuffle
 Original arrangements rendered with Walzer 0.2.0 by Dominik Scholz
 https://github.com/DominikScholz/walzer
 Piano, harp, vibraphone, marimba and kalimba from the
@@ -24,7 +30,7 @@ from the same library, edited
 Bass drum, ocean drum and log drum in the big fights from there too
 Soft kick by tripjazz, CC0 1.0
 https://freesound.org/people/tripjazz/sounds/511139/
-Strings, flute, clarinet, choir, guitars, accordion, celesta, music box
+Strings, flute, clarinet, French horn, choir, guitars, accordion, celesta, music box, glockenspiel, timpani
 and bass from FluidR3 by Frank Wen, MIT, by way of WebAudioFont
 https://github.com/felixroos/webaudiofontdata
 

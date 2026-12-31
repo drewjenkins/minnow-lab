@@ -39,9 +39,9 @@ Coarse dots belong to rain, snow and storms. On a clear day the sky, the haze an
 ### Let the weather build
 Proposal
 
-Weather does not turn from one moment to the next. A scene that ends in a storm already starts in the rain, and the rest comes up over several seconds while something else happens. This began with a note on the opening: "Maybe we just start the game and it's doing this hard raining and you go out and catch your first fish. That way it's not so just harsh of a weather swap."
+Weather does not turn from one moment to the next. A storm comes up over several seconds while something else happens: first the light goes, then a few drops fall, then the wind and the waves rise. This began with two notes on the opening. The first was about a change within two seconds, "so just harsh of a weather swap". The second says how it goes: "on the way back, we start the cinematic, the weather starts to change, waters get choppy, we make it back and full storm starts".
 
-- Right: [It rains from the start, and the storm closes in on the way home](look/build-right.mp4)
+- Right: [A calm evening, the first drops on the way home, and the storm at the dock](look/build-right.mp4)
 - Wrong: [A sunset that is a stormy night two seconds later](look/build-wrong.mp4)
 
 ### Light every place the way the storm is lit
