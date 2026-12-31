@@ -121,7 +121,7 @@ A pause belongs after the click. It never touches the timing of a lift and never
 ### Show one big message at a time
 Proposal
 
-The next one waits its turn. Small numbers have one place beside the line, and the next lift replaces them.
+The next one waits its turn. Small numbers have one place beside the line, and the next lift replaces them. A full hold goes before everything else, because nobody noticed it while it had to wait.
 
 - Right: [A first trip: one price, then the next cast](feel/message-right.mp4)
 - Wrong: [Late in the first season: eight messages for one lift](feel/message-wrong.mp4)
