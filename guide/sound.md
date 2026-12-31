@@ -90,6 +90,15 @@ When the view itself is under water, nothing is muffled. Every hit has weight be
 
 - Check: python lab/listen/mix.py
 
+### Give a huge splash all its layers
+Approved 30 December
+
+When something huge leaps out of the water and lands in it, one plop is never enough, however low it is played. It takes a smack, a deep hit, a wall of water and the rain that falls back from it, and it is one of the loudest moments of a trip.
+
+- Right: [A marlin leaps and comes down](sound/splash-right.m4a)
+- Wrong: [The same leap before, like a pebble](sound/splash-wrong.m4a)
+- Check: python lab/listen/mix.py
+
 ### Let the song follow the trip
 Approved 30 December
 
@@ -97,6 +106,14 @@ Songs come in layers, and the layers belong to what happens. More of the song jo
 
 - Right: "Boots on the Boards, the lake's song in the first season"
 - Wrong: "One recording that plays the same whatever you do"
+
+### Leave quiet around a calm song
+Proposal
+
+Sunny days have few notes, long echoes and room between them. Such a song is played once, to its own end, and then the lake has the air for a while before the next one. The deep water has the emptiest of them.
+
+- Right: "Nobody on the Water, then 25 seconds of only the lake"
+- Wrong: "The same minute going round and round"
 
 ### Make the purse a soft bag of coins
 Approved 22 December
@@ -168,6 +185,7 @@ Everything heard can also be seen, so the game plays as well with the sound off.
 - A purse: a soft bag of coins, with a thunk under it as it comes down.
 - What can't be had: two dull knocks on a lid that stays shut, while the button shakes its head.
 - A fish handed over: the thunk of a catch, small and higher.
+- A very big fish in the water: never one plop. Its side smacks the surface, the weight goes in under that, the hole falls shut with a gulp, a wall of water stands up, and it rains down for more than a second. The heavier it is, the lower and louder.
 - A sale: fish set down on wood one by one, and the purse comes down with a thunk that is deeper for more gold.
 - An upgrade: a nail goes in with two blows, one to set it and one to drive it home.
 - A button or a page: a fingertip on a thick plank, quiet, because it happens all the time.
@@ -178,7 +196,7 @@ Everything heard can also be seen, so the game plays as well with the sound off.
 
 - A hit: at least 38 percent of it below 150 Hz, and there within 8 thousandths of a second.
 - Takes: two to five of every sound that repeats, each a little different, louder or softer than the last. What lands gets another note of the chord.
-- The surface: only a wet burst there, so the weight comes once, on the boards.
+- The surface: only a wet burst there, so the weight comes once, on the boards. What leaps at sea and falls back is the exception, because the water is where it lands.
 - The whole game: about 24 LUFS under full, as consoles ask, and never outside 21 to 31 for a scene. LUFS says how loud something seems to an ear.
 - What you do: a heavy catch at 17 to 23 LUFS under full, a small one at 22 to 28, a voice at 24 to 28, a button at 31 to 38.
 - The music: at least 2 decibels under what happens on average, usually 5, so a hit stands about 10 above it. In a fight and in a room it may be level.
