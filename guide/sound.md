@@ -86,9 +86,12 @@ Waves, rain, wind and birds are above the water. They fade as the hook sinks, th
 ### Make a big fight clear and cinematic
 Approved 30 December
 
-When the view itself is under water, nothing is muffled. Every hit has weight below, an edge above that says when, and water that goes on ringing for a moment. The fight has its own music, and that music leads whenever nothing hits.
+When the view itself is under water, nothing is muffled. Every hit has weight below, an edge above that says when, and water that goes on ringing for a moment. The fight has its own music, and that music leads whenever nothing hits. It is a quick jig with the crew on drums, frantic but not too intense, and every boss has their own. The last fight is the exception and gets something epic.
+
+What comes out of a boss's mouth is deep. A breath swells and pushes, and nothing pops. A short knock with a burst of noise after it is how a snare drum is made, and between the drums of a song it sounds like a mistake.
 
 - Check: python lab/listen/mix.py
+- Check: python lab/listen/weigh.py
 
 ### Give a huge splash all its layers
 Approved 30 December
@@ -190,7 +193,7 @@ Everything heard can also be seen, so the game plays as well with the sound off.
 - An upgrade: a nail goes in with two blows, one to set it and one to drive it home.
 - A button or a page: a fingertip on a thick plank, quiet, because it happens all the time.
 - A new level: a slam as the star goes into the badge.
-- Something huge: a hit is an orchestra's bass drum with a crack of wood and a burst of water in it, and bubbles after. A charge is a wall of water that comes past. A voice is a log drum rolled as fast as a purr.
+- Something huge: a hit is an orchestra's bass drum with a crack of wood and a burst of water in it, and bubbles after. A charge is a wall of water that comes past. A voice is a log drum rolled as fast as a purr. A breath let go is a push of low air that swells, with bubbles as big as buckets after it. Something stuck for years gives way like a bolt from an old ship.
 
 ## Measures, all proposed
 
