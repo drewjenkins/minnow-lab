@@ -24,7 +24,17 @@ Approved 30 December
 Clouds, mist, fog, light in the air, waves and ripples fade from one tone to the next in a fine, even grid of dots, in a few steps. "The dithered waves/ripples look beautiful. I love the dithered effect for weather." The grid stays still while the light moves through it, and every dot is one pixel of the scene.
 
 - Right: [Waves with lit tops that fade into the dark in dots](look/dither-right.mp4)
+- Right: [A rainy night at the dock: "Rainy day looks incredible"](look/rain-right.mp4)
 - Wrong: [Flat water with loose dashes on it](look/dither-wrong.mp4)
+- Wrong: [A clear evening with dots as strong as in the rain](look/calm-wrong.mp4)
+
+### Keep dots quiet in clear weather, and off what stands in front
+Proposal
+
+Coarse dots belong to rain, snow and storms. On a clear day the sky, the haze and the light on the water change in many small steps, so the dots between two of them hardly show. Things in the front, such as the dock, the boat, people and signs, have none. Neither do menus, and there are never any behind words. This began with a note on the dock at sunset: "I think we went a little overkill on the dithering on the dock, can we tone it down a tad?"
+
+- Right: [The dock at sunset in small, soft steps](look/calm-right.mp4)
+- Wrong: [The same sunset with a grid of dots over the hills, the sign and the stall](look/calm-wrong.mp4)
 
 ### Let the weather build
 Proposal
@@ -46,8 +56,10 @@ Five things do it, in every hour, weather and season. The sun, the moon and each
 ### Keep days bright, down to the bed of the lake
 Proposal
 
-By day the water is blue all the way down and fish keep nearly all of their color. The dark belongs to the night and to deep water.
+By day the water is blue all the way down and fish keep nearly all of their color. The dark belongs to the night and to deep water. A sunny day is the richest of all: the sky and the lake are deep blue, sunlight is warm and never white, and the air is only as hazy as it takes to set the far shore back.
 
+- Right: [A sunny day at the dock in deep blue and warm light](look/sunny-right.mp4)
+- Wrong: [The same day, washed out by white light and thick haze](look/sunny-wrong.mp4)
 - Right: [Shafts of light in blue water, and an orange fish that is still orange](look/lake-right.png)
 - Wrong: [The same moment with the lake almost navy: the orange fish has gone brown](look/lake-wrong.png)
 
@@ -185,10 +197,19 @@ Whatever they are a joke about, their feet stay where they put them and they sit
 ### Keep everything along the top the same height
 Approved 27 December
 
-It all starts on one line, with the season bar in the middle.
+It all starts on one line.
 
 - Right: [One line](look/bar-right.png)
 - Wrong: [Every plate at its own height](look/bar-wrong.png)
+
+### Show every buff at one size, in one row
+Approved 30 December
+
+The weather, the cat's luck, dinner and what Otis wants are all the same square plate, in a row of their own under the gold and the hold. A fish is shown at its own size and looks out of its plate, so a long one shows its front. This began with a note on the buffs: "they are different sizes and on different rows."
+
+- Right: [Every buff there is, in one row](look/buffs-right.png)
+- Wrong: [Two sizes on three rows](look/buffs-wrong.png)
+- Check: node game/scripts/signs.mjs
 
 ## Palette
 
