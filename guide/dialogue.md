@@ -93,7 +93,7 @@ Proposal
 
 A box holds three short rows at most. The first press finishes the line and the next one goes on. Whoever sets off in the middle just leaves, and nobody minds.
 
-- Right: Three dots over the stall, and you click him when you like
+- Right: Three dots over his cap, and you click him when you like
 - Wrong: A talk that opens by itself when the boat comes home
 - Check: node game/scripts/talk.mjs
 
