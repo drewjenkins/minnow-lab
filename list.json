@@ -1,4 +1,5 @@
 [
+{"id":"target","state":"look","when":"2027-01-02T16:56:38.027Z","title":"A green that moves","line":"Should the green move between catches? I'd let it move only once you're on a streak of three Perfects.","page":"play/target.html","cover":"clips/target.jpg","video":"clips/target.mp4"},
 {"id":"crew-night","state":"archive","when":"2027-01-01T14:40:56.980Z","title":"Calmer crew, sleepy at night","line":"In the game since 24 December. Leave a note if a face still looks wrong.","cover":"clips/crew-night.jpg","video":"clips/crew-night.mp4"},
 {"id":"crew-screens","state":"archive","when":"2027-01-01T14:40:56.980Z","title":"Crew pages and level-ups","line":"The gear wall you picked on 30 December took its place.","video":"clips/crew-screens.mp4"},
 {"id":"music","state":"archive","when":"2027-01-01T14:40:56.979Z","title":"More music","line":"Newer songs took over. You picked Boots on the Boards, Nobody on the Water, The Long Way Home and Small Lights.","page":"play/listen.html#songs","video":"clips/music.mp4"},
