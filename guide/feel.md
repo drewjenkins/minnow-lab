@@ -58,6 +58,14 @@ The marker takes the same time at any depth. An upgrade may speed up what comes 
 - Right: [Two depths, one speed](feel/try.html#steady)
 - Wrong: [The deeper line rushes past](feel/try.html#rushed)
 
+### Move the green only on a streak
+Approved 2 January
+
+The green of the gauge stays in one place until three Perfects in a row. After that each Perfect moves it as the rod swings, and a miss brings it home. It is at rest before the line meets the water and never moves under the marker.
+
+- Right: [After the third Perfect it moves, and there is time to look](feel/streak-right.mp4)
+- Wrong: [It jumps after every catch, so there is no rhythm to learn, from a trial](feel/streak-wrong.mp4)
+
 ### Let a reward wait for a click
 Approved 23 December
 
